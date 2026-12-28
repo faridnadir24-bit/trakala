@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#172d38">
+<meta name="theme-color" content="#1b1b19">
 <meta name="description" content="TERAKALA: laboratorium simulasi pemanfaatan panas sisa tungku keramik dengan penyimpanan pecahan gerabah dan kendali gradien kelembapan.">
 <title>TERAKALA — Laboratorium Termal</title>
 <link rel="preload" href="assets/fonts/Manrope_400Regular.woff" as="font" type="font/woff" crossorigin>
@@ -71,8 +71,7 @@
   <section id="page-beranda" class="page">
     <div class="kiln">
       <figure class="kiln-view">
-        <img src="assets/tungku.webp" alt="Ilustrasi tungku menyala dan gerabah tanah liat di bengkel keramik" fetchpriority="high">
-        <figcaption>Ilustrasi AI</figcaption>
+        <img src="assets/tungku.webp" alt="Tungku menyala dan gerabah tanah liat di bengkel keramik" fetchpriority="high">
       </figure>
       <div class="kiln-copy">
         <p class="kicker">Laboratorium termal <span>·</span> Keramik Plered</p>
@@ -658,9 +657,9 @@
 
             <!-- Node: Source -->
             <g class="svg-node" id="node-source">
-              <rect class="node-box" x="36" y="96" width="208" height="148" rx="14"/>
-              <circle cx="140" cy="136" r="19" fill="#faeee8"/>
-              <path d="M133 145c0-6 5-7 5-13 4 3 8 7 8 13a6.5 6.5 0 0 1-13 0Z" fill="#b64828"/>
+              <rect class="node-box" x="36" y="96" width="208" height="148" rx="10"/>
+              <circle cx="140" cy="136" r="19" fill="#f3f2ee"/>
+              <path d="M133 145c0-6 5-7 5-13 4 3 8 7 8 13a6.5 6.5 0 0 1-13 0Z" fill="#8c3422"/>
               <text class="svg-label" x="140" y="174" text-anchor="middle">SISI UDARA BERSIH</text>
               <text class="svg-val" id="flow-source" x="140" y="205" text-anchor="middle">—</text>
               <text class="svg-sub" x="140" y="226" text-anchor="middle">kW tersedia</text>
@@ -668,11 +667,10 @@
 
             <!-- Node: Ceramic Storage -->
             <g class="svg-node" id="node-storage">
-              <rect class="node-box" x="316" y="96" width="188" height="148" rx="14"/>
+              <rect class="node-box" x="316" y="96" width="188" height="148" rx="10"/>
               <text class="svg-label" x="410" y="121" text-anchor="middle">MEDIA KERAMIK (A/B)</text>
-              <rect x="336" y="132" width="148" height="44" rx="7" fill="#edf2f1" stroke="#c2dcd8" stroke-width="1.2"/>
+              <rect x="336" y="132" width="148" height="44" rx="5" fill="#ecebe6" stroke="#b9c9c6" stroke-width="1.2"/>
               <rect class="bed-fill" id="bed-level-rect" x="336" y="176" width="148" height="0" fill="url(#bedGrad)" clip-path="url(#bedClip)"/>
-              <!-- Pebble lines inside cartridge -->
               <circle cx="356" cy="154" r="5" fill="#fff" fill-opacity="0.4"/>
               <circle cx="378" cy="147" r="4" fill="#fff" fill-opacity="0.35"/>
               <circle cx="402" cy="158" r="5" fill="#fff" fill-opacity="0.4"/>
@@ -685,9 +683,9 @@
 
             <!-- Node: Dryer -->
             <g class="svg-node" id="node-dryer">
-              <rect class="node-box" x="576" y="96" width="208" height="148" rx="14"/>
-              <circle cx="680" cy="136" r="19" fill="#edf3f8"/>
-              <path d="M671 142q4.5-6 9 0t9 0M671 133q4.5-6 9 0t9 0" fill="none" stroke="#315e89" stroke-width="2.1" stroke-linecap="round"/>
+              <rect class="node-box" x="576" y="96" width="208" height="148" rx="10"/>
+              <circle cx="680" cy="136" r="19" fill="#eef2f6"/>
+              <path d="M671 142q4.5-6 9 0t9 0M671 133q4.5-6 9 0t9 0" fill="none" stroke="#2b5074" stroke-width="2.1" stroke-linecap="round"/>
               <text class="svg-label" x="680" y="174" text-anchor="middle">BUS PENGERING</text>
               <text class="svg-val" id="flow-delivery" x="680" y="205" text-anchor="middle">—</text>
               <text class="svg-sub" x="680" y="226" text-anchor="middle">kW tersalur</text>
@@ -813,7 +811,7 @@ node --test test.js</pre>
   </div>
 
   <footer>
-    <div><strong>TERAKALA</strong><br><span>Purwarupa penelitian V8 · Antarmuka V10</span></div>
+    <div><strong>TERAKALA</strong><br><span>Purwarupa penelitian V8 · Antarmuka V11</span></div>
     <span>Farid Nadir Amrulloh &amp; Muhamad Daffa Amrulloh<br>Teknik Informatika · IYIEC 2027</span>
     <a href="#evidensi">Evidensi &amp; kode</a>
   </footer>
