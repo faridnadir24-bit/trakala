@@ -136,6 +136,7 @@ button, input, select, textarea { font: inherit; }
 button, a, input, select, summary { touch-action: manipulation; }
 button { cursor: pointer; }
 button:disabled { opacity: 0.54; cursor: not-allowed; }
+[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 3px solid var(--focus); outline-offset: 2px;
 }
@@ -1438,6 +1439,9 @@ input[type="range"]:focus-visible { outline: 2px solid var(--brand); outline-off
   #demo-conduit-out .demo-conduit-svg { width: 42px; transform: rotate(90deg); }
   .demo-live-grid { grid-template-columns: 1fr; }
 }
+#demo-s2-extreme[aria-pressed="true"] { background: var(--action); border-color: var(--action); color: #fff; }
+.demo-results .chart-wrap canvas, .demo-rank .chart-wrap canvas { height: 245px; }
+.demo-s2-live b { color: var(--brand); font-variant-numeric: tabular-nums; margin-left: 2px; }
 @media (max-width: 680px) {
   .demo-loop-strip { grid-template-columns: 1fr; gap: 8px; }
   .demo-kpi-row { grid-template-columns: 1fr; }
