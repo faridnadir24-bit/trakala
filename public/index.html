@@ -1,0 +1,225 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Laboratorium simulasi pemanfaatan panas sisa tungku keramik Plered dan gradien kelembapan. Model penelitian hipotetis, bukan hasil lapangan."><meta name="theme-color" content="#193c2c"><title>TERAKALA | Laboratorium Pengeringan Keramik</title><style>
+:root{--ink:#25382f;--forest:#244b36;--moss:#326247;--clay:#a85f3b;--line:#d5ded6;--canvas:#f6f8f5;--panel:#fff;--muted:#586b5e;--warn:#f8efe4}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--forest);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+header{background:#193c2c;color:white}
+.header-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 24px}
+.brand{font:700 30px/1 Georgia,serif;letter-spacing:2px}.brand-sub{margin-top:5px;font-size:13px;color:#e3ece2}
+nav{display:flex;flex-wrap:wrap;gap:6px 16px}nav a{color:#fff;text-decoration:none;font-size:14px}nav a:hover{text-decoration:underline}
+main{max-width:1200px;margin:auto;padding:28px 24px 40px}
+h1{font:700 clamp(28px,3.8vw,40px)/1.18 Georgia,serif;margin:8px 0 13px;max-width:850px}h2{font-size:20px;line-height:1.3;margin:0 0 14px}h3{font-size:16px;margin:0 0 8px}
+p{margin:0 0 12px}.muted,small{color:var(--muted)}small{font-size:13px}.intro{max-width:850px;margin-bottom:24px}
+.kicker{color:var(--forest);font-size:13px;letter-spacing:1.1px;text-transform:uppercase;font-weight:700;display:inline-block}
+.notice{padding:11px 14px;border-left:3px solid var(--clay);background:var(--warn);font-size:14px;margin:14px 0 22px}
+.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}.card{padding:20px;border:1px solid var(--line);background:var(--panel);border-radius:9px;margin-bottom:18px;min-width:0}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;margin:0 0 14px}input,select{width:100%;border:1px solid #a5b5a9;padding:10px;font:inherit;color:var(--ink);background:white;border-radius:5px}select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='M1 2l6 6 6-6' fill='none' stroke='%23326247' stroke-width='2'/%3E%3C/svg%3E") right 12px center no-repeat;padding-right:32px}
+button{background:var(--forest);color:white;border:1px solid var(--forest);border-radius:5px;padding:12px;font:600 14px system-ui;width:100%;cursor:pointer;min-height:44px}button:hover{background:var(--moss)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+button.secondary{color:var(--forest);background:white;margin-top:8px}button.secondary:hover{background:#edf4ef}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}.kpi{padding:13px;border:1px solid var(--line);border-radius:6px;border-top:4px solid var(--clay)}.kpi:nth-child(2){border-top-color:var(--moss)}.kpi b{font:700 clamp(24px,3vw,32px)/1.3 Georgia,serif;margin:6px 0;display:block}.kpi span{font-size:14px;color:var(--muted)}
+.chart{width:100%;height:265px;display:block}.note{padding:12px;background:var(--warn);border-left:3px solid var(--clay);font-size:14px;margin:12px 0 16px}.legend{display:flex;gap:16px;font-size:14px;flex-wrap:wrap}.legend i{width:18px;height:4px;display:inline-block;vertical-align:middle;margin-right:4px}
+.twrap{overflow:auto}table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th:first-child,td:first-child{text-align:left}th{color:var(--forest);font-weight:700;background:#f4f8f3}.twrap th:not(:first-child),.twrap td:not(:first-child){white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.figure-grid{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:18px}.concept{margin:0;min-width:0}.concept img{display:block;width:100%;height:auto;max-height:330px;object-fit:contain;background:white}.concept figcaption{font-size:13px;color:var(--muted);padding:7px 0}.download-list{display:flex;flex-direction:column;gap:0}.download-list a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:650}.download-list a small{font-weight:400}.download-list a:hover{text-decoration:underline}.foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+#status{font-size:13px;margin-top:13px;overflow-wrap:anywhere}.section-title{margin:22px 0 12px}.mono{font:13px ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:780px){main{padding:20px 13px 30px}.header-inner{padding:17px 15px;gap:13px}.brand{font-size:26px}.grid,.two,.figure-grid{grid-template-columns:1fr}.card{padding:15px}.chart{height:240px}.kpis{gap:8px}.kpi{padding:10px}.kpi b{font-size:24px}nav{gap:6px 13px}}
+@media(max-width:380px){.kpis{grid-template-columns:1fr}.chart{height:220px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><header><div class="header-inner"><div><div class="brand">TERAKALA</div><div class="brand-sub">Laboratorium energi &amp; pengeringan · Plered</div></div><nav aria-label="Navigasi"><a href="#simulator">Simulator</a><a href="#rancangan">Rancangan</a><a href="#evidensi">Evidensi &amp; kode</a></nav></div></header><main><div class="intro"><span class="kicker">Purwarupa penelitian · Model V8</span><h1>Uji pemanfaatan panas sisa untuk pengeringan keramik.</h1><p>Panas tungku yang tersedia tidak selalu sejalan dengan kebutuhan pengeringan. Uji strategi penyimpanan media pecahan gerabah, kapasitas udara, dan pembatas gradien kelembapan pada batch hipotetis selama 48 jam.</p><div class="notice"><strong>Simulasi, bukan alat terbangun.</strong> Seluruh masukan dapat diuji secara interaktif. Model belum dikalibrasi dengan data fisik perajin Plered; tidak memprediksi retak atau waktu pengeringan nyata.</div></div><div class="grid" id="simulator"><aside class="card"><h2>Parameter batch hipotetis</h2><form id="form"><label>Strategi panas V7<select id="strategy"><option value="direct">Langsung</option><option value="single">Bed tunggal</option><option value="parallel">Paralel</option><option value="selective">Selektif</option><option value="adaptive" selected>Adaptif</option></select></label><label>RH masuk (%)<input id="rh" min="50" max="95" step="1" type="number" required value="75"></label><label>Konstanta relaksasi internal (jam⁻¹)<input id="k" min=".02" max="1" step=".01" type="number" value=".20" required></label><label>Efisiensi bus ke udara (%)<input id="eta" min="30" max="95" step="1" type="number" value="70" required></label><label>Batas gradien model (kg/kg kering)<input id="g" min=".01" max=".2" step=".01" type="number" value=".06" required></label><button type="submit">Hitung ulang</button><button type="button" class="secondary" id="reset">Kembalikan skenario acuan</button></form><p id="status" role="status" aria-live="polite"></p><small>Profil energi acuan V7 (48 jam). Massa padatan 20 kg, air awal 5 kg, target 1 kg tersisa. Udara buang 35 °C / RH maks. 80%; angka ilustratif, bukan spesifikasi operasi.</small></aside>
+<div><section class="card"><h2>Air keluar selama 48 jam</h2><div class="kpis" id="kpis"></div><div id="note" class="note"></div><div class="twrap"><table><thead><tr><th>Indikator</th><th>Tanpa pembatas</th><th>Dengan pembatas</th></tr></thead><tbody id="table"></tbody></table></div></section>
+<section class="card"><h2>Kadar air rata-rata</h2><div class="legend"><span><i style="background:#a76a4c"></i>Tanpa pembatas</span><span><i style="background:#315e4b"></i>Dengan pembatas</span></div><canvas id="moisture" class="chart" aria-label="Kadar air rata-rata sepanjang waktu"></canvas><h2>Gradien kelembapan inti–permukaan</h2><canvas id="gradient" class="chart" aria-label="Gradien kelembapan inti dan permukaan sepanjang waktu"></canvas><small>Sumbu mendatar: waktu (jam). Garis putus-putus: target kadar air dan batas gradien asumsi, bukan ambang aman retak. Nilai numerik akhir tersedia pada tabel hasil.</small></section></div></div>
+<div class="two"><section class="card"><h2>Observasi biaya komponen parsial</h2><p><b>Rp1,11–2,12 juta</b> untuk contoh logger, sensor, empat lembar insulasi dan satu fan. Bukan CAPEX lengkap; penukar panas, shell, ducting, damper, filter dan instalasi belum dihargai.</p><p class="muted">Sumber harga terlampir dalam paket reproduksi; kesesuaian komponen belum diuji. Skenario fan nameplate 78 W, aktif 7–14 jam, memberi 0,546–1,092 kWh per 48 jam (bukan meter aktual).</p></section><section class="card"><h2>Batas simulasi</h2><p>Model dua kompartemen tidak mengukur karakter material Plered, suhu benda, tegangan penyusutan, atau baseline penjemuran. Batas gradien hanya proxy. Kopling satu arah: panas yang tidak terpakai tidak dikirim balik ke storage. Hasil tidak boleh dianggap penghematan aktual.</p></section></div><h2 id="rancangan" class="section-title">Rancangan konseptual</h2><section class="card figure-grid"><figure class="concept"><img src="assets/rancangan-kartrid.png" alt="Potongan dua kartrid media pecahan gerabah dengan saluran udara bersih dan sensor suhu konseptual"><figcaption>Studi bentuk V6. Ilustrasi konseptual, bukan gambar kerja atau alat terbangun.</figcaption></figure><div><h3>Dua kartrid penyimpan panas</h3><p>Udara bersih memperoleh panas melalui penukar panas terpisah dari gas pembakaran. Media pecahan gerabah menyimpan panas sensibel. Damper memilih jalur langsung atau simpan–lepas sesuai kebutuhan yang dimodelkan.</p><p><strong>Yang sudah dihitung:</strong> alokasi panas V7, neraca massa dan energi pengering V8, serta pengaruh batas gradien. <strong>Yang masih usulan:</strong> sensor, aktuator, integrasi umpan balik dan pengujian lapangan.</p><img src="assets/arsitektur.png" alt="Diagram alir gas pembakaran, udara bersih, bed media, pengering, dan pengendali lokal" style="display:block;width:100%;height:auto"></div></section>
+<h2 id="evidensi" class="section-title">Evidensi dan reproduksi</h2><section class="card"><h3>Skenario acuan 48 jam</h3><p>Hasil tetap dari paket V8 (RH 75%, relaksasi 0,20 jam⁻¹, efisiensi 70%, batas G 0,06 kg/kg). Simulator di atas menghitung ulang berdasarkan masukan Anda, bukan mengambil angka dari tabel ini.</p><div class="twrap" tabindex="0" aria-label="Tabel perbandingan skenario acuan"><table><thead><tr><th>Strategi</th><th>Panas bus (kWh)</th><th>Air keluar tanpa batas (kg)</th><th>Air keluar dengan batas (kg)</th></tr></thead><tbody><tr><td>Langsung</td><td>0,286</td><td>0,237</td><td>0,237</td></tr><tr><td>Bed tunggal</td><td>3,202</td><td>2,614</td><td>1,724</td></tr><tr><td>Paralel</td><td>3,100</td><td>2,562</td><td>1,717</td></tr><tr><td>Selektif</td><td>2,817</td><td>2,337</td><td>1,696</td></tr><tr><td>Adaptif</td><td>3,130</td><td>2,583</td><td>1,719</td></tr></tbody></table></div><small>Sumber: hasil/reference.json, paket TERAKALA V8. Target model = 4 kg air keluar.</small></section>
+<div class="two"><section class="card"><h3>Verifikasi numerik</h3><div class="twrap"><table><thead><tr><th>Versi</th><th>Simulasi</th><th>Tes unit lulus</th></tr></thead><tbody><tr><td>V6 — media</td><td>162</td><td>12/12</td></tr><tr><td>V7 — alokasi</td><td>390</td><td>15/15</td></tr><tr><td>V8 — pengering</td><td>780</td><td>17/17</td></tr></tbody></table></div><small>Jumlah run tahapan utama; bukan jumlah eksperimen fisik. Verifikasi kode tidak menggantikan validasi empiris.</small></section><section class="card"><h3>Paket reproduksi</h3><p>Unduh kode, data masukan, hasil berpresisi penuh, dan tes dari setiap tahap.</p><div class="download-list"><a href="reproduksi/TERAKALA_Research_V6.zip" download>Media V6 <small>ZIP</small></a><a href="reproduksi/TERAKALA_Research_V7.zip" download>Alokasi V7 <small>ZIP</small></a><a href="reproduksi/TERAKALA_Research_V8.zip" download>Pengering V8 <small>ZIP</small></a></div><p class="mono" style="margin-top:12px">node run.js<br>node --test test.js</p><small>Node.js 18+. Seluruh parameter adalah asumsi atau proksi yang ditandai dalam dokumentasi.</small></section></div><p class="foot">TERAKALA V8 · Model berjalan di browser tanpa server perhitungan, sensor, atau pengumpulan data pengguna.</p></main>
+<script>/* TERAKALA V7, screening model: causal heat dispatch with repeated pulses.
+ * SI units inside, heat-bus demand is synthetic, not ceramic drying kinetics. */
+(function(root,factory){const m=factory();if(typeof module==='object'&&module.exports)module.exports=m;else root.TERAKALA7=m;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+'use strict';
+const K=3600000,TA=30,RHO=101325/(287.05*373.15),CP_AIR=1006,MU=2.18e-5,KA=.031,PR=.70,EPS=.4,AREA=.25,MASS=100,DEPTH=MASS/(1800*(1-EPS)*AREA),UA=.046/.05*(2*AREA+4*Math.sqrt(AREA)*DEPTH);
+const defaults=Object.freeze({n:24,dt:20,cp:997,diameter:.0125,axialK:.35,coupling:.25,lossFactor:1.15,maxFlow:.02,cutoff:55,fanEfficiency:.4,pulseBudget:.50,captureFloor:.90,switchFrac:.60,days:2});
+const modes=['direct','single','parallel','selective','adaptive'];
+const labels={direct:'Langsung saja',single:'Langsung + bed tunggal',parallel:'Langsung + kartrid paralel',selective:'Langsung + kartrid selektif',adaptive:'Langsung + pemilih jalur adaptif'};
+function schedule({pulse=1.5,hot=130,shift=0,demandScale=1,days=2,flow=.02,pulseFactors=[1,.65,1.15,.8],tempOffsets=[0,0,0,0],jitters=[0,0,0,0]}={}){
+  const pulses=[],demands=[];
+  for(let day=0;day<days;day++){
+    for(let j=0;j<2;j++){
+      const k=2*day+j,start=(day*24+(j?13:4)+shift+(jitters[k%jitters.length]||0))*3600;
+      const T=hot+(tempOffsets[k%tempOffsets.length]||0),energy=pulse*pulseFactors[k%pulseFactors.length];
+      const P=RHO*CP_AIR*flow*(T-TA),duration=energy*K/P;
+      if(start<0||T<=TA||!Number.isFinite(duration)||duration<0)throw Error('Jadwal pulsa tidak valid');
+      pulses.push({start,end:start+duration,hot:T,flow,energy});
+    }
+    for(const [a,b,P,phase] of [[8,10,.20,'A'],[10,13,.45,'B'],[13,15,.25,'C']])demands.push({start:(day*24+a)*3600,end:(day*24+b)*3600,power:1000*P*demandScale,phase});
+  }
+  return {duration:days*86400,pulses,demands};
+}
+function inputs(s,t){let q=0,f=0;
+  for(const p of s.pulses)if(t>=p.start&&t<p.end){f+=p.flow;q+=RHO*CP_AIR*p.flow*(p.hot-TA)}
+  let demand=0,phase='—';
+  for(const d of s.demands)if(t>=d.start&&t<d.end){demand+=d.power;phase=d.phase}
+  return {source:q,flow:f,hot:f?TA+q/(RHO*CP_AIR*f):TA,demand,phase};
+}
+function dp(flow,A,d){const u=flow/A;return DEPTH*(150*MU*(1-EPS)**2*u/(EPS**3*d*d)+1.75*RHO*(1-EPS)*u*u/(EPS**3*d));}
+function solve(s,mode='adaptive',params={},trace=false){
+  const p={...defaults,...params};
+  if(!modes.includes(mode)||!Number.isInteger(p.n)||p.n<4||p.n>80||p.dt<=0||p.dt>60||p.cp<=0||p.maxFlow<=0||p.maxFlow>.08||p.cutoff<=TA||p.coupling<0||p.lossFactor<=0||p.diameter<=0||p.axialK<0||p.fanEfficiency<=0||p.fanEfficiency>1||p.pulseBudget<0||p.captureFloor<0||p.captureFloor>1||!Number.isFinite(s.duration)||s.duration<=0)throw Error('Parameter model tidak valid');
+  const nb=mode==='direct'?0:mode==='single'?1:2,N=p.n,A=AREA/Math.max(1,nb),C=MASS*p.cp/(Math.max(1,nb)*N),dz=DEPTH/N,gAx=p.axialK*A/dz,gCross=nb===2?p.coupling/N:0,uCell=UA*(nb===2?p.lossFactor:1)/(Math.max(1,nb)*N);
+  let T=Array.from({length:nb},()=>Array(N).fill(TA)),t=0,traceRows=[],lastTrace=-Infinity,surplusSeen=0,intervals=[];
+  const energy=()=>T.reduce((z,b)=>z+b.reduce((a,v)=>a+C*(v-TA),0),0);
+  let totals={source:0,demand:0,direct:0,storedDelivered:0,rejected:0,loss:0,unmet:0,fan:0,minTemp:TA,maxTemp:TA,maxStepResidual:0,maxDemandResidual:0};
+  const selections={charge:{P:0,A:0,B:0,S:0},discharge:{P:0,A:0,B:0,S:0}},phases={A:{demand:0,served:0},B:{demand:0,served:0},C:{demand:0,served:0}};
+  const boundaries=[0,s.duration,...s.pulses.flatMap(v=>[v.start,v.end]),...s.demands.flatMap(v=>[v.start,v.end])].filter(x=>x>=0&&x<=s.duration).sort((a,b)=>a-b);
+  let boundaryIdx=1;
+  function path(j,flow,tin,rev){
+    const f=RHO*CP_AIR*flow,q=Array(N).fill(0),re=RHO*(flow/A)*p.diameter/MU,h=(2+1.1*re**.6*PR**(1/3))*KA/p.diameter;
+    const decay=Math.exp(-h*(6*(1-EPS)/p.diameter)*A*dz/f);let a=tin;
+    for(let k=0;k<N;k++){const i=rev?N-1-k:k,o=T[j][i]+(a-T[j][i])*decay;q[i]=f*(a-o);a=o}
+    return {q,out:a,flow,fan:dp(flow,A,p.diameter)*flow/p.fanEfficiency};
+  }
+  function candidate(name,flow,tin,rev){
+    const fs=nb===1?[flow]:name==='P'?[flow/2,flow/2]:name==='A'?[flow,0]:[0,flow],paths=fs.map((f,j)=>f>1e-12?path(j,f,tin,rev):null);
+    const out=paths.reduce((sum,v)=>sum+(v?v.flow*v.out:0),0)/flow,fan=paths.reduce((sum,v)=>sum+(v?v.fan:0),0);
+    return {name,paths,out,fan,charge:RHO*CP_AIR*flow*(tin-out),release:RHO*CP_AIR*flow*(out-TA)};
+  }
+  function candidates(flow,tin,rev){return (nb===1?['S']:['P','A','B']).map(k=>candidate(k,flow,tin,rev))}
+  function chargeChoice(flow,tin){
+    const a=candidates(flow,tin,false);
+    if(nb===1||mode==='parallel')return a[0];
+    const ca=a[1],cb=a[2],warm=T[1].reduce((s,v)=>s+v,0)>T[0].reduce((s,v)=>s+v,0)?cb:ca,other=warm===ca?cb:ca;
+    const threshold=TA+p.switchFrac*(tin-TA);
+    const preferred=ca.out>=threshold&&cb.out>=threshold?(ca.out<cb.out?ca:cb):warm.out<threshold?warm:other;
+    if(mode==='selective')return preferred;
+    // Causal progressive fill: initially concentrate the available heat. As the
+    // observed surplus pulse grows, shift to parallel charging. Reject the
+    // concentrated route if immediate heat capture falls below the preset floor.
+    // No future pulse duration, future demand, or fitted forecast.
+    return surplusSeen<p.pulseBudget*K&&preferred.charge>=p.captureFloor*a[0].charge?preferred:a[0];
+  }
+  function dischargeChoice(deficit){
+    const a=candidates(p.maxFlow,TA,true);
+    const allowed=(nb===1||mode==='parallel')?[a[0]]:mode==='selective'?a.slice(1):a;
+    const good=allowed.filter(v=>v.out>=p.cutoff&&v.release>0).map(v=>({...v,duty:Math.min(1,deficit/v.release),served:Math.min(deficit,v.release)}));
+    if(!good.length)return null;
+    if(mode==='selective')return good.reduce((x,y)=>y.out>x.out?y:x);
+    // Same delivered power first, then preserve higher grade heat: minimize fan and choose
+    // cooler feasible outlet when served and fan are equal; ties favor parallel.
+    return good.reduce((x,y)=>y.served>x.served+1e-8?y:Math.abs(y.served-x.served)<=1e-8&&(y.fan*y.duty<x.fan*x.duty-1e-8||Math.abs(y.fan*y.duty-x.fan*x.duty)<=1e-8&&y.out<x.out-1e-8)?y:x);
+  }
+  // exact changes at all input event boundaries; no use of future values in decisions.
+  while(t<s.duration-1e-7){
+    while(boundaryIdx<boundaries.length&&boundaries[boundaryIdx]<=t+1e-7)boundaryIdx++;
+    const input=inputs(s,t+1e-6),stable=.70*C/(RHO*CP_AIR*Math.max(input.flow,p.maxFlow)+2*gAx+gCross+uCell+1e-12);
+    const dt=Math.min(p.dt,s.duration-t,boundaries[boundaryIdx]-t||Infinity,stable);
+    if(!(dt>0))throw Error('time step');
+    const old=energy();
+    const direct=input.hot>=p.cutoff?Math.min(input.source,input.demand):0;
+    const deficit=input.demand-direct,surplus=input.source-direct;
+    if(surplus<=1e-8||input.hot<p.cutoff)surplusSeen=0;
+    let c=null,duty=0,rejected=surplus,delivered=0,fan=0;
+    if(nb>0&&surplus>1e-8&&input.hot>=p.cutoff&&deficit<1e-8){
+      let flow=surplus/(RHO*CP_AIR*(input.hot-TA));
+      // Same physical cap for all storage configurations; excess source is rejected.
+      flow=Math.min(flow,p.maxFlow);
+      c=chargeChoice(flow,input.hot);duty=1;surplusSeen+=surplus*dt;rejected=surplus-c.charge;fan=c.fan;selections.charge[c.name]+=dt;
+    }else if(nb>0&&deficit>1e-8){
+      c=dischargeChoice(deficit);
+      if(c){duty=c.duty;delivered=c.served;fan=c.fan*duty;selections.discharge[c.name]+=dt*duty;}
+    }
+    let loss=0;
+    if(nb){
+      const next=T.map(b=>b.slice());
+      for(let j=0;j<nb;j++)for(let i=0;i<N;i++){
+        const x=T[j][i],ql=uCell*(x-TA),ax=gAx*((i>0?T[j][i-1]-x:0)+(i<N-1?T[j][i+1]-x:0)),cross=nb===2?gCross*(T[1-j][i]-x):0;
+        const q=c&&c.paths[j]?c.paths[j].q[i]*duty:0;
+        next[j][i]=x+dt/C*(q+ax+cross-ql);loss+=ql;totals.maxTemp=Math.max(totals.maxTemp,next[j][i]);totals.minTemp=Math.min(totals.minTemp,next[j][i]);
+      }
+      T=next;
+    }
+    const unmet=deficit-delivered,served=direct+delivered;
+    const stepResidual=old+(input.source-direct-rejected-delivered-loss)*dt-energy();
+    totals.maxStepResidual=Math.max(totals.maxStepResidual,Math.abs(stepResidual)/K);
+    totals.maxDemandResidual=Math.max(totals.maxDemandResidual,Math.abs(input.demand-served-unmet)*dt/K);
+    for(const [k,v] of Object.entries({source:input.source,demand:input.demand,direct,storedDelivered:delivered,rejected,loss,unmet,fan}))totals[k]+=v*dt;
+    if(phases[input.phase]){phases[input.phase].demand+=input.demand*dt;phases[input.phase].served+=served*dt}
+    if(trace&&(t-lastTrace>=300-1e-7||t===0||t+dt>=s.duration-1e-7)){
+      traceRows.push({hour:t/3600,sourceKW:input.source/1000,demandKW:input.demand/1000,directKW:direct/1000,storeKW:delivered/1000,unmetKW:unmet/1000,storedKWh:energy()/K,phase:input.phase,action:c?((delivered>0?'release':'charge')+' '+c.name):direct>0?'direct':'idle'});lastTrace=t;
+    }
+    if(trace==="exact")intervals.push({start:t,dt,heatKW:served/1000,directKW:direct/1000,storedKW:delivered/1000,phase:input.phase});
+    t+=dt;
+  }
+  const result={mode,label:labels[mode],...Object.fromEntries(['source','demand','direct','storedDelivered','rejected','loss','unmet','fan'].map(k=>[k,totals[k]/K])),remaining:energy()/K,minTemp:totals.minTemp,maxTemp:totals.maxTemp,maxStepResidual:totals.maxStepResidual,maxDemandResidual:totals.maxDemandResidual};
+  result.served=result.direct+result.storedDelivered;result.coverage=result.demand?result.served/result.demand:0;
+  result.residual=result.source-result.direct-result.storedDelivered-result.rejected-result.loss-result.remaining;
+  result.demandResidual=result.demand-result.served-result.unmet;
+  result.selections=Object.fromEntries(Object.entries(selections).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).map(([a,b])=>[a,b/3600]))]));
+  result.phases=Object.fromEntries(Object.entries(phases).map(([k,v])=>[k,{demand:v.demand/K,served:v.served/K}]));
+  result.trace=traceRows;
+  if(trace==="exact")result.intervals=intervals;
+  return result;
+}
+function compare(s,params={},trace=false){return modes.map(m=>solve(s,m,params,trace))}
+function seedRand(seed){let v=seed>>>0;return ()=>{v=(Math.imul(1664525,v)+1013904223)>>>0;return v/4294967296}}
+return {defaults,modes,labels,schedule,inputs,solve,compare,seedRand,TA,DEPTH,UA};
+});
+</script><script>/* TERAKALA V8: one-way coupling to V7, reduced-order moisture screening.
+ * Two dry-solid compartments, ideal ventilation and energy-limited evaporation.
+ * Not calibrated, no crack probability, no natural-drying baseline.
+ */
+(function(root,factory){const m=factory();if(typeof module==='object'&&module.exports)module.exports=m;else root.TERAKALA8=m;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+'use strict';
+const defaults=Object.freeze({dryMass:20,surfaceFrac:.35,x0:.25,xEq:.04,xTarget:.05,xCritical:.15,kInt:.20,kExt:.06,eta:.70,Ta:30,Te:35,RHin:.75,RHcap:.80,P:101.325,airCap:.012,gCap:.06,mode:'guard'});
+// saturation pressure kPa: standard Tetens approximation for moderate temperatures
+function psat(T){return .61078*Math.exp(17.27*T/(T+237.3))}
+function humidityRatio(T,rh,P=101.325){const pv=rh*psat(T);if(pv<0||pv>=P)throw Error('Invalid vapor pressure');return .62198*pv/(P-pv)}
+function constants(p){
+ const wi=humidityRatio(p.Ta,p.RHin,p.P),wo=humidityRatio(p.Te,p.RHcap,p.P),dw=Math.max(0,wo-wi);
+ const sensible=Math.max(0,(1.006+1.86*wi)*(p.Te-p.Ta)); // kJ per kg dry air
+ const latent=2501+1.86*p.Te-4.18*p.Ta; // vapor enthalpy at exit minus liquid at ambient, kJ/kg water
+ return {wi,wo,dw,sensible,latent,cost:dw>1e-12?latent+sensible/dw:null}; // kJ/kg water
+}
+function check(p){
+ for(const k of Object.keys(defaults))if(k!=='mode'&&!Number.isFinite(p[k]))throw Error(k);
+ if(p.dryMass<=0||p.surfaceFrac<=0||p.surfaceFrac>=1||p.x0<p.xTarget||p.xTarget<p.xEq||p.xCritical<=p.xEq||p.kInt<0||p.kExt<0||p.eta<0||p.eta>1||p.Ta<0||p.Te<p.Ta||p.Te>80||p.RHin<0||p.RHin>1||p.RHcap<=0||p.RHcap>1||p.P<=0||p.airCap<0||p.gCap<0||!['free','guard'].includes(p.mode))throw Error('Parameter pengering tidak valid');
+}
+function solve(intervals,params={},trace=false){
+ const p={...defaults,...params};check(p);
+ const ms=p.dryMass*p.surfaceFrac,mc=p.dryMass-ms,initial=p.dryMass*p.x0,target=p.dryMass*p.xTarget,w=constants(p);
+ let xs=p.x0,xc=p.x0,evaporated=0,heatBus=0,heatLoss=0,evergy=0,sensibleEnergy=0,unused=0,airMass=0,maxGrad=0,maxWetGrad=0,gradientHours=0,limitedHours=0,finishHour=null,last=-Infinity,traceRows=[];
+ const startTime=intervals.length?intervals[0].start:0;
+ for(const a of intervals){
+  if(!Number.isFinite(a.dt)||a.dt<=0||!Number.isFinite(a.start)||!Number.isFinite(a.heatKW)||a.heatKW< -1e-9)throw Error('Interval invalid');
+  const dt=a.dt/3600,Ein=Math.max(0,a.heatKW)*a.dt,Euse=Ein*p.eta; // kJ
+  // Conservative, mass-conserving internal relaxation; exact for linear two-compartment exchange.
+  const mean=(mc*xc+ms*xs)/p.dryMass,oldGrad=xc-xs,g=oldGrad*Math.exp(-p.kInt*dt);
+  xc=mean+ms/p.dryMass*g;xs=mean-mc/p.dryMass*g;
+  const water=mc*xc+ms*xs,moistureFactor=Math.max(0,Math.min(1,(xs-p.xEq)/(p.xCritical-p.xEq)));
+  const kin=p.kExt*p.dryMass*moistureFactor*dt;
+  const byEnergy=w.dw>1e-12?Euse/w.cost:0,byAir=p.airCap*a.dt*w.dw;
+  const available=Math.max(0,ms*(xs-p.xEq)),toTarget=Math.max(0,water-target);
+  const unconstrained=Math.min(kin,byEnergy,byAir,available,toTarget);
+  const byGrad=p.mode==='guard'?Math.max(0,ms*(p.gCap-(xc-xs))):Infinity;
+  const evap=Math.max(0,Math.min(unconstrained,byGrad));
+  if(evap+1e-12<unconstrained)limitedHours+=dt;
+  xs-=evap/ms;evaporated+=evap;
+  const air=w.dw>1e-12?evap/w.dw:0,ql=evap*w.latent,qs=air*w.sensible;
+  heatBus+=Ein;heatLoss+=Ein-Euse;evergy+=ql;sensibleEnergy+=qs;unused+=Math.max(0,Euse-ql-qs);airMass+=air;
+  const grad=xc-xs,avg=(mc*xc+ms*xs)/p.dryMass;
+  maxGrad=Math.max(maxGrad,grad);
+  if(avg>=p.xCritical)maxWetGrad=Math.max(maxWetGrad,grad);
+  if(grad>p.gCap+1e-10)gradientHours+=dt;
+  if(finishHour===null&&avg<=p.xTarget+1e-10)finishHour=(a.start+a.dt-startTime)/3600;
+  if(trace&&(a.start-last>=300-1e-6||last===-Infinity)){
+   traceRows.push({h:(a.start+a.dt-startTime)/3600,core:xc,surface:xs,mean:avg,gradient:grad,evaporated,heatKW:a.heatKW,evapRate:evap/dt});last=a.start;
+  }
+ }
+ const finalWater=mc*xc+ms*xs;
+ return {mode:p.mode,params:p,waterInitial:initial,waterTarget:target,waterFinal:finalWater,evaporated,finalX:finalWater/p.dryMass,finalCore:xc,finalSurface:xs,targetReached:finalWater<=target+1e-8,finishHour,heatBusKWh:heatBus/3600,lossKWh:heatLoss/3600,latentKWh:evergy/3600,sensibleKWh:sensibleEnergy/3600,unusedKWh:unused/3600,airMass,humidityRatioIn:w.wi,humidityRatioMaxOut:w.wo,humidityRise:w.dw,energyPerKgKWh:w.cost===null?null:w.cost/3600,idealLatentBoundKg:heatBus/w.latent,massResidual:initial-finalWater-evaporated,energyResidual:(heatBus-heatLoss-evergy-sensibleEnergy-unused)/3600,maxGradient:maxGrad,maxWetGradient:maxWetGrad,gradientHours,limitedHours,trace:traceRows};
+}
+return {defaults,psat,humidityRatio,constants,solve};
+});
+</script><script>
+const $=id=>document.getElementById(id),H=TERAKALA7,D=TERAKALA8;let records={};let pair=[];const color=['#a76a4c','#315e4b'],f=(v,n=3)=>v.toLocaleString('id-ID',{minimumFractionDigits:n,maximumFractionDigits:n});
+function plot(id,key,max,target,unit){let c=$(id),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;c.width=w*d;c.height=h*d;let g=c.getContext('2d');g.scale(d,d);g.font='11px system-ui';let L=43,R=10,T=15,B=30,px=x=>L+x/48*(w-L-R),py=y=>T+(1-y/max)*(h-T-B);g.textAlign='right';for(let i=0;i<=4;i++){let y=max*i/4;g.strokeStyle='#dce1d9';g.beginPath();g.moveTo(L,py(y));g.lineTo(w-R,py(y));g.stroke();g.fillStyle='#647065';g.fillText(f(y,2),L-5,py(y)+4)}g.textAlign='center';for(let t=0;t<=48;t+=8)g.fillText(t,px(t),h-12);g.setLineDash([4,4]);g.strokeStyle='#667467';g.beginPath();g.moveTo(L,py(target));g.lineTo(w-R,py(target));g.stroke();g.setLineDash([]);pair.forEach((r,i)=>{g.strokeStyle=color[i];g.lineWidth=2;g.beginPath();r.trace.forEach((a,j)=>j?g.lineTo(px(a.h),py(a[key])):g.moveTo(px(a.h),py(a[key])));g.stroke()});g.fillStyle='#647065';g.textAlign='left';g.fillText(unit,3,10);}
+function charts(){if(!pair.length)return;plot('moisture','mean',.27,.05,'kg/kg');plot('gradient','gradient',Math.max(.075,...pair.map(r=>r.maxGradient),pair[1].params.gCap)*1.08,pair[1].params.gCap,'kg/kg')}
+function run(){if(!$('form').checkValidity())return;try{const m=$('strategy').value;if(!records[m])records[m]=H.solve(H.schedule(),m,{},'exact');const r=records[m],p={RHin:Number($('rh').value)/100,kInt:Number($('k').value),eta:Number($('eta').value)/100,gCap:Number($('g').value)};pair=['free','guard'].map(mode=>D.solve(r.intervals,{...p,mode},true));$('kpis').innerHTML=[['Tanpa pembatas',f(pair[0].evaporated)+' kg'],['Dengan pembatas',f(pair[1].evaporated)+' kg']].map(([l,v])=>'<div class="kpi"><span>'+l+'</span><b>'+v+'</b></div>').join('');$('note').textContent=pair[1].targetReached?'Dalam asumsi ini, target model tercapai. Ini bukan bukti produk nyata sudah kering.':'Target model 4 kg air keluar belum tercapai dengan pembatas. Tidak menunjukkan lama pengeringan lapangan.';$('table').innerHTML=[['Panas bus (kWh)','heatBusKWh'],['Kadar air akhir (kg/kg kering)','finalX'],['Air tersisa (kg)','waterFinal'],['Puncak gradien (kg/kg kering)','maxGradient'],['Entalpi penguapan (kWh)','latentKWh'],['Pemanasan udara (kWh)','sensibleKWh'],['Rugi asumsi (kWh)','lossKWh'],['Panas tidak dipakai (kWh)','unusedKWh']].map(([l,k])=>'<tr><td>'+l+'</td>'+pair.map(r=>'<td>'+f(r[k])+'</td>').join('')+'</tr>').join('');$('status').textContent='Selesai · residu massa maksimum '+Math.max(...pair.map(r=>Math.abs(r.massResidual))).toExponential(2)+' kg';charts()}catch(e){$('status').textContent=e.message}}
+$('form').onsubmit=e=>{e.preventDefault();run()};$('reset').onclick=()=>{for(const [id,val] of Object.entries({strategy:'adaptive',rh:'75',k:'.20',eta:'70',g:'.06'}))$(id).value=val;run()};window.addEventListener('resize',charts);run();
+</script></body></html>
