@@ -44,28 +44,89 @@
  if(autoBtn)autoBtn.addEventListener('click',()=>{if(autoPlaying)stopDemoAuto(true);else startDemoAuto()});
  if(autoInterval)autoInterval.addEventListener('change',()=>{if(autoPlaying)scheduleDemoTick()});
 
- // Live Stage 01 animation: moving chart playhead + pulsing kiln & cartridge visuals
+ // Live Stage 01 telemetry engine: progressive reveal chart (NO spoilers ahead!),
+ // 3-station animated loop, speed/window controls, anomaly surge test & real event log.
  let liveHour=4.2,livePlaying=true,liveRaf=null,liveLast=0,focusSeries=null,maxDemoStored=1.5;
- const simToggle=$('demo-sim-toggle'),scrub=$('demo-hour-scrub'),cardKiln=$('demo-card-kiln'),cardBed=$('demo-card-bed');
+ let liveSpeed=2,liveWindow=48,surgeActive=false,liveSimCache=null,demoEvents=[],logFilter='all',lastLogKey='';
+ const simToggle=$('demo-sim-toggle'),scrub=$('demo-hour-scrub'),cardKiln=$('demo-card-kiln'),cardBed=$('demo-card-bed'),cardDryer=$('demo-card-dryer');
+ const surgeBtn=$('demo-surge-btn'),restartBtn=$('demo-restart-btn'),logList=$('demo-log-list');
  const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const RING_C=219.91;
 
+ function getLiveSim(){
+   if(liveSimCache)return liveSimCache;
+   const cfg=surgeActive?L.check({...L.reference,rh:90,g:0.04,pulse:2.4}):L.reference;
+   liveSimCache=surgeActive?L.simulate(cfg,true):UI.getReference();
+   if(!liveSimCache)return null;
+   buildDemoEvents(liveSimCache);
+   return liveSimCache;
+ }
+ function buildDemoEvents(sim){
+   const ev=[];let prevSrc=false,prevCharge=false,prevRel=false,prevCap=false;
+   const ht=sim.heat.trace,dt=sim.guard.trace;
+   ev.push({hour:0,cat:'kendali',tag:surgeActive?'UJI ANOMALI':'MULAI',msg:surgeActive?'Lonjakan diaktifkan: RH 90%, G maks 0,04 kg/kg, pulsa 2,4 kWh.':'Simulasi acuan dimulai (RH 75%, G maks 0,06 kg/kg).'});
+   for(const t of ht){
+     const onSrc=t.sourceKW>0.01,onCharge=t.action.startsWith('charge'),onRel=t.storeKW>0.01;
+     if(onSrc&&!prevSrc)ev.push({hour:t.hour,cat:'pasokan',tag:'PASOKAN',msg:`Pulsa panas tungku aktif (${fmt(t.sourceKW,2)} kW).`});
+     if(onCharge&&!prevCharge)ev.push({hour:t.hour,cat:'kartrid',tag:'KARTRID',msg:`Kartrid mulai menyimpan panas (${fmt(t.storedKWh,2)} kWh).`});
+     if(onRel&&!prevRel)ev.push({hour:t.hour,cat:'kartrid',tag:'PELEPASAN',msg:`Kartrid melepas panas ke pengering (${fmt(t.storeKW,2)} kW).`});
+     prevSrc=onSrc;prevCharge=onCharge;prevRel=onRel;
+   }
+   for(const d of dt){
+     const hitCap=d.gradient>=sim.config.g-0.0005;
+     if(hitCap&&!prevCap)ev.push({hour:d.h,cat:surgeActive?'anomali':'kendali',tag:'PEMBATAS G',msg:`Gradien menyentuh batas ${fmt(sim.config.g,2)} kg/kg — laju dibatasi.`});
+     prevCap=hitCap;
+   }
+   demoEvents=ev.sort((a,b)=>a.hour-b.hour);
+   lastLogKey='';
+ }
+ function renderEventLog(hour){
+   if(!logList)return;
+   const filtered=demoEvents.filter(e=>e.hour<=hour+0.05&&(logFilter==='all'||e.cat===logFilter||(logFilter==='kendali'&&e.cat==='anomali')));
+   const key=filtered.length+'|'+logFilter+'|'+(surgeActive?'1':'0');
+   if(key===lastLogKey)return;
+   lastLogKey=key;
+   if(!filtered.length){logList.replaceChildren(element('li','demo-log-empty','Belum ada peristiwa pada kategori ini.'));return}
+   logList.replaceChildren(...filtered.slice(-10).reverse().map(e=>{
+     const li=element('li','demo-log-item cat-'+e.cat);
+     const tag=element('div','demo-log-tag');
+     tag.append(element('span','demo-log-time','J'+fmt(e.hour,1)),document.createTextNode('· '+e.tag));
+     li.append(tag,element('div','demo-log-msg',e.msg));
+     return li;
+   }));
+ }
  function sampleTrace(trace,h){
    if(!trace||!trace.length)return null;
    let best=trace[0],min=Math.abs(trace[0].hour-h);
    for(let i=1;i<trace.length;i++){const d=Math.abs(trace[i].hour-h);if(d<min){min=d;best=trace[i]}}
    return best;
  }
- function updateLiveVisuals(pt,hour){
-   if(!pt)return;
+ function sampleDryer(trace,h){
+   if(!trace||!trace.length||h<=0.01)return {evaporated:0,gradient:0};
+   let best=trace[0],min=Math.abs(trace[0].h-h);
+   for(let i=1;i<trace.length;i++){const d=Math.abs(trace[i].h-h);if(d<min){min=d;best=trace[i]}}
+   return best;
+ }
+ function updateLiveVisuals(sim,pt,hour){
+   if(!pt||!sim)return;
    const src=pt.sourceKW,dem=pt.demandKW,del=pt.directKW+pt.storeKW,sto=pt.storedKWh;
+   const dp=sampleDryer(sim.guard.trace,hour);
+   set('demo-source-total',fmt(sim.heat.source));
+   set('demo-heat-total',fmt(sim.heat.served));
+   set('demo-active-mode',surgeActive?'Anomali · RH 90%':'Acuan · RH 75%');
+   set('demo-active-sub',surgeActive?'G 0,04 kg/kg · Pulsa 2,4 kWh':'G 0,06 kg/kg · Pulsa 1,5 kWh');
    set('demo-live-source',fmt(src,2)+' kW');
    set('demo-live-demand',fmt(dem,2)+' kW');
    set('demo-live-heat',fmt(del,2)+' kW');
    set('demo-kiln-badge',fmt(src,2)+' kW');
    set('demo-bed-badge',fmt(sto,2)+' kWh');
+   set('demo-clock-chip','JAM '+fmt(hour,1).padStart(4,'0')+' / 48,0');
    set('demo-scrub-readout','Jam '+fmt(hour,1)+' / 48');
-   if(scrub&&document.activeElement!==scrub){scrub.value=String(hour);const p=(hour/48)*100;scrub.style.setProperty('--pct',Math.max(0,Math.min(100,p))+'%')}
-   const glow=$('demo-kiln-glow');if(glow)glow.style.opacity=src>0.01?String(Math.min(1,0.35+src/2.2)):'0';
+   set('demo-window-end',liveWindow+' jam');
+   if(scrub&&document.activeElement!==scrub){scrub.value=String(hour);scrub.style.setProperty('--pct',Math.max(0,Math.min(100,(hour/48)*100))+'%')}
+
+   // Kiln glow & conduit 1
+   const glow=$('demo-kiln-glow');if(glow)glow.style.opacity=src>0.01?String(Math.min(1,0.35+src/2.4)):'0';
    const fill=$('demo-charge-fill');if(fill)fill.style.width=Math.max(0,Math.min(100,sto/maxDemoStored*100))+'%';
    const isCharge=pt.action&&pt.action.startsWith('charge');
    const isRelease=pt.storeKW>1e-5;
@@ -73,27 +134,49 @@
    if(cardKiln)cardKiln.classList.toggle('is-hot',src>0.01);
    if(cardBed)cardBed.classList.toggle('is-charged',sto>0.05||isRelease);
    set('demo-kiln-state',src>0.01?'Aktif mengirim panas':'Menunggu pulsa');
-   set('demo-bed-state',isCharge?'Sedang mengisi panas':isRelease?'Melepas panas ke bus':sto>0.05?'Menyimpan panas':'Kosong');
-   const cond=$('demo-conduit');
-   if(cond){
-     cond.classList.toggle('charging',isCharge||isDirect);
-     cond.classList.toggle('releasing',!isCharge&&!isDirect&&isRelease);
-     set('demo-conduit-label',isCharge?'Isi':isDirect?'Langsung':isRelease?'Lepas':'Siaga');
+   set('demo-bed-state',isCharge?'Sedang mengisi panas':isRelease?'Melepas panas':sto>0.05?'Menyimpan panas':'Kosong');
+   const c1=$('demo-conduit');
+   if(c1){
+     c1.classList.toggle('charging',isCharge||isDirect);
+     c1.classList.toggle('releasing',!isCharge&&!isDirect&&isRelease);
+     set('demo-conduit-label',isCharge?'Isi':isDirect?'Langsung':'Siaga');
    }
+   const c2=$('demo-conduit-out');
+   if(c2){
+     c2.classList.toggle('releasing',del>1e-5);
+     set('demo-conduit-out-label',del>1e-5?fmt(del,2)+' kW':'Siaga');
+   }
+   // Station 3: Dryer ring & gradient warning
+   const evap=dp.evaporated||0,grad=dp.gradient||0,pct=Math.min(100,evap/4*100);
+   const ring=$('demo-dryer-ring');if(ring)ring.setAttribute('stroke-dashoffset',String(RING_C*(1-pct/100)));
+   set('demo-dryer-pct',Math.round(pct)+'%');
+   set('demo-dryer-water',fmt(evap,2)+' kg');
+   set('demo-dryer-g',fmt(grad,3));
+   const hitCap=grad>=sim.config.g-0.0005;
+   if(cardDryer)cardDryer.classList.toggle('is-warn',hitCap);
+   set('demo-dryer-state',hitCap?'Batas G aktif!':del>1e-5?'Mengeringkan':'Menunggu panas');
+
    const phase=isCharge?'Mengisi media keramik':isDirect&&isRelease?'Saluran langsung & pelepasan':isDirect?'Penyaluran langsung':isRelease?'Melepas panas tersimpan':'Fase siaga';
-   set('demo-phase-caption','Jam '+fmt(hour,1)+' · '+phase);
+   set('demo-phase-caption',phase);
+   const pill=$('demo-live-pill'),pillText=$('demo-live-pill-text');
+   if(pill&&pillText){
+     pill.classList.toggle('paused',!livePlaying);
+     pill.classList.toggle('alert',livePlaying&&(surgeActive||hitCap));
+     pillText.textContent=!livePlaying?'DIJEDA':(hitCap?'PEMBATAS G AKTIF':surgeActive?'MODE ANOMALI':'SIMULASI BERJALAN');
+   }
+   renderEventLog(hour);
  }
  function syncSimBtn(){
    if(!simToggle)return;
    simToggle.setAttribute('aria-pressed',String(livePlaying));
-   simToggle.textContent=livePlaying?'Jeda grafik':'Putar grafik';
+   simToggle.textContent=livePlaying?'Jeda':'Putar';
  }
- function stopLiveChart(){livePlaying=false;if(liveRaf){cancelAnimationFrame(liveRaf);liveRaf=null}syncSimBtn()}
+ function stopLiveChart(){livePlaying=false;if(liveRaf){cancelAnimationFrame(liveRaf);liveRaf=null}syncSimBtn();if(UI.getPage()==='demo'&&step===0)drawDemoHeat()}
  function tickLive(ts){
    if(!livePlaying||UI.getPage()!=='demo'||step!==0){liveRaf=null;return}
    if(!liveLast)liveLast=ts;
    const dt=Math.min(0.1,(ts-liveLast)/1000);liveLast=ts;
-   liveHour=(liveHour+dt*4.2)%48;
+   liveHour=(liveHour+dt*(liveSpeed*1.6))%48;
    drawDemoHeat();
    liveRaf=requestAnimationFrame(tickLive);
  }
@@ -103,6 +186,27 @@
    if(!liveRaf)liveRaf=requestAnimationFrame(tickLive);
  }
  if(simToggle)simToggle.addEventListener('click',()=>{if(livePlaying)stopLiveChart();else startLiveChart()});
+ if(restartBtn)restartBtn.addEventListener('click',()=>{liveHour=0.2;lastLogKey='';startLiveChart()});
+ if(surgeBtn)surgeBtn.addEventListener('click',()=>{
+   surgeActive=!surgeActive;surgeBtn.setAttribute('aria-pressed',String(surgeActive));
+   surgeBtn.textContent=surgeActive?'Kembali acuan':'Uji anomali';
+   liveSimCache=null;lastLogKey='';drawDemoHeat();
+   UI.toast(surgeActive?'Uji anomali aktif: RH 90%, G 0,04 kg/kg, pulsa 2,4 kWh.':'Kembali ke skenario acuan.');
+ });
+ qa('[data-demo-speed]').forEach(b=>b.addEventListener('click',()=>{
+   liveSpeed=Number(b.dataset.demoSpeed)||2;
+   qa('[data-demo-speed]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ }));
+ qa('[data-demo-window]').forEach(b=>b.addEventListener('click',()=>{
+   liveWindow=Number(b.dataset.demoWindow)||48;
+   qa('[data-demo-window]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+   drawDemoHeat();
+ }));
+ qa('[data-log-filter]').forEach(b=>b.addEventListener('click',()=>{
+   logFilter=b.dataset.logFilter||'all';
+   qa('[data-log-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+   lastLogKey='';renderEventLog(liveHour);
+ }));
  if(scrub)scrub.addEventListener('input',()=>{
    stopLiveChart();liveHour=Number(scrub.value);
    scrub.style.setProperty('--pct',(liveHour/48*100)+'%');
@@ -113,69 +217,84 @@
    qa('[data-demo-focus]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.demoFocus===focusSeries)));
    if(cardKiln)cardKiln.classList.toggle('is-selected',focusSeries==='source');
    if(cardBed)cardBed.classList.toggle('is-selected',focusSeries==='heat');
+   if(cardDryer)cardDryer.classList.toggle('is-selected',focusSeries==='demand');
    drawDemoHeat();
  }
  qa('[data-demo-focus]').forEach(b=>b.addEventListener('click',()=>toggleFocusSeries(b.dataset.demoFocus)));
- if(cardKiln){
-   cardKiln.addEventListener('click',()=>toggleFocusSeries('source'));
-   cardKiln.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleFocusSeries('source')}});
- }
- if(cardBed){
-   cardBed.addEventListener('click',()=>toggleFocusSeries('heat'));
-   cardBed.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleFocusSeries('heat')}});
+ for(const [card,key] of [[cardKiln,'source'],[cardBed,'heat'],[cardDryer,'demand']]){
+   if(!card)continue;
+   card.addEventListener('click',()=>toggleFocusSeries(key));
+   card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleFocusSeries(key)}});
  }
 
+ function getChartBounds(){
+   const active=demoHoverHour!==null?demoHoverHour:liveHour;
+   const tMax=liveWindow;
+   const start=tMax===48?0:Math.max(0,Math.min(48-tMax,active-tMax*0.75));
+   return {start,end:start+tMax,span:tMax,active};
+ }
  function hideDemoTip(){if(demoTip)demoTip.hidden=true;if(demoHoverHour!==null){demoHoverHour=null;drawDemoHeat()}}
  function drawDemoHeat(){
    if(UI.getPage()!=='demo'||step!==0)return;
-   const r=UI.getReference(),rect=canvas.getBoundingClientRect();if(!r||rect.width<20||rect.height<20)return;
+   const r=getLiveSim(),rect=canvas.getBoundingClientRect();if(!r||rect.width<20||rect.height<20)return;
    const w=rect.width,h=rect.height,dpr=Math.min(2,window.devicePixelRatio||1);
    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
    const g=canvas.getContext('2d');if(!g)return;g.scale(dpr,dpr);
    const trace=r.heat.trace;
    maxDemoStored=Math.max(0.5,...trace.map(t=>t.storedKWh));
-   const max=Math.max(.1,...trace.map(t=>Math.max(t.sourceKW,t.demandKW,t.directKW+t.storeKW)))*1.08;
-   const pad={l:47,r:14,t:28,b:38},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b,x=t=>pad.l+t/48*pw,y=v=>pad.t+(1-v/max)*ph;
+   const max=Math.max(.1,...trace.map(t=>Math.max(t.sourceKW,t.demandKW,t.directKW+t.storeKW)))*1.1;
+   const {start,end,span,active:activeHour}=getChartBounds();
+   const pad={l:47,r:14,t:28,b:38},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b,x=t=>pad.l+(t-start)/span*pw,y=v=>pad.t+(1-v/max)*ph;
    g.font='700 11px Manrope,system-ui,sans-serif';g.fillStyle=color('axis');g.fillText('kW',pad.l,14);
    g.font='11px Manrope,system-ui,sans-serif';
    for(let i=0;i<=4;i++){let val=max*i/4,yy=y(val);g.strokeStyle=color('grid');g.lineWidth=1;g.beginPath();g.moveTo(pad.l,yy);g.lineTo(w-pad.r,yy);g.stroke();g.textAlign='right';g.fillText(fmt(val,1),pad.l-7,yy+4)}
-   g.textAlign='center';const inc=w<480?12:8;for(let t=0;t<=48;t+=inc){g.fillText(t,x(t),h-16)}g.fillText('Waktu (jam)',pad.l+pw/2,h-2);
+   g.textAlign='center';
+   const inc=span<=12?2:span<=24?4:(w<480?12:8);
+   const firstTick=Math.ceil(start/inc)*inc;
+   for(let t=firstTick;t<=end+0.01;t+=inc){g.fillText(String(Math.round(t)),x(t),h-16)}
+   g.fillText('Waktu (jam)',pad.l+pw/2,h-2);
 
-   const activeHour=demoHoverHour!==null?demoHoverHour:liveHour;
    const lines=[
-     {id:'source',label:'Pasokan',key:t=>t.sourceKW,c:color('free'),dash:[],fill:'18'},
+     {id:'source',label:'Pasokan',key:t=>t.sourceKW,c:color('free'),dash:[],fill:'22'},
      {id:'demand',label:'Kebutuhan',key:t=>t.demandKW,c:color('demand'),dash:[5,3],fill:''},
-     {id:'heat',label:'Tersalur',key:t=>t.directKW+t.storeKW,c:color('heat'),dash:[],fill:'28'}
+     {id:'heat',label:'Tersalur',key:t=>t.directKW+t.storeKW,c:color('heat'),dash:[],fill:'2c'}
    ];
+   // STRICT progressive reveal: ZERO curves drawn ahead of activeHour!
+   const sub=trace.filter(t=>t.hour>=start-0.08&&t.hour<=activeHour+0.08);
    g.lineJoin='round';g.lineCap='round';
-   // Draw full subtle background ghost lines so judges see total shape
-   lines.forEach(({id,key,c,dash})=>{
-     g.save();g.globalAlpha=focusSeries&&focusSeries!==id?0.08:0.22;
-     g.strokeStyle=c;g.lineWidth=1.5;g.setLineDash(dash);g.beginPath();
-     trace.forEach((t,i)=>i?g.lineTo(x(t.hour),y(key(t))):g.moveTo(x(t.hour),y(key(t))));
-     g.stroke();g.restore();
-   });
-   // Draw bright revealed lines up to activeHour
-   const sub=trace.filter(t=>t.hour<=activeHour+0.08);
+   g.save();g.beginPath();g.rect(pad.l,pad.t,pw,ph+1);g.clip();
    lines.forEach(({id,key,c,dash,fill})=>{
      const dimmed=focusSeries&&focusSeries!==id;
-     g.save();g.globalAlpha=dimmed?0.2:1;
-     if(fill&&sub.length>1){g.fillStyle=c+fill;g.beginPath();g.moveTo(x(sub[0].hour),h-pad.b);sub.forEach(t=>g.lineTo(x(t.hour),y(key(t))));g.lineTo(x(sub[sub.length-1].hour),h-pad.b);g.closePath();g.fill()}
-     if(sub.length>1){g.strokeStyle=c;g.lineWidth=focusSeries===id?3.2:(dash.length?2.1:2.6);g.setLineDash(dash);g.beginPath();sub.forEach((t,i)=>i?g.lineTo(x(t.hour),y(key(t))):g.moveTo(x(t.hour),y(key(t))));g.stroke()}
+     g.save();g.globalAlpha=dimmed?0.18:1;
+     if(fill&&sub.length>1){
+       const grad=g.createLinearGradient(0,pad.t,0,h-pad.b);
+       grad.addColorStop(0,c+fill);grad.addColorStop(1,c+'04');
+       g.fillStyle=grad;g.beginPath();
+       g.moveTo(x(sub[0].hour),h-pad.b);sub.forEach(t=>g.lineTo(x(t.hour),y(key(t))));
+       g.lineTo(x(sub[sub.length-1].hour),h-pad.b);g.closePath();g.fill();
+     }
+     if(sub.length>1){
+       g.strokeStyle=c;g.lineWidth=focusSeries===id?3.2:(dash.length?2.1:2.6);g.setLineDash(dash);
+       g.beginPath();sub.forEach((t,i)=>i?g.lineTo(x(t.hour),y(key(t))):g.moveTo(x(t.hour),y(key(t))));g.stroke();
+     }
      g.restore();
    });
-   // Moving playhead & glowing sample dots
+   g.restore();
+
+   // Moving playhead & glowing active dots
    const pt=sampleTrace(trace,activeHour);
    if(pt){
      const hx=x(pt.hour);
-     g.strokeStyle='rgba(27,27,25,0.45)';g.lineWidth=1.2;g.setLineDash([3,3]);g.beginPath();g.moveTo(hx,pad.t);g.lineTo(hx,h-pad.b);g.stroke();g.setLineDash([]);
-     lines.forEach(({id,key,c})=>{
-       if(focusSeries&&focusSeries!==id)return;
-       const yy=y(key(pt));
-       g.beginPath();g.arc(hx,yy,7,0,Math.PI*2);g.fillStyle=c+'28';g.fill();
-       g.beginPath();g.arc(hx,yy,4.4,0,Math.PI*2);g.fillStyle=c;g.fill();g.strokeStyle='#fff';g.lineWidth=1.8;g.stroke();
-     });
-     updateLiveVisuals(pt,pt.hour);
+     if(hx>=pad.l-2&&hx<=w-pad.r+2){
+       g.strokeStyle='rgba(27,27,25,0.45)';g.lineWidth=1.2;g.setLineDash([3,3]);g.beginPath();g.moveTo(hx,pad.t);g.lineTo(hx,h-pad.b);g.stroke();g.setLineDash([]);
+       lines.forEach(({id,key,c})=>{
+         if(focusSeries&&focusSeries!==id)return;
+         const yy=y(key(pt));
+         g.beginPath();g.arc(hx,yy,7.5,0,Math.PI*2);g.fillStyle=c+'30';g.fill();
+         g.beginPath();g.arc(hx,yy,4.5,0,Math.PI*2);g.fillStyle=c;g.fill();g.strokeStyle='#fff';g.lineWidth=1.8;g.stroke();
+       });
+     }
+     updateLiveVisuals(r,pt,pt.hour);
      if(demoHoverHour!==null&&demoTip){
        demoTip.replaceChildren(element('strong','','Jam '+fmt(pt.hour,1)));
        lines.forEach(({label,key,c})=>{
@@ -190,14 +309,16 @@
  }
  canvas.addEventListener('pointermove',e=>{
    const rect=canvas.getBoundingClientRect();if(rect.width<=61)return;
-   const hr=(e.clientX-rect.left-47)/(rect.width-61)*48;
+   const {start,span}=getChartBounds();
+   const hr=start+(e.clientX-rect.left-47)/(rect.width-61)*span;
    if(hr<0||hr>48){hideDemoTip();return}
    demoHoverHour=Math.round(hr*2)/2;drawDemoHeat();
  });
  canvas.addEventListener('pointerleave',hideDemoTip);
  canvas.addEventListener('click',e=>{
    const rect=canvas.getBoundingClientRect();if(rect.width<=61)return;
-   const hr=Math.max(0,Math.min(48,(e.clientX-rect.left-47)/(rect.width-61)*48));
+   const {start,span}=getChartBounds();
+   const hr=Math.max(0,Math.min(48,start+(e.clientX-rect.left-47)/(rect.width-61)*span));
    stopLiveChart();liveHour=Math.round(hr*2)/2;drawDemoHeat();
  });
 
