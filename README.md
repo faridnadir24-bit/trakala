@@ -1,6 +1,19 @@
-# TERAKALA — Laboratorium termal V8.5
+# TERAKALA — Laboratorium termal V9.0
 
 Purwarupa komputasi IYIEC 2027 oleh Farid Nadir Amrulloh dan Muhamad Daffa Amrulloh.
+
+## Pembaruan antarmuka V9.0
+
+- **Design system terpadu:** Lima file CSS lama (`style.css`, `interface-v82.css`, `experience-v83.css`, `identity-v84.css`, `studio.css`) dirapikan menjadi satu stylesheet bersih di `public/assets/identity-v84.css`, dan aset tak terpakai (`keramik-context.webp`) dihapus.
+- **Ikon SVG & navigasi modern:** Navigasi desktop (frosted sticky header) dan tab bar bawah HP memakai ikon SVG konsisten tanpa overflow hingga lebar 320 px.
+- **Pratinjau visual RH di Beranda:** Tiga kartu perbandingan interaktif (`55%`, `75%`, `90%`) langsung menampilkan grafik batang tanpa/dengan pembatas.
+- **Simulator real-time:** Slider terpadu untuk 8 parameter utama langsung menghitung ulang secara otomatis; input angka tetap mendukung mode edit batch dengan tombol **Hitung simulasi** atau opsi **Hitung otomatis**.
+- **Badge delta langsung & skenario tersimpan:** Empat kartu KPI atas langsung menampilkan selisih terhadap acuan/pembanding. Bagian **Selisih** mendukung bookmark hingga 8 skenario lokal di `localStorage`.
+- **Tooltip grafik interaktif:** Grafik **Jejak pengeringan** dan grafik **Demo juri** menampilkan crosshair serta tooltip nilai tepat mengikuti kursor.
+- **Diagram energi SVG beranimasi:** Halaman **Rancangan** menampilkan skema vektor interaktif dengan animasi aliran panas aktif dan tingkat pengisian kartrid keramik mengikuti nilai `storedKWh`.
+- **Perbaikan tes lintas OS:** `tests/studio.test.cjs` menormalisasi pemisah path agar `node --test tests/*.test.cjs` lulus **27/27** di Windows maupun Linux.
+
+Mesin ilmiah asli (`dispatch-v7.js`, `dryer-v8.js`, `lab.js`, `scenario-link.js`) serta paket reproduksi V6–V8 tidak diubah.
 
 ## Menjalankan demo
 

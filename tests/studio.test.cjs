@@ -33,7 +33,7 @@ test('all local styles, scripts, illustrations, font files and research archives
   for (const file of paths.filter(f=>f.endsWith('.css'))) {
     const css = fs.readFileSync(path.join(root,file),'utf8');
     for(const [,url] of css.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)){
-      if(!url.includes(':'))paths.push(path.join(path.dirname(file),url));
+      if(!url.includes(':'))paths.push(path.join(path.dirname(file),url).replace(/\\/g,'/'));
     }
   }
   assert.equal(paths.filter(p=>p.endsWith('.zip')).length,3);
