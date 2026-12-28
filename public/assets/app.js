@@ -16,7 +16,8 @@ function el(tag,cls,txt){let x=document.createElement(tag);if(cls)x.className=cl
 function replace(id,...nodes){$(id).replaceChildren(...nodes)}
 function describe(c){return `${L.labels[c.strategy]} · RH ${format(c.rh,0)}% · k ${format(c.k,2)} jam⁻¹ · η ${format(c.eta,0)}% · G ${format(c.g,2)} · pulsa ${format(c.pulse,1)} kWh · ${format(c.hot,0)} °C · geser ${format(c.shift,0)} jam · kebutuhan ×${format(c.demand,2)}`}
 function formConfig(){const c={strategy:$('strategy').value};for(const id of numFields)c[id]=Number($(id).value);return L.check(c)}
-function syncSliders(){for(const id of numFields){const s=q(`[data-slider-for="${id}"]`);if(s&&$(id).value!=='')s.value=$(id).value}}
+function paintSlider(s){if(!s)return;const lo=Number(s.min)||0,hi=Number(s.max)||100,v=Number(s.value);const p=hi>lo?((v-lo)/(hi-lo))*100:0;s.style.setProperty('--pct',Math.max(0,Math.min(100,p))+'%')}
+function syncSliders(){for(const id of numFields){const s=q(`[data-slider-for="${id}"]`);if(s&&$(id).value!==''){s.value=$(id).value;paintSlider(s)}}paintSlider($('hour'));paintSlider($('flow-hour'))}
 function fillForm(c){for(const [k,v] of Object.entries(c))$(k).value=String(v);$('preset').value=L.findPreset(c);syncSliders()}
 function status(message,error=false){set('form-status',message);$('form-status').classList.toggle('error',error)}
 function scenarioState(value){
@@ -59,7 +60,7 @@ $('resume-edit').addEventListener('click',editParameters);
 
 function toast(msg){const t=$('toast');clearTimeout(toastTimer);t.textContent=msg;t.hidden=false;toastTimer=setTimeout(()=>{t.hidden=true},3800)}
 function stopClock(name){const c=clocks[name];if(c.timer!==null){clearInterval(c.timer);c.timer=null}const b=$(c.button);b.setAttribute('aria-pressed','false');b.textContent='Putar'}
-function renderClock(name){if(name==='flow')renderFlow();else{drawTrace();renderTraceReadouts()}}
+function renderClock(name){paintSlider($(clocks[name].slider));if(name==='flow')renderFlow();else{drawTrace();renderTraceReadouts()}}
 function setClock(name,value){const c=clocks[name];$(c.slider).value=String(Math.max(0,Math.min(48,Math.round(value*2)/2)));renderClock(name)}
 function stepClock(name,step){stopClock(name);setClock(name,Number($(clocks[name].slider).value)+step)}
 function playClock(name){
@@ -234,12 +235,24 @@ function drawTrace(){
   const w=rect.width,h=rect.height,d=Math.min(window.devicePixelRatio||1,2);
   c.width=Math.floor(w*d);c.height=Math.floor(h*d);
   const g=c.getContext('2d');if(!g)return;g.setTransform(d,0,0,d,0,0);
-  const data=chartData(),left=47,right=12,top=29,bottom=36,pw=w-left-right,ph=h-top-bottom,px=v=>left+v/48*pw,py=v=>top+(1-v/data.max)*ph;
-  g.font='12px system-ui';g.lineWidth=1;g.fillStyle=colors.axis;g.textAlign='left';g.fillText(data.unit,left,14);
-  for(let i=0;i<=4;i++){const v=data.max*i/4,y=py(v);g.strokeStyle=colors.grid;g.beginPath();g.moveTo(left,y);g.lineTo(w-right,y);g.stroke();g.fillStyle=colors.axis;g.textAlign='right';g.fillText(format(v,data.unit==='kW'?1:2),left-7,y+4)}
+  const data=chartData(),left=49,right=14,top=30,bottom=36,pw=w-left-right,ph=h-top-bottom,px=v=>left+v/48*pw,py=v=>top+(1-v/data.max)*ph;
+  g.font='700 11px Manrope,system-ui,sans-serif';g.lineWidth=1;g.fillStyle=colors.axis;g.textAlign='left';g.fillText(data.unit,left,15);
+  g.font='11px Manrope,system-ui,sans-serif';
+  for(let i=0;i<=4;i++){const v=data.max*i/4,y=py(v);g.strokeStyle=colors.grid;g.beginPath();g.moveTo(left,y);g.lineTo(w-right,y);g.stroke();g.fillStyle=colors.axis;g.textAlign='right';g.fillText(format(v,data.unit==='kW'?1:2),left-8,y+4)}
   const ticks=w<420?12:8;g.textAlign='center';g.fillStyle=colors.axis;for(let t=0;t<=48;t+=ticks)g.fillText(t,px(t),h-16);g.fillText('Waktu (jam)',left+pw/2,h-2);
-  if(data.target!==null){g.strokeStyle=colors.target;g.setLineDash([4,4]);g.beginPath();g.moveTo(left,py(data.target));g.lineTo(w-right,py(data.target));g.stroke();g.setLineDash([])}
-  for(const line of data.lines){g.strokeStyle=line.c;g.lineWidth=2.3;g.setLineDash(line.dash||[]);g.beginPath();line.points.forEach(([x,y],i)=>{if(i)g.lineTo(px(x),py(y));else g.moveTo(px(x),py(y))});g.stroke();g.setLineDash([])}
+  if(data.target!==null){const ty=py(data.target);g.strokeStyle=colors.target;g.lineWidth=1.1;g.setLineDash([4,4]);g.beginPath();g.moveTo(left,ty);g.lineTo(w-right,ty);g.stroke();g.setLineDash([]);g.fillStyle=colors.target;g.textAlign='right';g.font='700 10px Manrope,system-ui,sans-serif';g.fillText((chartType==='gradient'?'Batas ':'Target ')+format(data.target,2),w-right-2,Math.max(top+11,ty-5))}
+  g.lineJoin='round';g.lineCap='round';
+  // Subtle area gradient under primary solid curve
+  const primary=data.lines.find(l=>!l.dash?.length)||data.lines[0];
+  if(primary&&primary.points.length>1){
+    const grad=g.createLinearGradient(0,top,0,h-bottom);
+    grad.addColorStop(0,primary.c+'22');grad.addColorStop(1,primary.c+'02');
+    g.fillStyle=grad;g.beginPath();
+    primary.points.forEach(([x,y],i)=>{if(i)g.lineTo(px(x),py(y));else g.moveTo(px(x),py(y))});
+    g.lineTo(px(primary.points[primary.points.length-1][0]),h-bottom);
+    g.lineTo(px(primary.points[0][0]),h-bottom);g.closePath();g.fill();
+  }
+  for(const line of data.lines){g.strokeStyle=line.c;g.lineWidth=line.dash?.length?2.0:2.5;g.setLineDash(line.dash||[]);g.beginPath();line.points.forEach(([x,y],i)=>{if(i)g.lineTo(px(x),py(y));else g.moveTo(px(x),py(y))});g.stroke();g.setLineDash([])}
   // Pinned inspection marker
   const hour=Number($('hour').value);
   g.strokeStyle=colors.target;g.lineWidth=1.1;g.setLineDash([3,3]);g.beginPath();g.moveTo(px(hour),top);g.lineTo(px(hour),h-bottom);g.stroke();g.setLineDash([]);
@@ -269,15 +282,15 @@ function drawTrace(){
 
 chartCanvas.addEventListener('pointermove',e=>{
   if(!result||page!=='simulasi')return;
-  const rect=chartCanvas.getBoundingClientRect();if(rect.width<=59)return;
-  const hr=(e.clientX-rect.left-47)/(rect.width-59)*48;
+  const rect=chartCanvas.getBoundingClientRect();if(rect.width<=63)return;
+  const hr=(e.clientX-rect.left-49)/(rect.width-63)*48;
   if(hr<0||hr>48){hideTooltip();return}
   hoverHour=Math.round(hr*2)/2;drawTrace();
 });
 chartCanvas.addEventListener('pointerleave',hideTooltip);
 chartCanvas.addEventListener('click',e=>{
-  const rect=chartCanvas.getBoundingClientRect();if(rect.width<=59)return;
-  stopClock('trace');setClock('trace',(e.clientX-rect.left-47)/(rect.width-59)*48);
+  const rect=chartCanvas.getBoundingClientRect();if(rect.width<=63)return;
+  stopClock('trace');setClock('trace',(e.clientX-rect.left-49)/(rect.width-63)*48);
 });
 
 function comparePair(label,entries,scale,dec=3){
@@ -428,8 +441,8 @@ qa('[data-chart]').forEach(b=>{b.addEventListener('click',()=>{
   qa('[data-chart]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b))});
   drawTrace();renderTraceReadouts();
 })});
-$('hour').addEventListener('input',()=>{stopClock('trace');drawTrace();renderTraceReadouts()});
-$('flow-hour').addEventListener('input',()=>{stopClock('flow');renderFlow()});
+$('hour').addEventListener('input',()=>{stopClock('trace');paintSlider($('hour'));drawTrace();renderTraceReadouts()});
+$('flow-hour').addEventListener('input',()=>{stopClock('flow');paintSlider($('flow-hour'));renderFlow()});
 $('trace-play').addEventListener('click',()=>playClock('trace'));
 $('flow-play').addEventListener('click',()=>playClock('flow'));
 $('trace-back').addEventListener('click',()=>stepClock('trace',-1));

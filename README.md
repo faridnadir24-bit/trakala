@@ -1,4 +1,4 @@
-# TERAKALA — Laboratorium termal V9.0
+# TERAKALA — Laboratorium termal V10
 
 Purwarupa komputasi IYIEC 2027 oleh Farid Nadir Amrulloh dan Muhamad Daffa Amrulloh.
 

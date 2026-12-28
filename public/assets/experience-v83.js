@@ -19,16 +19,21 @@
    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
    const g=canvas.getContext('2d');if(!g)return;g.scale(dpr,dpr);
    const trace=r.heat.trace,max=Math.max(.1,...trace.map(t=>Math.max(t.sourceKW,t.demandKW,t.directKW+t.storeKW)))*1.08;
-   const pad={l:45,r:13,t:28,b:38},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b,x=t=>pad.l+t/48*pw,y=v=>pad.t+(1-v/max)*ph;
-   g.font='12px system-ui';g.fillStyle=color('axis');g.fillText('kW',pad.l,13);
-   for(let i=0;i<=4;i++){let val=max*i/4,yy=y(val);g.strokeStyle=color('grid');g.lineWidth=1;g.beginPath();g.moveTo(pad.l,yy);g.lineTo(w-pad.r,yy);g.stroke();g.textAlign='right';g.fillText(fmt(val,1),pad.l-6,yy+4)}
+   const pad={l:47,r:14,t:28,b:38},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b,x=t=>pad.l+t/48*pw,y=v=>pad.t+(1-v/max)*ph;
+   g.font='700 11px Manrope,system-ui,sans-serif';g.fillStyle=color('axis');g.fillText('kW',pad.l,14);
+   g.font='11px Manrope,system-ui,sans-serif';
+   for(let i=0;i<=4;i++){let val=max*i/4,yy=y(val);g.strokeStyle=color('grid');g.lineWidth=1;g.beginPath();g.moveTo(pad.l,yy);g.lineTo(w-pad.r,yy);g.stroke();g.textAlign='right';g.fillText(fmt(val,1),pad.l-7,yy+4)}
    g.textAlign='center';const inc=w<480?12:8;for(let t=0;t<=48;t+=inc){g.fillText(t,x(t),h-16)}g.fillText('Waktu (jam)',pad.l+pw/2,h-2);
    const lines=[
-     {label:'Pasokan',key:t=>t.sourceKW,c:color('free'),dash:[]},
-     {label:'Kebutuhan',key:t=>t.demandKW,c:color('demand'),dash:[5,3]},
-     {label:'Tersalur',key:t=>t.directKW+t.storeKW,c:color('heat'),dash:[]}
+     {label:'Pasokan',key:t=>t.sourceKW,c:color('free'),dash:[],fill:'18'},
+     {label:'Kebutuhan',key:t=>t.demandKW,c:color('demand'),dash:[5,3],fill:''},
+     {label:'Tersalur',key:t=>t.directKW+t.storeKW,c:color('heat'),dash:[],fill:'26'}
    ];
-   lines.forEach(({key,c,dash})=>{g.strokeStyle=c;g.lineWidth=2.2;g.setLineDash(dash);g.beginPath();trace.forEach((t,i)=>i?g.lineTo(x(t.hour),y(key(t))):g.moveTo(x(t.hour),y(key(t))));g.stroke();g.setLineDash([])});
+   g.lineJoin='round';g.lineCap='round';
+   lines.forEach(({key,c,dash,fill})=>{
+     if(fill&&trace.length>1){g.fillStyle=c+fill;g.beginPath();g.moveTo(x(trace[0].hour),h-pad.b);trace.forEach(t=>g.lineTo(x(t.hour),y(key(t))));g.lineTo(x(trace[trace.length-1].hour),h-pad.b);g.closePath();g.fill()}
+     g.strokeStyle=c;g.lineWidth=dash.length?2:2.4;g.setLineDash(dash);g.beginPath();trace.forEach((t,i)=>i?g.lineTo(x(t.hour),y(key(t))):g.moveTo(x(t.hour),y(key(t))));g.stroke();g.setLineDash([]);
+   });
    if(demoHoverHour!==null&&demoTip){
      const pt=trace.reduce((a,b)=>Math.abs(a.hour-demoHoverHour)<=Math.abs(b.hour-demoHoverHour)?a:b);
      const hx=x(pt.hour);
@@ -47,7 +52,7 @@
  }
  canvas.addEventListener('pointermove',e=>{
    const rect=canvas.getBoundingClientRect();if(rect.width<=60)return;
-   const hr=(e.clientX-rect.left-45)/(rect.width-58)*48;
+   const hr=(e.clientX-rect.left-47)/(rect.width-61)*48;
    if(hr<0||hr>48){hideDemoTip();return}
    demoHoverHour=Math.round(hr*2)/2;drawDemoHeat();
  });
