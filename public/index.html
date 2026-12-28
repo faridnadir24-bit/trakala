@@ -198,27 +198,57 @@
           </div>
           <p class="demo-note">Tidak menggunakan profil tungku hasil pengukuran di Plered.</p>
         </div>
-        <div class="demo-visual-pair" aria-label="Alur visual dari tungku menuju kartrid penyimpan panas">
-          <figure class="demo-kiln-card">
-            <img src="assets/tungku.webp" alt="Tungku menyala dan gerabah tanah liat">
-            <figcaption><strong>01 · Sumber panas</strong><span>Tungku keramik</span></figcaption>
+        <div class="demo-visual-pair" id="demo-visual-pair" aria-label="Alur visual interaktif dari tungku menuju kartrid penyimpan panas">
+          <figure class="demo-kiln-card demo-interactive-card" id="demo-card-kiln" tabindex="0" role="button" aria-label="Sorot pasokan panas dari tungku pada grafik">
+            <div class="demo-media-wrap">
+              <img src="assets/tungku.webp" alt="Tungku menyala dan gerabah tanah liat">
+              <span class="demo-kiln-glow" id="demo-kiln-glow" aria-hidden="true"></span>
+              <span class="demo-live-badge" id="demo-kiln-badge">0,000 kW</span>
+            </div>
+            <figcaption><strong>01 · Tungku keramik</strong><span id="demo-kiln-state">Sumber panas</span></figcaption>
           </figure>
-          <span class="demo-pair-arrow" aria-hidden="true">→</span>
-          <figure class="demo-figure">
-            <img src="assets/rancangan-kartrid.png" alt="Studi bentuk dua kartrid media pecahan gerabah">
-            <figcaption><strong>02 · Penyimpanan</strong><span>Kartrid gerabah V6</span></figcaption>
+          <div class="demo-conduit" id="demo-conduit" aria-hidden="true">
+            <svg viewBox="0 0 60 28" class="demo-conduit-svg">
+              <line class="conduit-base" x1="2" y1="14" x2="54" y2="14"/>
+              <line class="conduit-flow" x1="2" y1="14" x2="54" y2="14"/>
+              <path class="conduit-head" d="M47 8l7 6-7 6"/>
+            </svg>
+            <small id="demo-conduit-label">Siaga</small>
+          </div>
+          <figure class="demo-figure demo-interactive-card" id="demo-card-bed" tabindex="0" role="button" aria-label="Sorot panas tersalur dari kartrid pada grafik">
+            <div class="demo-media-wrap">
+              <img src="assets/rancangan-kartrid.png" alt="Studi bentuk dua kartrid media pecahan gerabah">
+              <span class="demo-live-badge glaze" id="demo-bed-badge">0,000 kWh</span>
+            </div>
+            <div class="demo-charge-bar" aria-hidden="true"><i id="demo-charge-fill"></i></div>
+            <figcaption><strong>02 · Kartrid gerabah V6</strong><span id="demo-bed-state">Penyimpanan</span></figcaption>
           </figure>
         </div>
       </div>
       <div class="demo-plot panel">
         <div class="panel-heading">
-          <div><h2>Ketidaksesuaian waktu pasokan dan kebutuhan</h2><p>Skenario acuan adaptif · arahkan kursor pada grafik untuk membaca nilai</p></div>
-          <a class="btn subtle" href="#rancangan">Eksplorasi aliran per jam</a>
+          <div>
+            <h2>Ketidaksesuaian waktu pasokan dan kebutuhan</h2>
+            <p id="demo-phase-caption">Jam 0,0 · klik atau geser untuk memeriksa alokasi panas 48 jam</p>
+          </div>
+          <div class="demo-chart-actions">
+            <button type="button" class="btn subtle" id="demo-sim-toggle" aria-pressed="true">Jeda grafik</button>
+            <a class="btn subtle" href="#rancangan">Detail aliran</a>
+          </div>
         </div>
-        <div class="legend"><span><i class="key-source"></i>Pasokan tersedia</span><span><i class="key-demand legend-dashed"></i>Kebutuhan bus</span><span><i class="key-heat"></i>Panas tersalur</span></div>
+        <div class="legend demo-legend-interactive">
+          <button type="button" class="legend-btn" data-demo-focus="source"><i class="key-source"></i>Pasokan tersedia <b id="demo-live-source">0,00 kW</b></button>
+          <button type="button" class="legend-btn" data-demo-focus="demand"><i class="key-demand legend-dashed"></i>Kebutuhan bus <b id="demo-live-demand">0,00 kW</b></button>
+          <button type="button" class="legend-btn" data-demo-focus="heat"><i class="key-heat"></i>Panas tersalur <b id="demo-live-heat">0,00 kW</b></button>
+        </div>
         <div class="chart-wrap">
-          <canvas id="demo-heat-chart" role="img" aria-label="Grafik pasokan panas, kebutuhan dan daya tersalur selama 48 jam"></canvas>
+          <canvas id="demo-heat-chart" role="img" aria-label="Grafik animasi pasokan panas, kebutuhan dan daya tersalur selama 48 jam"></canvas>
           <div class="chart-tooltip" id="demo-heat-tooltip" hidden></div>
+        </div>
+        <div class="demo-scrub">
+          <label for="demo-hour-scrub" class="sr-only">Geser jam simulasi pada grafik demo</label>
+          <input id="demo-hour-scrub" type="range" min="0" max="48" step="0.2" value="0">
+          <div class="timeline-scale"><span>0 jam</span><span id="demo-scrub-readout">Jam 0,0 / 48</span><span>48 jam</span></div>
         </div>
       </div>
     </div>
