@@ -160,30 +160,55 @@
         <h1>Demonstrasi TERAKALA</h1>
         <p>Tiga tahap untuk menelusuri persoalan, mekanisme kendali, dan bukti komputasi tanpa mengubah skenario aktif laboratorium.</p>
       </div>
-      <a href="#beranda" class="btn outline">Kembali ke beranda</a>
+      <div class="demo-intro-actions">
+        <div class="demo-auto-bar" role="group" aria-label="Kontrol putar otomatis demo">
+          <button type="button" class="btn primary" id="demo-auto-toggle" aria-pressed="false">
+            <svg class="ico ico-sm ico-fill" id="demo-auto-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5L4 2.5Z"/></svg>
+            <span id="demo-auto-label">Putar otomatis</span>
+          </button>
+          <label for="demo-auto-interval" class="sr-only">Durasi per tahap</label>
+          <select id="demo-auto-interval" class="demo-interval" title="Durasi tiap tahap">
+            <option value="6">6 dtk</option>
+            <option value="8" selected>8 dtk</option>
+            <option value="12">12 dtk</option>
+          </select>
+          <label class="demo-loop-toggle" for="demo-auto-loop">
+            <input type="checkbox" id="demo-auto-loop" checked>
+            <span>Ulangi</span>
+          </label>
+        </div>
+        <a href="#beranda" class="btn outline">Kembali ke beranda</a>
+      </div>
     </div>
 
     <ol class="demo-steps" aria-label="Tahap demonstrasi">
-      <li><button data-demo-step="0" aria-current="step"><strong>01</strong><span>Pasokan panas</span></button></li>
-      <li><button data-demo-step="1"><strong>02</strong><span>Kendali pengering</span></button></li>
-      <li><button data-demo-step="2"><strong>03</strong><span>Bandingkan strategi</span></button></li>
+      <li><button data-demo-step="0" aria-current="step"><strong>01</strong><span>Pasokan panas</span><i class="demo-step-progress" aria-hidden="true"></i></button></li>
+      <li><button data-demo-step="1"><strong>02</strong><span>Kendali pengering</span><i class="demo-step-progress" aria-hidden="true"></i></button></li>
+      <li><button data-demo-step="2"><strong>03</strong><span>Bandingkan strategi</span><i class="demo-step-progress" aria-hidden="true"></i></button></li>
     </ol>
 
     <div class="demo-stage" id="demo-stage-0">
       <div class="demo-story">
         <div class="demo-story-copy">
           <h2>Bagaimana jika panas dan kebutuhan tidak datang bersamaan?</h2>
-          <p>Model V7 menguji alokasi energi pada profil hipotetis 48 jam. Kartrid keramik dirancang untuk menyimpan panas ketika pasokan tersedia, lalu menyalurkannya pada fase kebutuhan.</p>
+          <p>Model V7 menguji alokasi energi pada profil hipotetis 48 jam. Panas sisa tungku disimpan di kartrid keramik ketika pasokan tersedia, lalu disalurkan pada fase kebutuhan.</p>
           <div class="demo-mini">
             <div><span>Pasokan tersedia</span><strong id="demo-source-total">—</strong><small>kWh</small></div>
             <div><span>Tersalur adaptif</span><strong id="demo-heat-total">—</strong><small>kWh</small></div>
           </div>
           <p class="demo-note">Tidak menggunakan profil tungku hasil pengukuran di Plered.</p>
         </div>
-        <figure class="demo-figure">
-          <img src="assets/rancangan-kartrid.png" alt="Studi bentuk dua kartrid media pecahan gerabah">
-          <figcaption>Rancangan konseptual V6</figcaption>
-        </figure>
+        <div class="demo-visual-pair" aria-label="Alur visual dari tungku menuju kartrid penyimpan panas">
+          <figure class="demo-kiln-card">
+            <img src="assets/tungku.webp" alt="Tungku menyala dan gerabah tanah liat">
+            <figcaption><strong>01 · Sumber panas</strong><span>Tungku keramik</span></figcaption>
+          </figure>
+          <span class="demo-pair-arrow" aria-hidden="true">→</span>
+          <figure class="demo-figure">
+            <img src="assets/rancangan-kartrid.png" alt="Studi bentuk dua kartrid media pecahan gerabah">
+            <figcaption><strong>02 · Penyimpanan</strong><span>Kartrid gerabah V6</span></figcaption>
+          </figure>
+        </div>
       </div>
       <div class="demo-plot panel">
         <div class="panel-heading">

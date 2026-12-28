@@ -8,8 +8,41 @@
  const fmt=(v,n=3)=>Number.isFinite(v)?v.toLocaleString('id-ID',{minimumFractionDigits:n,maximumFractionDigits:n}):'—';
  const element=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
 
- let step=0,demoConfig={...L.reference},demoResult=null,demoRevision=0,rankRevision=-1,rankPending=-1,resizeTimer=null,calculationPending=false,demoHoverHour=null;
+ let step=0,demoConfig={...L.reference},demoResult=null,demoRevision=0,rankRevision=-1,rankPending=-1,resizeTimer=null,calculationPending=false,demoHoverHour=null,autoPlaying=false,autoTimer=null;
  const demoStage=$('page-demo'),canvas=$('demo-heat-chart'),demoTip=$('demo-heat-tooltip');
+ const autoBtn=$('demo-auto-toggle'),autoLabel=$('demo-auto-label'),autoIcon=$('demo-auto-icon'),autoInterval=$('demo-auto-interval'),autoLoop=$('demo-auto-loop');
+ const playPath='M4 2.5v11l9-5.5L4 2.5Z',pausePath='M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z';
+
+ function clearAutoClasses(){qa('[data-demo-step]').forEach(b=>{b.classList.remove('auto-running');b.style.removeProperty('--demo-dur')})}
+ function stopDemoAuto(silent=true){
+   autoPlaying=false;clearTimeout(autoTimer);autoTimer=null;clearAutoClasses();
+   if(autoBtn){autoBtn.setAttribute('aria-pressed','false');autoLabel.textContent='Putar otomatis'}
+   if(autoIcon){const p=autoIcon.querySelector('path');if(p)p.setAttribute('d',playPath)}
+   if(!silent)UI.toast('Putar otomatis dijeda.');
+ }
+ function scheduleDemoTick(){
+   clearTimeout(autoTimer);clearAutoClasses();
+   if(!autoPlaying||UI.getPage()!=='demo')return;
+   const sec=Number(autoInterval?.value)||8;
+   const activeBtn=qa('[data-demo-step]')[step];
+   if(activeBtn){activeBtn.style.setProperty('--demo-dur',sec+'s');void activeBtn.offsetWidth;activeBtn.classList.add('auto-running')}
+   autoTimer=setTimeout(()=>{
+     if(!autoPlaying||UI.getPage()!=='demo')return;
+     if(step<2)setStep(step+1,false);
+     else if(autoLoop&&autoLoop.checked)setStep(0,false);
+     else{stopDemoAuto(true);UI.toast('Demonstrasi selesai.');return}
+     scheduleDemoTick();
+   },sec*1000);
+ }
+ function startDemoAuto(){
+   if(UI.getPage()!=='demo')return;
+   autoPlaying=true;
+   if(autoBtn){autoBtn.setAttribute('aria-pressed','true');autoLabel.textContent='Jeda'}
+   if(autoIcon){const p=autoIcon.querySelector('path');if(p)p.setAttribute('d',pausePath)}
+   scheduleDemoTick();
+ }
+ if(autoBtn)autoBtn.addEventListener('click',()=>{if(autoPlaying)stopDemoAuto(true);else startDemoAuto()});
+ if(autoInterval)autoInterval.addEventListener('change',()=>{if(autoPlaying)scheduleDemoTick()});
 
  function hideDemoTip(){if(demoTip)demoTip.hidden=true;if(demoHoverHour!==null){demoHoverHour=null;drawDemoHeat()}}
  function drawDemoHeat(){
@@ -113,12 +146,21 @@
    if(step===2)calculateRank();
    if(scroll){const top=demoStage.querySelector('.demo-steps');top.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});const heading=$('demo-stage-'+step).querySelector('h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}
  }
- qa('[data-demo-step]').forEach(b=>b.addEventListener('click',()=>setStep(Number(b.dataset.demoStep),true)));
- $('demo-prev').addEventListener('click',()=>setStep(step-1,true));
- $('demo-next').addEventListener('click',()=>step===2?UI.openScenario(demoConfig):setStep(step+1,true));
- $('demo-rh').addEventListener('change',()=>{demoConfig=L.check({...demoConfig,rh:Number($('demo-rh').value)});renderDemoInputs();calculateDemo()});
- qa('[data-demo-g]').forEach(b=>b.addEventListener('click',()=>{demoConfig=L.check({...demoConfig,g:Number(b.dataset.demoG)});renderDemoInputs();calculateDemo()}));
- $('demo-reset').addEventListener('click',()=>{demoConfig={...L.reference};renderDemoInputs();calculateDemo()});
+ qa('[data-demo-step]').forEach(b=>b.addEventListener('click',()=>{stopDemoAuto(true);setStep(Number(b.dataset.demoStep),true)}));
+ $('demo-prev').addEventListener('click',()=>{stopDemoAuto(true);setStep(step-1,true)});
+ $('demo-next').addEventListener('click',()=>{stopDemoAuto(true);step===2?UI.openScenario(demoConfig):setStep(step+1,true)});
+ $('demo-rh').addEventListener('change',()=>{stopDemoAuto(true);demoConfig=L.check({...demoConfig,rh:Number($('demo-rh').value)});renderDemoInputs();calculateDemo()});
+ qa('[data-demo-g]').forEach(b=>b.addEventListener('click',()=>{stopDemoAuto(true);demoConfig=L.check({...demoConfig,g:Number(b.dataset.demoG)});renderDemoInputs();calculateDemo()}));
+ $('demo-reset').addEventListener('click',()=>{stopDemoAuto(true);demoConfig={...L.reference};renderDemoInputs();calculateDemo()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopDemoAuto(true)});
+ document.addEventListener('keydown',e=>{
+   if(UI.getPage()!=='demo')return;
+   const tag=e.target?.tagName;
+   if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA'||tag==='BUTTON'||tag==='A')return;
+   if(e.code==='Space'){e.preventDefault();if(autoPlaying)stopDemoAuto(true);else startDemoAuto()}
+   else if(e.key==='ArrowRight'&&step<2){stopDemoAuto(true);setStep(step+1,false)}
+   else if(e.key==='ArrowLeft'&&step>0){stopDemoAuto(true);setStep(step-1,false)}
+ });
  window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(drawDemoHeat,80)});
 
  // Baseline comparison + inline KPI delta badges
@@ -236,7 +278,7 @@
    catch(e){shareUrl.focus();shareUrl.select();set('share-status','Tautan dipilih. Salin manual menggunakan Ctrl+C atau tekan lama pada HP.')}
  });
 
- document.addEventListener('terakala:page',e=>{if(e.detail==='demo')setStep(step);else hideDemoTip();if(e.detail!=='simulasi'&&share.open)share.close()});
+ document.addEventListener('terakala:page',e=>{if(e.detail==='demo')setStep(step);else{stopDemoAuto(true);hideDemoTip()}if(e.detail!=='simulasi'&&share.open)share.close()});
  document.addEventListener('terakala:result',e=>renderBaseline(e.detail));
  renderBaseline(UI.getResult());renderDemoInputs();renderBookmarks();if(UI.getPage()==='demo')setStep(0);
 })();
