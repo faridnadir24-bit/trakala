@@ -1,0 +1,137 @@
+/* Guided demo, baseline comparison and scenario links. Uses the original wrapper. */
+(function(){
+ 'use strict';
+ const L=window.TERAKALA_LAB,UI=window.TERAKALA_UI,Links=window.TERAKALA_LINK;
+ const theme=getComputedStyle(document.documentElement),color=name=>theme.getPropertyValue('--data-'+name).trim();
+ if(!UI)return;
+ const $=id=>document.getElementById(id),qa=(selector,root=document)=>Array.from(root.querySelectorAll(selector)),set=(id,value)=>{$(id).textContent=value};
+ const fmt=(v,n=3)=>Number.isFinite(v)?v.toLocaleString('id-ID',{minimumFractionDigits:n,maximumFractionDigits:n}):'—';
+ const element=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+ let step=0,demoConfig={...L.reference},demoResult=null,demoRevision=0,rankRevision=-1,rankPending=-1,resizeTimer=null,calculationPending=false;
+ const demoStage=$('page-demo'),canvas=$('demo-heat-chart');
+ function drawDemoHeat(){
+   if(UI.getPage()!=='demo'||step!==0)return;
+   const r=UI.getReference(),rect=canvas.getBoundingClientRect();if(!r||rect.width<20||rect.height<20)return;
+   const w=rect.width,h=rect.height,dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+   const g=canvas.getContext('2d');if(!g)return;g.scale(dpr,dpr);
+   const trace=r.heat.trace;const max=Math.max(.1,...trace.map(t=>Math.max(t.sourceKW,t.demandKW,t.directKW+t.storeKW)))*1.08;
+   const pad={l:45,r:13,t:28,b:38},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b,x=t=>pad.l+t/48*pw,y=v=>pad.t+(1-v/max)*ph;
+   g.font='12px system-ui';g.fillStyle=color('axis');g.fillText('kW',pad.l,13);
+   for(let i=0;i<=4;i++){let val=max*i/4,yy=y(val);g.strokeStyle=color('grid');g.lineWidth=1;g.beginPath();g.moveTo(pad.l,yy);g.lineTo(w-pad.r,yy);g.stroke();g.textAlign='right';g.fillText(fmt(val,1),pad.l-6,yy+4)}
+   g.textAlign='center';const inc=w<480?12:8;for(let t=0;t<=48;t+=inc){g.fillText(t,x(t),h-16)}g.fillText('Waktu (jam)',pad.l+pw/2,h-2);
+   const lines=[{key:t=>t.sourceKW,c:color('free'),dash:[]},{key:t=>t.demandKW,c:color('demand'),dash:[5,3]},{key:t=>t.directKW+t.storeKW,c:color('heat'),dash:[]}];
+   lines.forEach(({key,c,dash})=>{g.strokeStyle=c;g.lineWidth=2.1;g.setLineDash(dash);g.beginPath();trace.forEach((t,i)=>i?g.lineTo(x(t.hour),y(key(t))):g.moveTo(x(t.hour),y(key(t))));g.stroke();g.setLineDash([])})
+ }
+ function renderDemoInputs(){
+   $('demo-rh').value=String(demoConfig.rh);
+   qa('[data-demo-g]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.demoG)===demoConfig.g)));
+ }
+ function renderDemoResult(r){
+   const f=r.free,g=r.guard,frac=g.evaporated/4*100;
+   set('demo-water-free',fmt(f.evaporated)+' kg');set('demo-water-guard',fmt(g.evaporated)+' kg');
+   $('demo-water-free-bar').style.width=Math.max(0,Math.min(100,f.evaporated/4*100))+'%';
+   $('demo-water-guard-bar').style.width=Math.max(0,Math.min(100,frac))+'%';
+   set('demo-coverage',fmt(frac,1)+'% dari target');set('demo-g-free',fmt(f.maxGradient));set('demo-g-guard',fmt(g.maxGradient));set('demo-g-cap',fmt(r.config.g));
+   const loss=Math.max(0,f.evaporated-g.evaporated);
+   set('demo-interpretation','Pada skenario ini pembatas mengurangi penguapan sebesar '+fmt(loss)+' kg. '+(g.targetReached?'Target numerik tercapai.':'Masih kurang '+fmt(Math.max(0,4-g.evaporated))+' kg dari target numerik.')+' Ini tidak membuktikan kondisi retak produk.');
+   set('demo-run-status',L.passed(r)?'Hasil diperbarui · neraca konsisten':'Periksa residu model');
+   $('demo-stage-1').setAttribute('aria-busy','false');
+ }
+ function calculateDemo(){
+   const rev=++demoRevision,c={...demoConfig};demoResult=null;rankRevision=-1;rankPending=-1;calculationPending=true;
+   $('demo-stage-1').setAttribute('aria-busy','true');set('demo-run-status','Menghitung skenario…');$('demo-next').disabled=true;
+   setTimeout(()=>{if(rev!==demoRevision)return;try{demoResult=L.simulate(c,false);renderDemoResult(demoResult);}catch(e){demoResult=null;set('demo-run-status','Gagal: '+e.message);$('demo-stage-1').setAttribute('aria-busy','false')}finally{calculationPending=false;$('demo-next').disabled=false;if(step===2&&!$('demo-stage-2').hidden)calculateRank()}},0)
+ }
+ function calculateRank(){
+   if(rankRevision===demoRevision||rankPending===demoRevision)return;
+   const rev=demoRevision,c={...demoConfig};rankPending=rev;
+   set('demo-rank-config','RH '+fmt(c.rh,0)+'% · G '+fmt(c.g,2)+' kg/kg · parameter lain tetap pada acuan');
+   set('demo-rank-note','Menghitung lima strategi…');$('demo-rank-list').replaceChildren();$('demo-stage-2').setAttribute('aria-busy','true');
+   setTimeout(()=>{if(rev!==demoRevision)return;
+     try{
+       const rows=L.compare(c).sort((a,b)=>b.guard.evaporated-a.guard.evaporated);
+       const max=Math.max(...rows.map(x=>x.guard.evaporated)),winners=rows.filter(x=>Math.abs(x.guard.evaporated-max)<1e-6).map(x=>L.labels[x.config.strategy]);
+       for(const r of rows){
+         const row=element('div','demo-rank-row'),label=element('div','demo-rank-label'),name=element('strong','',L.labels[r.config.strategy]);
+         row.setAttribute('role','listitem');if(r.config.strategy==='adaptive')name.classList.add('adaptive-name');label.append(name);
+         if(r.config.strategy==='adaptive')label.append(element('small','','Strategi acuan'));
+         const bar=element('div','demo-rank-track'),fill=element('span','demo-rank-fill');fill.style.width=Math.min(100,Math.max(0,r.guard.evaporated/4*100))+'%';bar.append(fill);
+         const value=element('strong','demo-rank-value',fmt(r.guard.evaporated));const b=element('button','btn subtle','Buka');b.type='button';b.setAttribute('aria-label','Buka '+L.labels[r.config.strategy]+' di simulator');b.addEventListener('click',()=>UI.openScenario(r.config));
+         if(Math.abs(r.guard.evaporated-max)<1e-6)row.classList.add('highest');row.append(label,bar,value,b);$('demo-rank-list').append(row);
+       }
+       set('demo-rank-note','Penguapan terbesar pada asumsi ini: '+winners.join(', ')+' ('+fmt(max)+' kg). Perbandingan ini tidak menyatakan superioritas umum atau kualitas keramik yang telah teruji.');
+       rankRevision=rev;
+     }catch(e){set('demo-rank-note','Perbandingan gagal: '+e.message)}finally{rankPending=-1;$('demo-stage-2').setAttribute('aria-busy','false');}
+   },0)
+ }
+ function setStep(n,scroll=false){
+   step=Math.min(2,Math.max(0,n));
+   for(let i=0;i<3;i++)$('demo-stage-'+i).hidden=i!==step;
+   qa('[data-demo-step]').forEach((b,i)=>{if(i===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+   $('demo-prev').disabled=step===0;$('demo-next').disabled=calculationPending;
+   set('demo-next',step===2?'Buka simulator':'Lanjut');set('demo-step-status','Tahap '+(step+1)+' dari 3');
+   if(step===0){const r=UI.getReference();if(r){set('demo-source-total',fmt(r.heat.source));set('demo-heat-total',fmt(r.heat.served));requestAnimationFrame(drawDemoHeat)}}
+   if(step===1){renderDemoInputs();if(demoResult)renderDemoResult(demoResult);else if(!calculationPending)calculateDemo()}
+   if(step===2)calculateRank();
+   if(scroll){const top=demoStage.querySelector('.demo-steps');top.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});const heading=$('demo-stage-'+step).querySelector('h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}
+ }
+ qa('[data-demo-step]').forEach(b=>b.addEventListener('click',()=>setStep(Number(b.dataset.demoStep),true)));
+ $('demo-prev').addEventListener('click',()=>setStep(step-1,true));
+ $('demo-next').addEventListener('click',()=>step===2?UI.openScenario(demoConfig):setStep(step+1,true));
+ $('demo-rh').addEventListener('change',()=>{demoConfig=L.check({...demoConfig,rh:Number($('demo-rh').value)});renderDemoInputs();calculateDemo()});
+ qa('[data-demo-g]').forEach(b=>b.addEventListener('click',()=>{demoConfig=L.check({...demoConfig,g:Number(b.dataset.demoG)});renderDemoInputs();calculateDemo()}));
+ $('demo-reset').addEventListener('click',()=>{demoConfig={...L.reference};renderDemoInputs();calculateDemo()});
+ window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(drawDemoHeat,80)});
+ // Retain only a pair of model summaries in memory. Sharing a URL still shares one run.
+ let pinned=null;
+ function renderBaseline(r){
+   const ref=pinned||UI.getReference();if(!r||!ref)return;
+   const label=pinned?'Awal':'Acuan';
+   const changed=Object.keys(L.reference).filter(k=>ref.config[k]!==r.config[k]);
+   const names={strategy:'Strategi',rh:'RH',k:'Relaksasi',g:'Batas gradien',hot:'Suhu',eta:'Efisiensi',pulse:'Energi pulsa',shift:'Geser pulsa',demand:'Skala kebutuhan'};
+   const units={rh:'%',k:' jam⁻¹',g:' kg/kg',hot:' °C',eta:'%',pulse:' kWh',shift:' jam',demand:'×'};
+   const displayValue=(key,c)=>key==='strategy'?L.labels[c.strategy]:c[key].toLocaleString('id-ID')+units[key];
+   const diffSummary=changed.map(k=>names[k]+' dari '+displayValue(k,ref.config)+' menjadi '+displayValue(k,r.config));
+   set('compare-column',label);
+   set('compare-help',pinned?'Kolom Awal menyimpan hasil pilihanmu sampai halaman dimuat ulang. Tautan hanya memuat hasil aktif.':'Gunakan acuan penelitian atau simpan hasil aktif sebagai pembanding.');
+   set('pin-result',pinned?'Ganti pembanding':'Jadikan pembanding');
+   $('clear-pinned').hidden=!pinned;
+   set('baseline-ref-config',label+' · '+UI.describe(ref.config));
+   set('baseline-active-config','Aktif · '+UI.describe(r.config));
+   set('pin-message',changed.length?diffSummary.join('. ')+'.':'Kedua skenario identik. Ubah parameter untuk melihat selisih.');
+   const specs=[['Panas bus (kWh)',x=>x.heat.served],['Air keluar dengan G (kg)',x=>x.guard.evaporated],['Puncak G dibatasi (kg/kg)',x=>x.guard.maxGradient],['Panas tak terpakai (kWh)',x=>x.guard.unusedKWh]];
+   $('baseline-body').replaceChildren(...specs.map(([name,get])=>{
+     const baseline=get(ref),active=get(r),d=active-baseline,tr=element('tr'),th=element('th','',name);th.scope='row';tr.append(th,element('td','',fmt(baseline)),element('td','baseline-current',fmt(active)));
+     tr.append(element('td','delta',Math.abs(d)<.0005?'0,000':(d>0?'+':'−')+fmt(Math.abs(d))));return tr;
+   }))
+ }
+ function showComparison(){
+   $('result-baseline').scrollIntoView({block:'start',behavior:'instant'});
+ }
+ $('pin-result').addEventListener('click',()=>{
+   const current=UI.getResult();if(!current)return;
+   pinned={config:{...current.config},heat:{served:current.heat.served},guard:{
+     evaporated:current.guard.evaporated,maxGradient:current.guard.maxGradient,unusedKWh:current.guard.unusedKWh}};
+   renderBaseline(current);showComparison();UI.toast('Hasil aktif disimpan sebagai pembanding.');
+ });
+ $('clear-pinned').addEventListener('click',()=>{
+   pinned=null;renderBaseline(UI.getResult());$('pin-result').focus({preventScroll:true});
+   showComparison();UI.toast('Pembanding kembali ke acuan penelitian.');
+ });
+ const share=$('share-dialog'),shareUrl=$('share-url'),openShare=$('share-scenario');
+ openShare.addEventListener('click',()=>{
+   const r=UI.getResult();if(!r)return;
+   const url=new URL(location.href);url.hash=Links.encode(r.config);shareUrl.value=url.href;
+   set('share-status',url.protocol==='file:'?'Tautan ini masih lokal; gunakan domain Vercel agar dapat dibuka pengunjung lain.':'');
+   if(!share.open)share.showModal();shareUrl.focus();shareUrl.select();
+ });
+ $('share-close').addEventListener('click',()=>share.close());
+ share.addEventListener('close',()=>openShare.focus());
+ $('share-copy').addEventListener('click',async()=>{
+   const val=shareUrl.value;try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(val);set('share-status','Tautan disalin.')}
+   catch(e){shareUrl.focus();shareUrl.select();set('share-status','Tautan dipilih. Salin manual menggunakan Ctrl+C atau tekan lama pada HP.')}
+ });
+ document.addEventListener('terakala:page',e=>{if(e.detail==='demo')setStep(step);if(e.detail!=='simulasi'&&share.open)share.close();});
+ document.addEventListener('terakala:result',e=>renderBaseline(e.detail));
+ renderBaseline(UI.getResult());renderDemoInputs();if(UI.getPage()==='demo')setStep(0);
+})();

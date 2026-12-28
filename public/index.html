@@ -1,225 +1,259 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Laboratorium simulasi pemanfaatan panas sisa tungku keramik Plered dan gradien kelembapan. Model penelitian hipotetis, bukan hasil lapangan."><meta name="theme-color" content="#193c2c"><title>TERAKALA | Laboratorium Pengeringan Keramik</title><style>
-:root{--ink:#25382f;--forest:#244b36;--moss:#326247;--clay:#a85f3b;--line:#d5ded6;--canvas:#f6f8f5;--panel:#fff;--muted:#586b5e;--warn:#f8efe4}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-a{color:var(--forest);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
-header{background:#193c2c;color:white}
-.header-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 24px}
-.brand{font:700 30px/1 Georgia,serif;letter-spacing:2px}.brand-sub{margin-top:5px;font-size:13px;color:#e3ece2}
-nav{display:flex;flex-wrap:wrap;gap:6px 16px}nav a{color:#fff;text-decoration:none;font-size:14px}nav a:hover{text-decoration:underline}
-main{max-width:1200px;margin:auto;padding:28px 24px 40px}
-h1{font:700 clamp(28px,3.8vw,40px)/1.18 Georgia,serif;margin:8px 0 13px;max-width:850px}h2{font-size:20px;line-height:1.3;margin:0 0 14px}h3{font-size:16px;margin:0 0 8px}
-p{margin:0 0 12px}.muted,small{color:var(--muted)}small{font-size:13px}.intro{max-width:850px;margin-bottom:24px}
-.kicker{color:var(--forest);font-size:13px;letter-spacing:1.1px;text-transform:uppercase;font-weight:700;display:inline-block}
-.notice{padding:11px 14px;border-left:3px solid var(--clay);background:var(--warn);font-size:14px;margin:14px 0 22px}
-.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}.card{padding:20px;border:1px solid var(--line);background:var(--panel);border-radius:9px;margin-bottom:18px;min-width:0}
-label{display:grid;gap:6px;font-size:14px;font-weight:600;margin:0 0 14px}input,select{width:100%;border:1px solid #a5b5a9;padding:10px;font:inherit;color:var(--ink);background:white;border-radius:5px}select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='M1 2l6 6 6-6' fill='none' stroke='%23326247' stroke-width='2'/%3E%3C/svg%3E") right 12px center no-repeat;padding-right:32px}
-button{background:var(--forest);color:white;border:1px solid var(--forest);border-radius:5px;padding:12px;font:600 14px system-ui;width:100%;cursor:pointer;min-height:44px}button:hover{background:var(--moss)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
-button.secondary{color:var(--forest);background:white;margin-top:8px}button.secondary:hover{background:#edf4ef}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}.kpi{padding:13px;border:1px solid var(--line);border-radius:6px;border-top:4px solid var(--clay)}.kpi:nth-child(2){border-top-color:var(--moss)}.kpi b{font:700 clamp(24px,3vw,32px)/1.3 Georgia,serif;margin:6px 0;display:block}.kpi span{font-size:14px;color:var(--muted)}
-.chart{width:100%;height:265px;display:block}.note{padding:12px;background:var(--warn);border-left:3px solid var(--clay);font-size:14px;margin:12px 0 16px}.legend{display:flex;gap:16px;font-size:14px;flex-wrap:wrap}.legend i{width:18px;height:4px;display:inline-block;vertical-align:middle;margin-right:4px}
-.twrap{overflow:auto}table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th:first-child,td:first-child{text-align:left}th{color:var(--forest);font-weight:700;background:#f4f8f3}.twrap th:not(:first-child),.twrap td:not(:first-child){white-space:nowrap}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.figure-grid{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:18px}.concept{margin:0;min-width:0}.concept img{display:block;width:100%;height:auto;max-height:330px;object-fit:contain;background:white}.concept figcaption{font-size:13px;color:var(--muted);padding:7px 0}.download-list{display:flex;flex-direction:column;gap:0}.download-list a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:650}.download-list a small{font-weight:400}.download-list a:hover{text-decoration:underline}.foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
-#status{font-size:13px;margin-top:13px;overflow-wrap:anywhere}.section-title{margin:22px 0 12px}.mono{font:13px ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
-@media(max-width:780px){main{padding:20px 13px 30px}.header-inner{padding:17px 15px;gap:13px}.brand{font-size:26px}.grid,.two,.figure-grid{grid-template-columns:1fr}.card{padding:15px}.chart{height:240px}.kpis{gap:8px}.kpi{padding:10px}.kpi b{font-size:24px}nav{gap:6px 13px}}
-@media(max-width:380px){.kpis{grid-template-columns:1fr}.chart{height:220px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body><header><div class="header-inner"><div><div class="brand">TERAKALA</div><div class="brand-sub">Laboratorium energi &amp; pengeringan · Plered</div></div><nav aria-label="Navigasi"><a href="#simulator">Simulator</a><a href="#rancangan">Rancangan</a><a href="#evidensi">Evidensi &amp; kode</a></nav></div></header><main><div class="intro"><span class="kicker">Purwarupa penelitian · Model V8</span><h1>Uji pemanfaatan panas sisa untuk pengeringan keramik.</h1><p>Panas tungku yang tersedia tidak selalu sejalan dengan kebutuhan pengeringan. Uji strategi penyimpanan media pecahan gerabah, kapasitas udara, dan pembatas gradien kelembapan pada batch hipotetis selama 48 jam.</p><div class="notice"><strong>Simulasi, bukan alat terbangun.</strong> Seluruh masukan dapat diuji secara interaktif. Model belum dikalibrasi dengan data fisik perajin Plered; tidak memprediksi retak atau waktu pengeringan nyata.</div></div><div class="grid" id="simulator"><aside class="card"><h2>Parameter batch hipotetis</h2><form id="form"><label>Strategi panas V7<select id="strategy"><option value="direct">Langsung</option><option value="single">Bed tunggal</option><option value="parallel">Paralel</option><option value="selective">Selektif</option><option value="adaptive" selected>Adaptif</option></select></label><label>RH masuk (%)<input id="rh" min="50" max="95" step="1" type="number" required value="75"></label><label>Konstanta relaksasi internal (jam⁻¹)<input id="k" min=".02" max="1" step=".01" type="number" value=".20" required></label><label>Efisiensi bus ke udara (%)<input id="eta" min="30" max="95" step="1" type="number" value="70" required></label><label>Batas gradien model (kg/kg kering)<input id="g" min=".01" max=".2" step=".01" type="number" value=".06" required></label><button type="submit">Hitung ulang</button><button type="button" class="secondary" id="reset">Kembalikan skenario acuan</button></form><p id="status" role="status" aria-live="polite"></p><small>Profil energi acuan V7 (48 jam). Massa padatan 20 kg, air awal 5 kg, target 1 kg tersisa. Udara buang 35 °C / RH maks. 80%; angka ilustratif, bukan spesifikasi operasi.</small></aside>
-<div><section class="card"><h2>Air keluar selama 48 jam</h2><div class="kpis" id="kpis"></div><div id="note" class="note"></div><div class="twrap"><table><thead><tr><th>Indikator</th><th>Tanpa pembatas</th><th>Dengan pembatas</th></tr></thead><tbody id="table"></tbody></table></div></section>
-<section class="card"><h2>Kadar air rata-rata</h2><div class="legend"><span><i style="background:#a76a4c"></i>Tanpa pembatas</span><span><i style="background:#315e4b"></i>Dengan pembatas</span></div><canvas id="moisture" class="chart" aria-label="Kadar air rata-rata sepanjang waktu"></canvas><h2>Gradien kelembapan inti–permukaan</h2><canvas id="gradient" class="chart" aria-label="Gradien kelembapan inti dan permukaan sepanjang waktu"></canvas><small>Sumbu mendatar: waktu (jam). Garis putus-putus: target kadar air dan batas gradien asumsi, bukan ambang aman retak. Nilai numerik akhir tersedia pada tabel hasil.</small></section></div></div>
-<div class="two"><section class="card"><h2>Observasi biaya komponen parsial</h2><p><b>Rp1,11–2,12 juta</b> untuk contoh logger, sensor, empat lembar insulasi dan satu fan. Bukan CAPEX lengkap; penukar panas, shell, ducting, damper, filter dan instalasi belum dihargai.</p><p class="muted">Sumber harga terlampir dalam paket reproduksi; kesesuaian komponen belum diuji. Skenario fan nameplate 78 W, aktif 7–14 jam, memberi 0,546–1,092 kWh per 48 jam (bukan meter aktual).</p></section><section class="card"><h2>Batas simulasi</h2><p>Model dua kompartemen tidak mengukur karakter material Plered, suhu benda, tegangan penyusutan, atau baseline penjemuran. Batas gradien hanya proxy. Kopling satu arah: panas yang tidak terpakai tidak dikirim balik ke storage. Hasil tidak boleh dianggap penghematan aktual.</p></section></div><h2 id="rancangan" class="section-title">Rancangan konseptual</h2><section class="card figure-grid"><figure class="concept"><img src="assets/rancangan-kartrid.png" alt="Potongan dua kartrid media pecahan gerabah dengan saluran udara bersih dan sensor suhu konseptual"><figcaption>Studi bentuk V6. Ilustrasi konseptual, bukan gambar kerja atau alat terbangun.</figcaption></figure><div><h3>Dua kartrid penyimpan panas</h3><p>Udara bersih memperoleh panas melalui penukar panas terpisah dari gas pembakaran. Media pecahan gerabah menyimpan panas sensibel. Damper memilih jalur langsung atau simpan–lepas sesuai kebutuhan yang dimodelkan.</p><p><strong>Yang sudah dihitung:</strong> alokasi panas V7, neraca massa dan energi pengering V8, serta pengaruh batas gradien. <strong>Yang masih usulan:</strong> sensor, aktuator, integrasi umpan balik dan pengujian lapangan.</p><img src="assets/arsitektur.png" alt="Diagram alir gas pembakaran, udara bersih, bed media, pengering, dan pengendali lokal" style="display:block;width:100%;height:auto"></div></section>
-<h2 id="evidensi" class="section-title">Evidensi dan reproduksi</h2><section class="card"><h3>Skenario acuan 48 jam</h3><p>Hasil tetap dari paket V8 (RH 75%, relaksasi 0,20 jam⁻¹, efisiensi 70%, batas G 0,06 kg/kg). Simulator di atas menghitung ulang berdasarkan masukan Anda, bukan mengambil angka dari tabel ini.</p><div class="twrap" tabindex="0" aria-label="Tabel perbandingan skenario acuan"><table><thead><tr><th>Strategi</th><th>Panas bus (kWh)</th><th>Air keluar tanpa batas (kg)</th><th>Air keluar dengan batas (kg)</th></tr></thead><tbody><tr><td>Langsung</td><td>0,286</td><td>0,237</td><td>0,237</td></tr><tr><td>Bed tunggal</td><td>3,202</td><td>2,614</td><td>1,724</td></tr><tr><td>Paralel</td><td>3,100</td><td>2,562</td><td>1,717</td></tr><tr><td>Selektif</td><td>2,817</td><td>2,337</td><td>1,696</td></tr><tr><td>Adaptif</td><td>3,130</td><td>2,583</td><td>1,719</td></tr></tbody></table></div><small>Sumber: hasil/reference.json, paket TERAKALA V8. Target model = 4 kg air keluar.</small></section>
-<div class="two"><section class="card"><h3>Verifikasi numerik</h3><div class="twrap"><table><thead><tr><th>Versi</th><th>Simulasi</th><th>Tes unit lulus</th></tr></thead><tbody><tr><td>V6 — media</td><td>162</td><td>12/12</td></tr><tr><td>V7 — alokasi</td><td>390</td><td>15/15</td></tr><tr><td>V8 — pengering</td><td>780</td><td>17/17</td></tr></tbody></table></div><small>Jumlah run tahapan utama; bukan jumlah eksperimen fisik. Verifikasi kode tidak menggantikan validasi empiris.</small></section><section class="card"><h3>Paket reproduksi</h3><p>Unduh kode, data masukan, hasil berpresisi penuh, dan tes dari setiap tahap.</p><div class="download-list"><a href="reproduksi/TERAKALA_Research_V6.zip" download>Media V6 <small>ZIP</small></a><a href="reproduksi/TERAKALA_Research_V7.zip" download>Alokasi V7 <small>ZIP</small></a><a href="reproduksi/TERAKALA_Research_V8.zip" download>Pengering V8 <small>ZIP</small></a></div><p class="mono" style="margin-top:12px">node run.js<br>node --test test.js</p><small>Node.js 18+. Seluruh parameter adalah asumsi atau proksi yang ditandai dalam dokumentasi.</small></section></div><p class="foot">TERAKALA V8 · Model berjalan di browser tanpa server perhitungan, sensor, atau pengumpulan data pengguna.</p></main>
-<script>/* TERAKALA V7, screening model: causal heat dispatch with repeated pulses.
- * SI units inside, heat-bus demand is synthetic, not ceramic drying kinetics. */
-(function(root,factory){const m=factory();if(typeof module==='object'&&module.exports)module.exports=m;else root.TERAKALA7=m;})(typeof globalThis!=='undefined'?globalThis:this,function(){
-'use strict';
-const K=3600000,TA=30,RHO=101325/(287.05*373.15),CP_AIR=1006,MU=2.18e-5,KA=.031,PR=.70,EPS=.4,AREA=.25,MASS=100,DEPTH=MASS/(1800*(1-EPS)*AREA),UA=.046/.05*(2*AREA+4*Math.sqrt(AREA)*DEPTH);
-const defaults=Object.freeze({n:24,dt:20,cp:997,diameter:.0125,axialK:.35,coupling:.25,lossFactor:1.15,maxFlow:.02,cutoff:55,fanEfficiency:.4,pulseBudget:.50,captureFloor:.90,switchFrac:.60,days:2});
-const modes=['direct','single','parallel','selective','adaptive'];
-const labels={direct:'Langsung saja',single:'Langsung + bed tunggal',parallel:'Langsung + kartrid paralel',selective:'Langsung + kartrid selektif',adaptive:'Langsung + pemilih jalur adaptif'};
-function schedule({pulse=1.5,hot=130,shift=0,demandScale=1,days=2,flow=.02,pulseFactors=[1,.65,1.15,.8],tempOffsets=[0,0,0,0],jitters=[0,0,0,0]}={}){
-  const pulses=[],demands=[];
-  for(let day=0;day<days;day++){
-    for(let j=0;j<2;j++){
-      const k=2*day+j,start=(day*24+(j?13:4)+shift+(jitters[k%jitters.length]||0))*3600;
-      const T=hot+(tempOffsets[k%tempOffsets.length]||0),energy=pulse*pulseFactors[k%pulseFactors.length];
-      const P=RHO*CP_AIR*flow*(T-TA),duration=energy*K/P;
-      if(start<0||T<=TA||!Number.isFinite(duration)||duration<0)throw Error('Jadwal pulsa tidak valid');
-      pulses.push({start,end:start+duration,hot:T,flow,energy});
-    }
-    for(const [a,b,P,phase] of [[8,10,.20,'A'],[10,13,.45,'B'],[13,15,.25,'C']])demands.push({start:(day*24+a)*3600,end:(day*24+b)*3600,power:1000*P*demandScale,phase});
-  }
-  return {duration:days*86400,pulses,demands};
-}
-function inputs(s,t){let q=0,f=0;
-  for(const p of s.pulses)if(t>=p.start&&t<p.end){f+=p.flow;q+=RHO*CP_AIR*p.flow*(p.hot-TA)}
-  let demand=0,phase='—';
-  for(const d of s.demands)if(t>=d.start&&t<d.end){demand+=d.power;phase=d.phase}
-  return {source:q,flow:f,hot:f?TA+q/(RHO*CP_AIR*f):TA,demand,phase};
-}
-function dp(flow,A,d){const u=flow/A;return DEPTH*(150*MU*(1-EPS)**2*u/(EPS**3*d*d)+1.75*RHO*(1-EPS)*u*u/(EPS**3*d));}
-function solve(s,mode='adaptive',params={},trace=false){
-  const p={...defaults,...params};
-  if(!modes.includes(mode)||!Number.isInteger(p.n)||p.n<4||p.n>80||p.dt<=0||p.dt>60||p.cp<=0||p.maxFlow<=0||p.maxFlow>.08||p.cutoff<=TA||p.coupling<0||p.lossFactor<=0||p.diameter<=0||p.axialK<0||p.fanEfficiency<=0||p.fanEfficiency>1||p.pulseBudget<0||p.captureFloor<0||p.captureFloor>1||!Number.isFinite(s.duration)||s.duration<=0)throw Error('Parameter model tidak valid');
-  const nb=mode==='direct'?0:mode==='single'?1:2,N=p.n,A=AREA/Math.max(1,nb),C=MASS*p.cp/(Math.max(1,nb)*N),dz=DEPTH/N,gAx=p.axialK*A/dz,gCross=nb===2?p.coupling/N:0,uCell=UA*(nb===2?p.lossFactor:1)/(Math.max(1,nb)*N);
-  let T=Array.from({length:nb},()=>Array(N).fill(TA)),t=0,traceRows=[],lastTrace=-Infinity,surplusSeen=0,intervals=[];
-  const energy=()=>T.reduce((z,b)=>z+b.reduce((a,v)=>a+C*(v-TA),0),0);
-  let totals={source:0,demand:0,direct:0,storedDelivered:0,rejected:0,loss:0,unmet:0,fan:0,minTemp:TA,maxTemp:TA,maxStepResidual:0,maxDemandResidual:0};
-  const selections={charge:{P:0,A:0,B:0,S:0},discharge:{P:0,A:0,B:0,S:0}},phases={A:{demand:0,served:0},B:{demand:0,served:0},C:{demand:0,served:0}};
-  const boundaries=[0,s.duration,...s.pulses.flatMap(v=>[v.start,v.end]),...s.demands.flatMap(v=>[v.start,v.end])].filter(x=>x>=0&&x<=s.duration).sort((a,b)=>a-b);
-  let boundaryIdx=1;
-  function path(j,flow,tin,rev){
-    const f=RHO*CP_AIR*flow,q=Array(N).fill(0),re=RHO*(flow/A)*p.diameter/MU,h=(2+1.1*re**.6*PR**(1/3))*KA/p.diameter;
-    const decay=Math.exp(-h*(6*(1-EPS)/p.diameter)*A*dz/f);let a=tin;
-    for(let k=0;k<N;k++){const i=rev?N-1-k:k,o=T[j][i]+(a-T[j][i])*decay;q[i]=f*(a-o);a=o}
-    return {q,out:a,flow,fan:dp(flow,A,p.diameter)*flow/p.fanEfficiency};
-  }
-  function candidate(name,flow,tin,rev){
-    const fs=nb===1?[flow]:name==='P'?[flow/2,flow/2]:name==='A'?[flow,0]:[0,flow],paths=fs.map((f,j)=>f>1e-12?path(j,f,tin,rev):null);
-    const out=paths.reduce((sum,v)=>sum+(v?v.flow*v.out:0),0)/flow,fan=paths.reduce((sum,v)=>sum+(v?v.fan:0),0);
-    return {name,paths,out,fan,charge:RHO*CP_AIR*flow*(tin-out),release:RHO*CP_AIR*flow*(out-TA)};
-  }
-  function candidates(flow,tin,rev){return (nb===1?['S']:['P','A','B']).map(k=>candidate(k,flow,tin,rev))}
-  function chargeChoice(flow,tin){
-    const a=candidates(flow,tin,false);
-    if(nb===1||mode==='parallel')return a[0];
-    const ca=a[1],cb=a[2],warm=T[1].reduce((s,v)=>s+v,0)>T[0].reduce((s,v)=>s+v,0)?cb:ca,other=warm===ca?cb:ca;
-    const threshold=TA+p.switchFrac*(tin-TA);
-    const preferred=ca.out>=threshold&&cb.out>=threshold?(ca.out<cb.out?ca:cb):warm.out<threshold?warm:other;
-    if(mode==='selective')return preferred;
-    // Causal progressive fill: initially concentrate the available heat. As the
-    // observed surplus pulse grows, shift to parallel charging. Reject the
-    // concentrated route if immediate heat capture falls below the preset floor.
-    // No future pulse duration, future demand, or fitted forecast.
-    return surplusSeen<p.pulseBudget*K&&preferred.charge>=p.captureFloor*a[0].charge?preferred:a[0];
-  }
-  function dischargeChoice(deficit){
-    const a=candidates(p.maxFlow,TA,true);
-    const allowed=(nb===1||mode==='parallel')?[a[0]]:mode==='selective'?a.slice(1):a;
-    const good=allowed.filter(v=>v.out>=p.cutoff&&v.release>0).map(v=>({...v,duty:Math.min(1,deficit/v.release),served:Math.min(deficit,v.release)}));
-    if(!good.length)return null;
-    if(mode==='selective')return good.reduce((x,y)=>y.out>x.out?y:x);
-    // Same delivered power first, then preserve higher grade heat: minimize fan and choose
-    // cooler feasible outlet when served and fan are equal; ties favor parallel.
-    return good.reduce((x,y)=>y.served>x.served+1e-8?y:Math.abs(y.served-x.served)<=1e-8&&(y.fan*y.duty<x.fan*x.duty-1e-8||Math.abs(y.fan*y.duty-x.fan*x.duty)<=1e-8&&y.out<x.out-1e-8)?y:x);
-  }
-  // exact changes at all input event boundaries; no use of future values in decisions.
-  while(t<s.duration-1e-7){
-    while(boundaryIdx<boundaries.length&&boundaries[boundaryIdx]<=t+1e-7)boundaryIdx++;
-    const input=inputs(s,t+1e-6),stable=.70*C/(RHO*CP_AIR*Math.max(input.flow,p.maxFlow)+2*gAx+gCross+uCell+1e-12);
-    const dt=Math.min(p.dt,s.duration-t,boundaries[boundaryIdx]-t||Infinity,stable);
-    if(!(dt>0))throw Error('time step');
-    const old=energy();
-    const direct=input.hot>=p.cutoff?Math.min(input.source,input.demand):0;
-    const deficit=input.demand-direct,surplus=input.source-direct;
-    if(surplus<=1e-8||input.hot<p.cutoff)surplusSeen=0;
-    let c=null,duty=0,rejected=surplus,delivered=0,fan=0;
-    if(nb>0&&surplus>1e-8&&input.hot>=p.cutoff&&deficit<1e-8){
-      let flow=surplus/(RHO*CP_AIR*(input.hot-TA));
-      // Same physical cap for all storage configurations; excess source is rejected.
-      flow=Math.min(flow,p.maxFlow);
-      c=chargeChoice(flow,input.hot);duty=1;surplusSeen+=surplus*dt;rejected=surplus-c.charge;fan=c.fan;selections.charge[c.name]+=dt;
-    }else if(nb>0&&deficit>1e-8){
-      c=dischargeChoice(deficit);
-      if(c){duty=c.duty;delivered=c.served;fan=c.fan*duty;selections.discharge[c.name]+=dt*duty;}
-    }
-    let loss=0;
-    if(nb){
-      const next=T.map(b=>b.slice());
-      for(let j=0;j<nb;j++)for(let i=0;i<N;i++){
-        const x=T[j][i],ql=uCell*(x-TA),ax=gAx*((i>0?T[j][i-1]-x:0)+(i<N-1?T[j][i+1]-x:0)),cross=nb===2?gCross*(T[1-j][i]-x):0;
-        const q=c&&c.paths[j]?c.paths[j].q[i]*duty:0;
-        next[j][i]=x+dt/C*(q+ax+cross-ql);loss+=ql;totals.maxTemp=Math.max(totals.maxTemp,next[j][i]);totals.minTemp=Math.min(totals.minTemp,next[j][i]);
-      }
-      T=next;
-    }
-    const unmet=deficit-delivered,served=direct+delivered;
-    const stepResidual=old+(input.source-direct-rejected-delivered-loss)*dt-energy();
-    totals.maxStepResidual=Math.max(totals.maxStepResidual,Math.abs(stepResidual)/K);
-    totals.maxDemandResidual=Math.max(totals.maxDemandResidual,Math.abs(input.demand-served-unmet)*dt/K);
-    for(const [k,v] of Object.entries({source:input.source,demand:input.demand,direct,storedDelivered:delivered,rejected,loss,unmet,fan}))totals[k]+=v*dt;
-    if(phases[input.phase]){phases[input.phase].demand+=input.demand*dt;phases[input.phase].served+=served*dt}
-    if(trace&&(t-lastTrace>=300-1e-7||t===0||t+dt>=s.duration-1e-7)){
-      traceRows.push({hour:t/3600,sourceKW:input.source/1000,demandKW:input.demand/1000,directKW:direct/1000,storeKW:delivered/1000,unmetKW:unmet/1000,storedKWh:energy()/K,phase:input.phase,action:c?((delivered>0?'release':'charge')+' '+c.name):direct>0?'direct':'idle'});lastTrace=t;
-    }
-    if(trace==="exact")intervals.push({start:t,dt,heatKW:served/1000,directKW:direct/1000,storedKW:delivered/1000,phase:input.phase});
-    t+=dt;
-  }
-  const result={mode,label:labels[mode],...Object.fromEntries(['source','demand','direct','storedDelivered','rejected','loss','unmet','fan'].map(k=>[k,totals[k]/K])),remaining:energy()/K,minTemp:totals.minTemp,maxTemp:totals.maxTemp,maxStepResidual:totals.maxStepResidual,maxDemandResidual:totals.maxDemandResidual};
-  result.served=result.direct+result.storedDelivered;result.coverage=result.demand?result.served/result.demand:0;
-  result.residual=result.source-result.direct-result.storedDelivered-result.rejected-result.loss-result.remaining;
-  result.demandResidual=result.demand-result.served-result.unmet;
-  result.selections=Object.fromEntries(Object.entries(selections).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).map(([a,b])=>[a,b/3600]))]));
-  result.phases=Object.fromEntries(Object.entries(phases).map(([k,v])=>[k,{demand:v.demand/K,served:v.served/K}]));
-  result.trace=traceRows;
-  if(trace==="exact")result.intervals=intervals;
-  return result;
-}
-function compare(s,params={},trace=false){return modes.map(m=>solve(s,m,params,trace))}
-function seedRand(seed){let v=seed>>>0;return ()=>{v=(Math.imul(1664525,v)+1013904223)>>>0;return v/4294967296}}
-return {defaults,modes,labels,schedule,inputs,solve,compare,seedRand,TA,DEPTH,UA};
-});
-</script><script>/* TERAKALA V8: one-way coupling to V7, reduced-order moisture screening.
- * Two dry-solid compartments, ideal ventilation and energy-limited evaporation.
- * Not calibrated, no crack probability, no natural-drying baseline.
- */
-(function(root,factory){const m=factory();if(typeof module==='object'&&module.exports)module.exports=m;else root.TERAKALA8=m;})(typeof globalThis!=='undefined'?globalThis:this,function(){
-'use strict';
-const defaults=Object.freeze({dryMass:20,surfaceFrac:.35,x0:.25,xEq:.04,xTarget:.05,xCritical:.15,kInt:.20,kExt:.06,eta:.70,Ta:30,Te:35,RHin:.75,RHcap:.80,P:101.325,airCap:.012,gCap:.06,mode:'guard'});
-// saturation pressure kPa: standard Tetens approximation for moderate temperatures
-function psat(T){return .61078*Math.exp(17.27*T/(T+237.3))}
-function humidityRatio(T,rh,P=101.325){const pv=rh*psat(T);if(pv<0||pv>=P)throw Error('Invalid vapor pressure');return .62198*pv/(P-pv)}
-function constants(p){
- const wi=humidityRatio(p.Ta,p.RHin,p.P),wo=humidityRatio(p.Te,p.RHcap,p.P),dw=Math.max(0,wo-wi);
- const sensible=Math.max(0,(1.006+1.86*wi)*(p.Te-p.Ta)); // kJ per kg dry air
- const latent=2501+1.86*p.Te-4.18*p.Ta; // vapor enthalpy at exit minus liquid at ambient, kJ/kg water
- return {wi,wo,dw,sensible,latent,cost:dw>1e-12?latent+sensible/dw:null}; // kJ/kg water
-}
-function check(p){
- for(const k of Object.keys(defaults))if(k!=='mode'&&!Number.isFinite(p[k]))throw Error(k);
- if(p.dryMass<=0||p.surfaceFrac<=0||p.surfaceFrac>=1||p.x0<p.xTarget||p.xTarget<p.xEq||p.xCritical<=p.xEq||p.kInt<0||p.kExt<0||p.eta<0||p.eta>1||p.Ta<0||p.Te<p.Ta||p.Te>80||p.RHin<0||p.RHin>1||p.RHcap<=0||p.RHcap>1||p.P<=0||p.airCap<0||p.gCap<0||!['free','guard'].includes(p.mode))throw Error('Parameter pengering tidak valid');
-}
-function solve(intervals,params={},trace=false){
- const p={...defaults,...params};check(p);
- const ms=p.dryMass*p.surfaceFrac,mc=p.dryMass-ms,initial=p.dryMass*p.x0,target=p.dryMass*p.xTarget,w=constants(p);
- let xs=p.x0,xc=p.x0,evaporated=0,heatBus=0,heatLoss=0,evergy=0,sensibleEnergy=0,unused=0,airMass=0,maxGrad=0,maxWetGrad=0,gradientHours=0,limitedHours=0,finishHour=null,last=-Infinity,traceRows=[];
- const startTime=intervals.length?intervals[0].start:0;
- for(const a of intervals){
-  if(!Number.isFinite(a.dt)||a.dt<=0||!Number.isFinite(a.start)||!Number.isFinite(a.heatKW)||a.heatKW< -1e-9)throw Error('Interval invalid');
-  const dt=a.dt/3600,Ein=Math.max(0,a.heatKW)*a.dt,Euse=Ein*p.eta; // kJ
-  // Conservative, mass-conserving internal relaxation; exact for linear two-compartment exchange.
-  const mean=(mc*xc+ms*xs)/p.dryMass,oldGrad=xc-xs,g=oldGrad*Math.exp(-p.kInt*dt);
-  xc=mean+ms/p.dryMass*g;xs=mean-mc/p.dryMass*g;
-  const water=mc*xc+ms*xs,moistureFactor=Math.max(0,Math.min(1,(xs-p.xEq)/(p.xCritical-p.xEq)));
-  const kin=p.kExt*p.dryMass*moistureFactor*dt;
-  const byEnergy=w.dw>1e-12?Euse/w.cost:0,byAir=p.airCap*a.dt*w.dw;
-  const available=Math.max(0,ms*(xs-p.xEq)),toTarget=Math.max(0,water-target);
-  const unconstrained=Math.min(kin,byEnergy,byAir,available,toTarget);
-  const byGrad=p.mode==='guard'?Math.max(0,ms*(p.gCap-(xc-xs))):Infinity;
-  const evap=Math.max(0,Math.min(unconstrained,byGrad));
-  if(evap+1e-12<unconstrained)limitedHours+=dt;
-  xs-=evap/ms;evaporated+=evap;
-  const air=w.dw>1e-12?evap/w.dw:0,ql=evap*w.latent,qs=air*w.sensible;
-  heatBus+=Ein;heatLoss+=Ein-Euse;evergy+=ql;sensibleEnergy+=qs;unused+=Math.max(0,Euse-ql-qs);airMass+=air;
-  const grad=xc-xs,avg=(mc*xc+ms*xs)/p.dryMass;
-  maxGrad=Math.max(maxGrad,grad);
-  if(avg>=p.xCritical)maxWetGrad=Math.max(maxWetGrad,grad);
-  if(grad>p.gCap+1e-10)gradientHours+=dt;
-  if(finishHour===null&&avg<=p.xTarget+1e-10)finishHour=(a.start+a.dt-startTime)/3600;
-  if(trace&&(a.start-last>=300-1e-6||last===-Infinity)){
-   traceRows.push({h:(a.start+a.dt-startTime)/3600,core:xc,surface:xs,mean:avg,gradient:grad,evaporated,heatKW:a.heatKW,evapRate:evap/dt});last=a.start;
-  }
- }
- const finalWater=mc*xc+ms*xs;
- return {mode:p.mode,params:p,waterInitial:initial,waterTarget:target,waterFinal:finalWater,evaporated,finalX:finalWater/p.dryMass,finalCore:xc,finalSurface:xs,targetReached:finalWater<=target+1e-8,finishHour,heatBusKWh:heatBus/3600,lossKWh:heatLoss/3600,latentKWh:evergy/3600,sensibleKWh:sensibleEnergy/3600,unusedKWh:unused/3600,airMass,humidityRatioIn:w.wi,humidityRatioMaxOut:w.wo,humidityRise:w.dw,energyPerKgKWh:w.cost===null?null:w.cost/3600,idealLatentBoundKg:heatBus/w.latent,massResidual:initial-finalWater-evaporated,energyResidual:(heatBus-heatLoss-evergy-sensibleEnergy-unused)/3600,maxGradient:maxGrad,maxWetGradient:maxWetGrad,gradientHours,limitedHours,trace:traceRows};
-}
-return {defaults,psat,humidityRatio,constants,solve};
-});
-</script><script>
-const $=id=>document.getElementById(id),H=TERAKALA7,D=TERAKALA8;let records={};let pair=[];const color=['#a76a4c','#315e4b'],f=(v,n=3)=>v.toLocaleString('id-ID',{minimumFractionDigits:n,maximumFractionDigits:n});
-function plot(id,key,max,target,unit){let c=$(id),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;c.width=w*d;c.height=h*d;let g=c.getContext('2d');g.scale(d,d);g.font='11px system-ui';let L=43,R=10,T=15,B=30,px=x=>L+x/48*(w-L-R),py=y=>T+(1-y/max)*(h-T-B);g.textAlign='right';for(let i=0;i<=4;i++){let y=max*i/4;g.strokeStyle='#dce1d9';g.beginPath();g.moveTo(L,py(y));g.lineTo(w-R,py(y));g.stroke();g.fillStyle='#647065';g.fillText(f(y,2),L-5,py(y)+4)}g.textAlign='center';for(let t=0;t<=48;t+=8)g.fillText(t,px(t),h-12);g.setLineDash([4,4]);g.strokeStyle='#667467';g.beginPath();g.moveTo(L,py(target));g.lineTo(w-R,py(target));g.stroke();g.setLineDash([]);pair.forEach((r,i)=>{g.strokeStyle=color[i];g.lineWidth=2;g.beginPath();r.trace.forEach((a,j)=>j?g.lineTo(px(a.h),py(a[key])):g.moveTo(px(a.h),py(a[key])));g.stroke()});g.fillStyle='#647065';g.textAlign='left';g.fillText(unit,3,10);}
-function charts(){if(!pair.length)return;plot('moisture','mean',.27,.05,'kg/kg');plot('gradient','gradient',Math.max(.075,...pair.map(r=>r.maxGradient),pair[1].params.gCap)*1.08,pair[1].params.gCap,'kg/kg')}
-function run(){if(!$('form').checkValidity())return;try{const m=$('strategy').value;if(!records[m])records[m]=H.solve(H.schedule(),m,{},'exact');const r=records[m],p={RHin:Number($('rh').value)/100,kInt:Number($('k').value),eta:Number($('eta').value)/100,gCap:Number($('g').value)};pair=['free','guard'].map(mode=>D.solve(r.intervals,{...p,mode},true));$('kpis').innerHTML=[['Tanpa pembatas',f(pair[0].evaporated)+' kg'],['Dengan pembatas',f(pair[1].evaporated)+' kg']].map(([l,v])=>'<div class="kpi"><span>'+l+'</span><b>'+v+'</b></div>').join('');$('note').textContent=pair[1].targetReached?'Dalam asumsi ini, target model tercapai. Ini bukan bukti produk nyata sudah kering.':'Target model 4 kg air keluar belum tercapai dengan pembatas. Tidak menunjukkan lama pengeringan lapangan.';$('table').innerHTML=[['Panas bus (kWh)','heatBusKWh'],['Kadar air akhir (kg/kg kering)','finalX'],['Air tersisa (kg)','waterFinal'],['Puncak gradien (kg/kg kering)','maxGradient'],['Entalpi penguapan (kWh)','latentKWh'],['Pemanasan udara (kWh)','sensibleKWh'],['Rugi asumsi (kWh)','lossKWh'],['Panas tidak dipakai (kWh)','unusedKWh']].map(([l,k])=>'<tr><td>'+l+'</td>'+pair.map(r=>'<td>'+f(r[k])+'</td>').join('')+'</tr>').join('');$('status').textContent='Selesai · residu massa maksimum '+Math.max(...pair.map(r=>Math.abs(r.massResidual))).toExponential(2)+' kg';charts()}catch(e){$('status').textContent=e.message}}
-$('form').onsubmit=e=>{e.preventDefault();run()};$('reset').onclick=()=>{for(const [id,val] of Object.entries({strategy:'adaptive',rh:'75',k:'.20',eta:'70',g:'.06'}))$(id).value=val;run()};window.addEventListener('resize',charts);run();
-</script></body></html>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172d38">
+<meta name="description" content="TERAKALA: laboratorium simulasi pemanfaatan panas sisa tungku keramik dengan penyimpanan pecahan gerabah dan kendali gradien kelembapan.">
+<title>TERAKALA — Laboratorium Termal</title>
+<link rel="preload" href="assets/fonts/Manrope_400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/interface-v82.css">
+<link rel="stylesheet" href="assets/experience-v83.css">
+<link rel="stylesheet" href="assets/identity-v84.css">
+<link rel="stylesheet" href="assets/studio.css">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<script defer src="assets/dispatch-v7.js"></script>
+<script defer src="assets/dryer-v8.js"></script>
+<script defer src="assets/lab.js"></script>
+<script defer src="assets/scenario-link.js"></script>
+<script defer src="assets/app.js"></script>
+<script defer src="assets/experience-v83.js"></script>
+<script defer src="assets/navigation-v84.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Langsung ke konten</a>
+<div class="shell">
+<header class="rail">
+  <div class="nav-shell">
+    <a href="#beranda" class="brand" aria-label="TERAKALA beranda"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>TERAKALA</strong><small>Laboratorium termal</small></span></a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#beranda" data-page="beranda" aria-current="page" aria-label="Beranda"><span class="nav-icon nav-home" aria-hidden="true"></span><span class="nav-text">Beranda</span></a>
+      <a href="#simulasi" data-page="simulasi" aria-label="Simulasi"><span class="nav-icon nav-sliders" aria-hidden="true"></span><span class="nav-text">Simulasi</span></a>
+      <a href="#perbandingan" data-page="perbandingan" aria-label="Perbandingan"><span class="nav-icon nav-bars" aria-hidden="true"></span><span class="nav-text">Perbandingan</span><span class="nav-short">Banding</span></a>
+      <a href="#sensitivitas" data-page="sensitivitas" aria-label="Sensitivitas"><span class="nav-icon nav-wave" aria-hidden="true"></span><span class="nav-text">Sensitivitas</span><span class="nav-short">Faktor</span></a>
+      <a href="#rancangan" data-page="rancangan" aria-label="Rancangan"><span class="nav-icon nav-cube" aria-hidden="true"></span><span class="nav-text">Rancangan</span><span class="nav-short">Alat</span></a>
+      <a href="#evidensi" data-page="evidensi" aria-label="Evidensi"><span class="nav-icon nav-doc" aria-hidden="true"></span><span class="nav-text">Evidensi</span></a>
+    </nav>
+    <a href="#demo" class="header-demo" id="header-demo" aria-label="Mode demo juri"><span class="demo-symbol" aria-hidden="true"></span><span>Demo juri</span></a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <header class="topline"><span id="breadcrumb">Laboratorium / Beranda</span><span class="model-tag"><span class="status-dot"></span> Simulasi hipotetis</span></header>
+  <div class="workspace">
+  <section id="page-beranda" class="page">
+    <div class="kiln">
+      <figure class="kiln-view">
+        <img src="assets/tungku.webp" alt="Ilustrasi tungku menyala dan gerabah tanah liat di bengkel keramik" fetchpriority="high">
+        <figcaption>Ilustrasi AI</figcaption>
+      </figure>
+      <div class="kiln-copy">
+        <p class="kicker">Laboratorium termal <span>·</span> Keramik Plered</p>
+        <h1>Panas sisa.<br><em>Daya baru.</em></h1>
+        <p class="intro">Simulasikan cara pecahan gerabah menyimpan panas sisa tungku untuk membantu mengeringkan keramik.</p>
+        <div class="kiln-buttons">
+          <button class="btn primary" id="open-reference" type="button"><span class="nav-icon nav-sliders" aria-hidden="true"></span>Buka simulasi</button>
+          <a class="btn outline" href="#rancangan">Lihat rancangan</a>
+        </div>
+      </div>
+    </div>
+    <section class="preview" aria-labelledby="baseline-title">
+      <div class="preview-top">
+        <div><h2 id="baseline-title">Simulasi 48 jam</h2>
+        <p>Adaptif · G 0,06 kg/kg · <span id="home-preset">Acuan penelitian</span></p></div>
+        <div class="humidity"><span id="rh-caption">Kelembapan (RH)</span>
+          <div class="rh-switch" role="group" aria-labelledby="rh-caption">
+            <button type="button" data-preview="dry" aria-pressed="false">55%</button>
+            <button type="button" data-preview="reference" aria-pressed="true">75%</button>
+            <button type="button" data-preview="humid" aria-pressed="false">90%</button>
+          </div>
+        </div>
+      </div>
+      <dl class="readings" aria-live="polite" aria-atomic="true">
+        <div><dt><i class="dot heat"></i>Panas tersalur</dt><dd><strong id="home-heat">—</strong> kWh</dd></div>
+        <div><dt><i class="dot free"></i>Air keluar tanpa pembatas</dt><dd><strong id="home-free">—</strong> kg</dd></div>
+        <div><dt><i class="dot guard"></i>Air keluar dengan pembatas</dt><dd><strong id="home-guard">—</strong> kg</dd></div>
+        <div class="goal"><dt>Target 4 kg dengan pembatas</dt><dd><span class="gauge" aria-hidden="true"></span><strong id="home-target">—</strong></dd></div>
+      </dl>
+      <div class="preview-bottom"><p>Hasil model hipotetis yang belum diuji di Plered.</p>
+        <button type="button" class="linkbutton" id="open-preview">Lihat hasil lengkap</button></div>
+    </section>
+    <div class="below">
+    <section class="home-system">
+      <div class="home-system-copy"><h2>Bagaimana panas bergerak?</h2><p>Tiga mekanisme menghubungkan tungku dan proses pengeringan.</p>
+        <ol class="process"><li><span class="process-no" aria-hidden="true">1</span><div><strong>Tangkap panas</strong><p>Penukar panas memisahkan gas pembakaran dari udara bersih.</p></div></li><li><span class="process-no" aria-hidden="true">2</span><div><strong>Simpan atau salurkan</strong><p>Udara panas langsung menuju pengering atau melewati kartrid berisi pecahan gerabah.</p></div></li><li><span class="process-no" aria-hidden="true">3</span><div><strong>Batasi gradien kelembapan</strong><p>Model membandingkan kadar air di inti dan permukaan keramik saat air menguap.</p></div></li></ol>
+        <a class="inline-link" href="#rancangan">Lihat alur energi interaktif</a>
+      </div>
+      <figure class="system-figure"><img src="assets/rancangan-kartrid.png" alt="Studi bentuk dua kartrid penyimpan panas berisi pecahan gerabah" loading="lazy"><figcaption>Studi bentuk V6 · ilustrasi konseptual</figcaption></figure>
+    </section>
+    <section class="home-proof">
+      <div><h2>Reproduksibilitas penelitian</h2><p>Unduh data, kode, dan hasil V6–V8 untuk mengulang perhitungan.</p><a class="inline-link" href="#evidensi">Periksa kode dan evidensi</a></div>
+      <div class="proof-metrics"><div><strong>1.332</strong><span>simulasi utama V6–V8</span></div><div><strong>44/44</strong><span>tes unit penelitian lulus</span></div></div>
+    </section>
+    <p class="scope-note"><strong>Batas model.</strong> Sistem belum dikalibrasi dengan pengukuran di Plered. Tidak memprediksi retak, penghematan aktual, atau waktu pengeringan nyata.</p>
+    </div>
+  </section>
+
+  <section id="page-demo" class="page demo-page" hidden>
+    <div class="demo-intro"><div><h1>Demonstrasi TERAKALA</h1><p>Tiga tahap untuk menelusuri persoalan, mekanisme kendali, dan bukti komputasi tanpa mengubah skenario aktif laboratorium.</p></div><a href="#beranda" class="btn outline">Kembali ke beranda</a></div>
+    <ol class="demo-steps" aria-label="Tahap demonstrasi">
+      <li><button data-demo-step="0" aria-current="step"><strong>01</strong><span>Pasokan panas</span></button></li>
+      <li><button data-demo-step="1"><strong>02</strong><span>Kendali pengering</span></button></li>
+      <li><button data-demo-step="2"><strong>03</strong><span>Bandingkan strategi</span></button></li>
+    </ol>
+    <div class="demo-stage" id="demo-stage-0">
+      <div class="demo-story">
+        <div class="demo-story-copy"><h2>Bagaimana jika panas dan kebutuhan tidak datang bersamaan?</h2><p>Model V7 menguji alokasi energi pada profil hipotetis 48 jam. Kartrid keramik dirancang untuk menyimpan panas ketika pasokan tersedia, lalu menyalurkannya pada fase kebutuhan.</p><div class="demo-mini"><div><span>Pasokan tersedia</span><strong id="demo-source-total">—</strong><small>kWh</small></div><div><span>Tersalur adaptif</span><strong id="demo-heat-total">—</strong><small>kWh</small></div></div><p class="demo-note">Tidak menggunakan profil tungku hasil pengukuran di Plered.</p></div>
+        <figure class="demo-figure"><img src="assets/rancangan-kartrid.png" alt="Studi bentuk dua kartrid media pecahan gerabah"><figcaption>Rancangan konseptual V6</figcaption></figure>
+      </div>
+      <div class="demo-plot panel"><div class="panel-heading"><div><h2>Ketidaksesuaian waktu pasokan dan kebutuhan</h2><p>Skenario acuan adaptif · jejak alokasi panas V7</p></div><a class="btn subtle" href="#rancangan">Eksplorasi aliran per jam</a></div>
+        <div class="legend"><span><i class="key-source"></i>Pasokan tersedia</span><span><i class="key-demand legend-dashed"></i>Kebutuhan bus</span><span><i class="key-heat"></i>Panas tersalur</span></div><canvas id="demo-heat-chart" role="img" aria-label="Grafik pasokan panas, kebutuhan dan daya tersalur selama 48 jam"></canvas>
+      </div>
+    </div>
+    <div class="demo-stage" id="demo-stage-1" hidden>
+      <div class="demo-stage-head"><h2>Menekan gradien berarti mengubah laju penguapan.</h2><p>Uji batas G dan kelembapan udara pada strategi adaptif. Angka dihitung ulang dari V8 setiap kali pilihan berubah.</p></div>
+      <div class="demo-experiment">
+        <section class="demo-settings panel"><h3>Ubah asumsi</h3>
+          <label for="demo-rh">Kelembapan udara masuk</label><select id="demo-rh"><option value="55">55% — lebih kering</option><option value="75" selected>75% — acuan</option><option value="90">90% — lebih lembap</option></select>
+          <fieldset><legend>Batas gradien G (kg/kg)</legend><div class="demo-g-options" role="group" aria-label="Batas gradien demo"><button data-demo-g="0.04" aria-pressed="false">0,04</button><button data-demo-g="0.06" aria-pressed="true">0,06</button><button data-demo-g="0.09" aria-pressed="false">0,09</button></div></fieldset>
+          <p class="muted">G = beda kadar air inti–permukaan, bukan ambang aman retak.</p><button id="demo-reset" class="btn outline full">Kembalikan acuan demo</button><p id="demo-run-status" role="status" class="demo-run-status">Siap</p>
+        </section>
+        <section class="demo-results panel">
+          <div class="demo-result-title"><h3>Air keluar selama 48 jam</h3><strong id="demo-coverage">—</strong></div>
+          <div class="demo-scale" aria-label="Target air keluar 4 kilogram"><span>0 kg</span><span>Target 4 kg</span></div>
+          <div class="demo-bar-title"><span>Tanpa pembatas</span><strong id="demo-water-free">—</strong></div><div class="demo-bar-track"><div class="demo-bar demo-bar-free" id="demo-water-free-bar"></div></div>
+          <div class="demo-bar-title"><span>Dengan pembatas</span><strong id="demo-water-guard">—</strong></div><div class="demo-bar-track"><div class="demo-bar demo-bar-guard" id="demo-water-guard-bar"></div></div>
+          <div class="demo-gradient-title"><h3>Gradien maksimum model</h3><span>kg/kg basis kering</span></div>
+          <div class="demo-gradient-grid"><div><span>Tanpa batas</span><strong id="demo-g-free">—</strong></div><div><span>Dengan batas</span><strong id="demo-g-guard">—</strong></div><div><span>Batas asumsi</span><strong id="demo-g-cap">—</strong></div></div>
+          <p id="demo-interpretation" class="demo-note"></p>
+        </section>
+      </div>
+    </div>
+    <div class="demo-stage" id="demo-stage-2" hidden>
+      <div class="demo-stage-head"><h2>Strategi mana yang unggul pada skenario ini?</h2><p>Bandingkan kelima strategi menggunakan asumsi demo yang sama. Tidak ada klaim bahwa satu metode unggul pada seluruh kondisi.</p></div>
+      <article class="demo-rank panel"><div class="panel-heading"><div><h3>Air keluar dengan pembatas gradien</h3><p id="demo-rank-config">Skenario demo</p></div><span class="demo-unit">kg / 48 jam</span></div><p class="rank-scale">Skala batang 0–4 kg (target model).</p><div class="demo-rank-list" id="demo-rank-list" role="list"></div><p class="demo-note" id="demo-rank-note" role="status">Menghitung perbandingan…</p></article>
+      <div class="demo-proof"><div><h3>Yang sudah dibuktikan secara numerik</h3><p>Neraca energi media, alokasi panas dan model dua kompartemen dengan batas asumsi.</p></div><div><h3>Yang masih membutuhkan pengujian nyata</h3><p>Penukar panas, data sensor, aktuator, retak produk dan biaya terpasang.</p><a href="#evidensi" class="inline-link">Buka paket reproduksi penelitian</a></div></div>
+    </div>
+    <div class="demo-footer"><button class="btn outline" id="demo-prev" disabled>Kembali</button><span id="demo-step-status" aria-live="polite">Tahap 1 dari 3</span><button class="btn primary" id="demo-next">Lanjut</button></div>
+    <p class="demo-disclaimer">Mode demonstrasi dihitung dengan mesin V7/V8 yang sama. Semua skenario bersifat hipotetis; tidak terhubung dengan perangkat fisik.</p>
+  </section>
+
+  <section id="page-simulasi" class="page" hidden>
+    <div class="page-heading"><div><h1>Simulasi pengeringan</h1><p>Uji pengaruh pembatas gradien kelembapan terhadap penguapan selama 48 jam.</p></div><div class="page-actions"><button class="btn outline" id="share-scenario" type="button">Bagikan skenario</button><button class="btn outline" id="export-summary">Ekspor CSV</button><button class="btn primary mobile-controls" id="toggle-controls" aria-controls="scenario-fields" aria-expanded="false" type="button">Ubah parameter</button></div></div>
+    <div class="sim-grid">
+      <form id="scenario-form" class="panel controls">
+        <div class="control-heading"><h2>Parameter model</h2><span class="state-label" id="scenario-state">Skenario aktif</span></div><div id="scenario-fields">
+        <label for="preset">Prasetel hipotetis</label><select id="preset"><option value="reference">Acuan penelitian</option><option value="dry">Udara lebih kering</option><option value="humid">Udara lembap</option><option value="slow">Migrasi air lambat</option><option value="lowheat">Panas terbatas</option><option value="highheat">Pulsa panas tinggi</option><option value="custom">Kustom</option></select>
+        <label for="strategy">Strategi alokasi panas</label><select id="strategy"><option value="direct">Langsung</option><option value="single">Bed tunggal</option><option value="parallel">Paralel</option><option value="selective">Selektif</option><option value="adaptive" selected>Adaptif</option></select>
+        <fieldset><legend>Pengering (V8)</legend><div class="input-pair"><label>RH masuk (%)<input id="rh" type="number" min="50" max="95" step="1" required value="75"></label><label>Efisiensi (%)<input id="eta" type="number" min="30" max="95" step="1" required value="70"></label><label>Relaksasi (jam⁻¹)<input id="k" type="number" min="0.02" max="1" step="0.01" required value="0.20"></label><label>Batas G (kg/kg)<input id="g" type="number" min="0.01" max="0.20" step="0.01" required value="0.06"></label></div></fieldset>
+        <details class="advanced"><summary>Skenario pasokan panas (V7)</summary><div class="input-pair"><label>Energi pulsa (kWh)<input id="pulse" type="number" min="0.5" max="3" step="0.1" required value="1.5"></label><label>Udara pasokan (°C)<input id="hot" type="number" min="90" max="170" step="1" required value="130"></label><label>Geser pulsa (jam)<input id="shift" type="number" min="-3" max="3" step="1" required value="0"></label><label>Skala kebutuhan<input id="demand" type="number" min="0.75" max="1.25" step="0.05" required value="1"></label></div><small>Suhu pasokan di sisi udara bersih setelah penukar, bukan suhu ruang pengering.</small></details>
+        <button class="btn primary full" id="run-model" type="submit">Hitung simulasi</button><button class="btn outline full" id="reset-model" type="button">Kembalikan acuan</button>
+        <p class="status" id="form-status" role="status" aria-live="polite">Parameter awal acuan.</p>
+        <small>Batch 20 kg padatan; air awal 5 kg; target 1 kg tersisa. Suhu udara buang dan RH maks. tetap 35 °C / 80%.</small>
+        </div>
+      </form>
+      <div class="result-area">
+        <div class="pending-note" id="pending-note" hidden role="status">Parameter berubah. Hasil di bawah masih memakai hitungan terakhir. <button class="linkbutton" id="resume-edit" type="button">Kembali ke parameter</button></div>
+        <div class="result-heading" id="result-overview"><div><h2 id="active-strategy">Adaptif</h2><p id="active-scenario" class="muted">Skenario acuan</p></div><span class="tag" id="target-status">Belum mencapai target</span></div>
+        <div class="result-jump" role="group" aria-label="Navigasi hasil simulasi">
+          <button type="button" data-result-jump="result-overview" aria-current="location">Ringkasan</button>
+          <button type="button" data-result-jump="result-trace">Grafik</button>
+          <button type="button" data-result-jump="result-baseline">Selisih</button>
+          <button type="button" data-result-jump="result-energy">Energi</button>
+        </div>
+        <div class="metric-grid compact">
+          <article class="metric metric-free"><span>Air keluar · tanpa pembatas</span><strong id="metric-free">—</strong><small>kg</small></article>
+          <article class="metric accent"><span>Air keluar · dengan pembatas</span><strong id="metric-guard">—</strong><small>kg</small></article>
+          <article class="metric"><span>Gradien puncak · dibatasi</span><strong id="metric-g">—</strong><small>kg/kg basis kering</small></article>
+          <article class="metric metric-heat"><span>Panas bus</span><strong id="metric-heat">—</strong><small>kWh · V7</small></article>
+        </div>
+        <article class="panel target-panel"><div class="panel-heading"><div><h2>Target penguapan</h2><p>Target model 4 kg air keluar.</p></div><strong id="target-percentage" class="target-percentage">—</strong></div><div id="target-bars"></div><p id="result-note" class="callout"></p></article>
+        <article class="panel" id="result-trace"><div class="panel-heading"><div><h2>Jejak pengeringan</h2><p>Ketuk grafik atau geser waktu untuk memeriksa hasil.</p></div><button class="btn subtle" id="export-trace">CSV jejak</button></div>
+          <div class="chart-tabs" role="group" aria-label="Jenis grafik"><button class="chip selected" data-chart="mean" aria-pressed="true">Kadar air rata-rata</button><button class="chip" data-chart="gradient" aria-pressed="false">Gradien</button><button class="chip" data-chart="compartments" aria-pressed="false">Inti–permukaan</button><button class="chip" data-chart="heat" aria-pressed="false">Aliran panas</button></div>
+          <div id="chart-legend" class="legend"></div><canvas id="trace-chart" aria-label="Grafik hasil simulasi sepanjang 48 jam" role="img"></canvas>
+          <div class="timeline"><div class="timeline-head"><label for="hour">Waktu inspeksi: <b id="hour-label">24 jam</b></label><div class="time-buttons"><button class="time-button" id="trace-back" title="Mundur satu jam" aria-label="Mundur satu jam">−1j</button><button id="trace-play" class="time-button time-play" aria-pressed="false" aria-label="Putar waktu grafik">Putar</button><button class="time-button" id="trace-forward" title="Maju satu jam" aria-label="Maju satu jam">+1j</button></div></div><input id="hour" type="range" min="0" max="48" step="0.5" value="24"><div class="timeline-scale"><span>0 jam</span><span>48 jam</span></div></div>
+          <div class="readouts" id="trace-readouts" aria-live="polite"></div><small id="chart-caption"></small>
+        </article>
+        <article class="panel baseline-compare" id="result-baseline">
+          <div class="panel-heading"><div><h2>Selisih hasil simulasi</h2><p id="compare-help">Gunakan hasil aktif sebagai pembanding untuk simulasi berikutnya.</p></div></div>
+          <div class="pin-actions">
+            <button type="button" class="btn primary" id="pin-result">Jadikan pembanding</button>
+            <button type="button" class="btn outline" id="clear-pinned" hidden>Pakai acuan awal</button>
+            <button type="button" class="linkbutton" id="adjust-parameters">Ubah parameter</button>
+          </div>
+          <p id="pin-message" role="status"></p>
+          <details class="compare-details"><summary>Rincian kedua skenario</summary>
+            <div class="baseline-config"><span id="baseline-ref-config"></span><span id="baseline-active-config"></span></div>
+          </details>
+          <div class="baseline-table-wrap"><table class="baseline-table" aria-label="Selisih hasil aktif dikurangi pembanding"><thead><tr><th>Indikator</th><th id="compare-column">Acuan</th><th>Aktif</th><th>Selisih</th></tr></thead><tbody id="baseline-body"></tbody></table></div>
+          <p class="muted">Selisih positif berarti nilai aktif lebih besar. Perubahan ini belum menentukan kualitas keramik.</p>
+        </article>
+        <article class="panel" id="result-energy"><div class="panel-heading"><h2>Neraca energi pengering</h2><span class="tag neutral" id="balance-status"></span></div><div id="energy-flow"></div><p class="muted">Kopling satu arah: panas tidak terpakai tidak otomatis disimpan kembali.</p>
+          <details><summary>Tabel hasil lengkap dan residu</summary><div class="scrolltable" tabindex="0" aria-label="Tabel hasil simulasi"><table><thead><tr><th scope="col">Indikator</th><th scope="col">Tanpa G</th><th scope="col">Dengan G</th></tr></thead><tbody id="result-table"></tbody></table></div><pre class="residual" id="residual"></pre></details>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="page-perbandingan" class="page" hidden>
+    <div class="page-heading"><div><h1>Perbandingan strategi</h1><p>Kelima strategi dihitung ulang dengan parameter skenario aktif yang sama, bukan angka tetap dari naskah.</p></div><button class="btn outline" id="export-comparison">Unduh CSV</button></div>
+    <div class="scenario-strip" id="comparison-scenario"></div>
+    <article class="panel"><div class="panel-heading"><div><h2 id="compare-title">Air keluar (kg)</h2><p>Bandingkan strategi panas dan dampak pembatas gradien.</p></div><label class="compact-label" for="compare-metric">Indikator<select id="compare-metric"><option value="evaporated">Air keluar</option><option value="gradient">Gradien puncak</option><option value="heat">Panas bus</option><option value="coverage">Pemenuhan panas</option></select></label></div>
+      <div class="legend" id="compare-legend"></div><div id="comparison-bars" class="comparison-bars" role="img" aria-label="Grafik perbandingan strategi"></div>
+      <p id="comparison-insight" class="callout"></p>
+    </article>
+    <article class="panel"><h2>Tabel perbandingan</h2><div class="scrolltable" tabindex="0" aria-label="Tabel perbandingan lima strategi"><table><thead><tr><th>Strategi</th><th>Bus (kWh)</th><th>Terpenuhi (%)</th><th>Air<br>tanpa G (kg)</th><th>Air<br>dengan G (kg)</th><th>G puncak<br>tanpa G</th><th>G puncak<br>dengan G</th><th>Tak terpakai<br>dengan G (kWh)</th><th>Inspeksi</th></tr></thead><tbody id="comparison-table"></tbody></table></div><small>Gradien dalam kg/kg basis kering. Pemenuhan panas adalah rasio panas tersalur terhadap kebutuhan bus hipotetis, bukan efisiensi sistem fisik.</small></article>
+  </section>
+
+  <section id="page-sensitivitas" class="page" hidden>
+    <div class="page-heading"><div><h1>Laboratorium sensitivitas</h1><p>Ubah satu faktor dengan faktor lain tetap pada skenario aktif. Hasil bukan distribusi probabilitas lapangan.</p></div><button class="btn outline" id="export-sensitivity">Unduh CSV</button></div>
+    <div class="scenario-strip" id="sensitivity-scenario"></div>
+    <article class="panel"><div class="panel-heading"><div><h2>Pengaruh perubahan parameter</h2><p>Analisis mode dengan dan tanpa pembatas.</p></div><div class="sensitivity-controls"><label for="sensitivity-factor">Faktor</label><select id="sensitivity-factor"><option value="rh">RH masuk</option><option value="k">Relaksasi internal</option><option value="eta">Efisiensi bus</option><option value="g">Batas gradien</option><option value="pulse">Energi pulsa</option></select><button id="run-sensitivity" class="btn primary">Uji sensitivitas</button></div></div>
+      <div class="legend"><span><i class="free"></i>Tanpa pembatas</span><span><i class="guard"></i>Dengan pembatas</span></div><div id="sensitivity-bars" class="comparison-bars"></div><p class="callout" id="sensitivity-insight"></p>
+      <div class="scrolltable" tabindex="0" aria-label="Tabel sensitivitas"><table><thead><tr><th id="sensitivity-header">Parameter</th><th>Air tanpa G (kg)</th><th>Air dengan G (kg)</th><th>G tanpa pembatas</th><th>G dengan pembatas</th><th>Energi tak terpakai (kWh)</th></tr></thead><tbody id="sensitivity-table"></tbody></table></div>
+    </article>
+    <article class="panel"><h2>Interpretasi yang tepat</h2><p>Perubahan hasil menunjukkan respons model terhadap asumsi, bukan estimasi risiko retak maupun peluang keberhasilan pengeringan nyata. Nilai G yang rendah dapat menghambat penguapan; batasnya belum dikalibrasi pada bahan gerabah Plered.</p></article>
+  </section>
+
+  <section id="page-rancangan" class="page" hidden>
+    <div class="page-heading"><div><h1>Rancangan sistem</h1><p>Konsep pemulihan panas sensibel menggunakan media pecahan keramik.</p></div></div>
+    <article class="panel flow-explorer">
+      <div class="panel-heading"><div><h2>Ikuti aliran panas selama 48 jam</h2><p id="flow-scenario">Jejak model V7 – V8 dari skenario aktif.</p></div><a class="btn subtle" href="#simulasi">Ubah skenario</a></div>
+      <div class="flow-main">
+        <div class="flow-time"><span>Jam simulasi</span><strong id="flow-hour-label">8,5</strong><div class="flow-time-controls"><button id="flow-back" class="time-button" aria-label="Mundur satu jam aliran">−1j</button><button id="flow-play" class="time-button time-play" aria-pressed="false" aria-label="Putar aliran panas">Putar</button><button id="flow-forward" class="time-button" aria-label="Maju satu jam aliran">+1j</button></div></div>
+        <label for="flow-hour" class="sr-only">Jam simulasi aliran energi</label><input id="flow-hour" type="range" min="0" max="48" step="0.5" value="8.5"><div class="timeline-scale"><span>0 jam</span><span>24 jam</span><span>48 jam</span></div>
+        <div class="flow-map" aria-label="Skema proses energi berdasarkan jejak model">
+          <div class="flow-bypass" id="flow-bypass"><span>Jalur langsung ke bus tanpa media</span><i></i><b id="flow-direct-route">—</b></div>
+          <div class="flow-node flow-source" id="node-source"><div class="node-symbol kiln-symbol" aria-hidden="true">♨</div><span>Sisi udara bersih</span><strong id="flow-source">—</strong><small>kW tersedia</small></div>
+          <div class="flow-arrow" id="arrow-source" aria-hidden="true"><span></span><i></i></div>
+          <div class="flow-node flow-storage" id="node-storage"><div class="node-symbol storage-symbol" aria-hidden="true">▦</div><span>Media keramik</span><strong id="flow-stored">—</strong><small>kWh tersimpan (model)</small></div>
+          <div class="flow-arrow" id="arrow-storage" aria-hidden="true"><span></span><i></i></div>
+          <div class="flow-node flow-dryer" id="node-dryer"><div class="node-symbol dryer-symbol" aria-hidden="true">≋</div><span>Bus pengering</span><strong id="flow-delivery">—</strong><small>kW tersalur</small></div>
+        </div>
+        <div class="flow-detail-grid"><div><span>Langsung</span><b id="flow-direct">—</b><small>kW</small></div><div><span>Dari penyimpanan</span><b id="flow-release">—</b><small>kW</small></div><div><span>Kebutuhan bus</span><b id="flow-demand">—</b><small>kW</small></div><div><span>Gradien dibatasi</span><b id="flow-gradient">—</b><small>kg/kg</small></div></div>
+        <div class="flow-status" role="status"><span class="status-dot"></span><strong id="flow-action">Menunggu jejak</strong><span id="flow-explain"></span></div>
+      </div>
+      <p class="muted">Diagram konseptual, bukan gambar teknik. Angka berasal dari sampel terdekat jejak V7 dan V8. Garis berwarna menandai aktivitas model, bukan laju aliran fisik yang terukur. Jalur langsung tidak melalui media; lihat angka daya langsung dan daya dari penyimpanan. Tidak ada koneksi sensor/aktuator.</p>
+    </article>
+    <article class="panel design-panel"><figure><img src="assets/rancangan-kartrid.png" alt="Tampak potongan dua kartrid media pecahan keramik A dan B beserta sensor T1 dan T2"><figcaption>Rancangan konseptual V6, bukan gambar kerja atau prototipe fisik.</figcaption></figure><div><h2>Kartrid dan jalur udara bersih</h2><p>Dua modul media masing-masing 50 kg (asumsi), dengan jalur pengisian dan pelepasan panas terpisah dari gas buang. Pemilihan jalur menggunakan damper. Titik T1–T2 merupakan usulan sensor, bukan data sensor nyata.</p><dl class="definition"><div><dt>Massa media</dt><dd>100 kg (asumsi)</dd></div><div><dt>Porositas</dt><dd>0,40 (asumsi)</dd></div><div><dt>Diameter ekuivalen</dt><dd>12,5 mm (asumsi)</dd></div></dl></div></article>
+    <article class="panel"><h2>Arsitektur dan aliran energi</h2><img class="architecture" src="assets/arsitektur.png" alt="Diagram dari tungku menuju penukar panas, gas buang ke cerobong, udara bersih ke damper, bed media dan ruang pengering serta pengendali"><p class="muted">Sumber: rancangan penulis. Jalur gas pembakaran terpisah dari udara pengering. Sinyal umpan balik masih berupa rancangan.</p></article>
+    <div class="two"><article class="panel"><h2>Sudah dihitung</h2><ul class="bullet"><li>Neraca dan retensi energi media V6.</li><li>Alokasi kausal panas dan kebutuhan bus V7.</li><li>Model dua kompartemen, psikrometri dan kendala G V8.</li></ul></article><article class="panel"><h2>Belum dibuktikan</h2><ul class="bullet"><li>Performansi penukar panas dan insulasi di lapangan.</li><li>Sensor/aktuator, pengendali terpadu, kualitas dan retak produk.</li><li>Penghematan biaya dan waktu dibanding penjemuran alami.</li></ul></article></div>
+  </section>
+
+  <section id="page-evidensi" class="page" hidden>
+    <div class="page-heading"><div><h1>Evidensi dan reproduksibilitas</h1><p>Unduh kode asli, parameter, keluaran numerik dan pengujian penelitian. Paket penelitian tidak diubah oleh pengembangan antarmuka ini.</p></div></div>
+    <article class="panel"><h2>Pengujian penelitian V6–V8</h2><div class="scrolltable"><table><thead><tr><th>Versi</th><th>Simulasi utama</th><th>Tes unit lulus</th><th>Residu maksimum</th><th>Paket</th></tr></thead><tbody><tr><td>V6 — Media</td><td>162</td><td>12/12</td><td>Energi 5,92 × 10⁻¹⁴ kWh</td><td><a href="reproduksi/TERAKALA_Research_V6.zip" download>Unduh V6</a></td></tr><tr><td>V7 — Alokasi</td><td>390</td><td>15/15</td><td>Energi 3,45 × 10⁻¹³ kWh</td><td><a href="reproduksi/TERAKALA_Research_V7.zip" download>Unduh V7</a></td></tr><tr><td>V8 — Pengering</td><td>780</td><td>17/17</td><td>Massa 2,45 × 10⁻¹³ kg;<br>energi 3,03 × 10⁻¹³ kWh</td><td><a href="reproduksi/TERAKALA_Research_V8.zip" download>Unduh V8</a></td></tr></tbody></table></div><p class="muted">Sumber: hasil/summary.json pada masing-masing paket. Simulasi sintetis bukan eksperimen. 44 tes adalah tes penelitian, bukan hitungan pengujian antarmuka.</p></article>
+    <div class="two"><article class="panel"><h2>Cara mereproduksi</h2><ol class="bullet"><li>Ekstrak salah satu paket ZIP.</li><li>Jalankan Node.js 18+ dari direktori paket.</li><li>Bandingkan hasil dengan folder <code>hasil/</code>.</li></ol><pre>node run.js
+node --test test.js</pre><p class="muted">V8: <code>hasil/reference.json</code> berisi skenario acuan; <code>hasil/drying_results.csv</code> berisi hasil 780 simulasi utama.</p></article><article class="panel"><h2>Observasi biaya parsial</h2><p class="large-text">Rp1,11–2,12 juta</p><p>Contoh subtotal logger, sensor, insulasi, dan kipas. Bukan CAPEX terpasang lengkap. Penukar panas, wadah dan kartrid, damper, instalasi, serta verifikasi kesesuaian komponen belum dihargai.</p><small>Sumber: data/price_inputs.csv dan hasil/economy.json pada paket V8. Akses harga 28 Desember 2026.</small></article></div>
+    <article class="panel"><h2>Parameter acuan dan batas model</h2><div class="scrolltable"><table><thead><tr><th>Besaran</th><th>Nilai</th><th>Status</th></tr></thead><tbody><tr><td>Massa padatan dan air awal</td><td>20 kg; 5 kg</td><td>Asumsi</td></tr><tr><td>Kadar air target</td><td>0,05 kg/kg</td><td>Asumsi</td></tr><tr><td>Relaksasi internal</td><td>0,20 jam⁻¹</td><td>Proksi, belum kalibrasi</td></tr><tr><td>Gradien G maksimum</td><td>0,06 kg/kg</td><td>Proksi, bukan ambang retak</td></tr><tr><td>RH masuk; suhu udara masuk</td><td>75%; 30 °C</td><td>Skenario</td></tr><tr><td>Efisiensi bus ke udara</td><td>70%</td><td>Asumsi</td></tr></tbody></table></div><p>V7 menghasilkan profil panas tersalur ke pengering; V8 mengonsumsi profil itu satu arah. Tidak ada model penjemuran matahari atau pengukuran kadar air Plered. Perhitungan menggunakan kode asli penelitian, semua hasil baru bersifat numerik.</p></article>
+  </section>
+  </div>
+  <footer><div><strong>TERAKALA</strong><br><span>Purwarupa penelitian V8 · Antarmuka V8.5</span></div><span>Farid Nadir Amrulloh &amp; Muhamad Daffa Amrulloh<br>Teknik Informatika · IYIEC 2027</span><a href="#evidensi">Evidensi &amp; kode</a></footer>
+</main>
+</div>
+<dialog class="share-dialog" id="share-dialog" aria-labelledby="share-title"><div class="share-panel"><div class="panel-heading"><div><h2 id="share-title">Bagikan skenario aktif</h2><p>Siapa pun yang membuka tautan akan menghitung ulang parameter yang sama di browser mereka.</p></div><button type="button" class="dialog-close" id="share-close" aria-label="Tutup dialog">×</button></div><label for="share-url">Tautan simulasi</label><textarea id="share-url" rows="4" readonly spellcheck="false"></textarea><p class="muted">Perubahan parameter yang belum dihitung tidak disertakan. Tidak ada data dikirim ke server.</p><button class="btn primary full" id="share-copy">Salin tautan</button><p id="share-status" role="status" class="share-status"></p></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<noscript>Aktifkan JavaScript untuk menjalankan simulator.</noscript>
+</body>
+</html>
