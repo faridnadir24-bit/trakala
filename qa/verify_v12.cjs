@@ -1,0 +1,14 @@
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const dir=path.resolve(__dirname,'../public/v12'),read=f=>fs.readFileSync(path.join(dir,f),'utf8');
+const ids=[...read('index.html').matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);assert.equal(new Set(ids).size,ids.length);
+const es=Object.fromEntries(ids.map(id=>[id,{value:'',textContent:'',className:'',style:{},events:{},addEventListener(k,f){this.events[k]=f}}]));
+const ctx=vm.createContext({Intl,console,document:{getElementById:id=>{assert(es[id],id);return es[id]}}});ctx.window=ctx;
+vm.runInContext(read('economics.js'),ctx);vm.runInContext(read('app.js'),ctx);
+assert.match(es.threshold.textContent,/82\.975/);assert.match(es.npv.textContent,/3\.500\.067/);assert.equal(es.batches.textContent,28);
+es.preset.events.change({target:{value:'light'}});assert.match(es.threshold.textContent,/41\.883/);assert.equal(es.batches.textContent,48);
+es.reset.events.click();es.incrementMargin.value='100000';es.incrementMargin.events.input();assert.match(es.status.textContent,/Melampaui/);
+es.utilization.value='0';es.utilization.events.input();assert.match(es.status.textContent,/Tidak ada batch/);
+es.utilization.value='101';es.utilization.events.input();assert.match(es.error.textContent,/tidak valid/);assert.equal(es.npv.textContent,'—');
+es.reset.events.click();assert.match(es.threshold.textContent,/82\.975/);
+assert.equal(JSON.parse(read('results.json')).stress.length,27);
+console.log('PASS V12: unique IDs, initial output, scenario, margin, zero utilization, invalid input, reset, 27-case data');

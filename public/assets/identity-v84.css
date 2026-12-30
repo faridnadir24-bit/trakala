@@ -1476,6 +1476,24 @@ input[type="range"]:focus-visible { outline: 2px solid var(--brand); outline-off
   .demo-kiln-card img, .demo-visual-pair .demo-figure img { height: 190px; }
 }
 
+.proof-links { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; }
+.ext-lab-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.ext-lab-card {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 16px; border-radius: var(--radius-sm);
+  border: 1px solid var(--line); background: var(--paper);
+}
+.ext-lab-card strong { font-size: 0.96rem; color: var(--brand); }
+.ext-lab-card p { font-size: 0.85rem; color: var(--muted); flex: 1; }
+.ext-lab-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.ext-lab-actions .btn { min-height: 36px; padding: 6px 13px; font-size: 0.82rem; }
+@media (max-width: 680px) {
+  .ext-lab-grid { grid-template-columns: 1fr; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;

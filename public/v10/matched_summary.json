@@ -1,0 +1,98 @@
+{
+  "note": "Retrospective energy-matched sensitivity, not independent performance validation. Fractions set from ensemble reference supplied heat/nominal demand per duration; no access to hidden plant or outcome optimization.",
+  "runs": 124,
+  "factors": {
+    "2": 0.23392198182918764,
+    "6": 0.2212914451580689
+  },
+  "stats": [
+    {
+      "group": "grid",
+      "days": 2,
+      "factor": 0.23392198182918764,
+      "n": 27,
+      "fixedViolations": 2,
+      "ensembleViolations": 0,
+      "fixedMeanEvap": 0.8317138550549127,
+      "ensembleMeanEvap": 0.8317138550548481,
+      "fixedMeanHeat": 1.0526489182313188,
+      "ensembleMeanHeat": 1.0526489182313445,
+      "maxFixedG": 0.07247082752476489,
+      "maxEnsembleG": 0.06
+    },
+    {
+      "group": "grid",
+      "days": 6,
+      "factor": 0.2212914451580689,
+      "n": 27,
+      "fixedViolations": 2,
+      "ensembleViolations": 0,
+      "fixedMeanEvap": 2.3599588179309046,
+      "ensembleMeanEvap": 2.360417257547062,
+      "fixedMeanHeat": 2.987434509633801,
+      "ensembleMeanHeat": 2.9874345096339288,
+      "maxFixedG": 0.07005896786825262,
+      "maxEnsembleG": 0.06
+    },
+    {
+      "group": "interior",
+      "days": 2,
+      "factor": 0.23392198182918764,
+      "n": 27,
+      "fixedViolations": 0,
+      "ensembleViolations": 0,
+      "fixedMeanEvap": 0.8339412687693872,
+      "ensembleMeanEvap": 0.8339412687693454,
+      "fixedMeanHeat": 1.0526489182313188,
+      "ensembleMeanHeat": 1.0526489182313445,
+      "maxFixedG": 0.05391284645560629,
+      "maxEnsembleG": 0.052675935014252495
+    },
+    {
+      "group": "interior",
+      "days": 6,
+      "factor": 0.2212914451580689,
+      "n": 27,
+      "fixedViolations": 0,
+      "ensembleViolations": 0,
+      "fixedMeanEvap": 2.3667386933865413,
+      "ensembleMeanEvap": 2.36673869338631,
+      "fixedMeanHeat": 2.987434509633801,
+      "ensembleMeanHeat": 2.9874345096339288,
+      "maxFixedG": 0.05116305983461483,
+      "maxEnsembleG": 0.052675935014252495
+    },
+    {
+      "group": "outside",
+      "days": 2,
+      "factor": 0.23392198182918764,
+      "n": 8,
+      "fixedViolations": 5,
+      "ensembleViolations": 5,
+      "fixedMeanEvap": 1.0661847847199868,
+      "ensembleMeanEvap": 1.0661847847199668,
+      "fixedMeanHeat": 1.0526489182313181,
+      "ensembleMeanHeat": 1.0526489182313445,
+      "maxFixedG": 0.1134545580356499,
+      "maxEnsembleG": 0.10254252147873348
+    },
+    {
+      "group": "outside",
+      "days": 6,
+      "factor": 0.2212914451580689,
+      "n": 8,
+      "fixedViolations": 6,
+      "ensembleViolations": 5,
+      "fixedMeanEvap": 2.8918319021499985,
+      "ensembleMeanEvap": 2.918471230374723,
+      "fixedMeanHeat": 2.987434509633801,
+      "ensembleMeanHeat": 2.98743450963393,
+      "maxFixedG": 0.12304656553939522,
+      "maxEnsembleG": 0.11284800259731172
+    }
+  ],
+  "maxResiduals": {
+    "energy": 3.891539868128291e-13,
+    "mass": 7.285283487590277e-13
+  }
+}

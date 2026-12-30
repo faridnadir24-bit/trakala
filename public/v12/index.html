@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#292824"><title>Laboratorium kelayakan — TERAKALA V12</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="nav"><a href="/" class="brand"><span>T</span> TERAKALA</a><nav><a href="/v10/">Simulasi termal</a><a href="/v10/#audit-v11">Audit ilmiah</a><a href="/v12/" aria-current="page">Kelayakan</a></nav></div></header>
+<main>
+<div class="hero"><div><p class="kicker">LABORATORIUM KELAYAKAN</p><h1>Kapan investasi panas sisa layak?</h1><p>Evaluasi manfaat ekonomi tambahan yang diperlukan dibanding praktik pengeringan perajin. Ubah asumsi dan lihat titik impas secara langsung.</p></div><aside><strong>Mode skenario, bukan biaya aktual</strong><p>Belum ada penawaran alat terpasang maupun data margin perajin. Durasi penyelesaian batch juga belum terukur. Hasil bukan rekomendasi investasi.</p></aside></div>
+<div class="grid">
+<form id="controls" class="panel">
+<div class="section-head"><h2>Asumsi investasi</h2><button type="button" class="plain" id="reset">Atur ulang</button></div>
+<label for="preset">Skenario awal</label><select id="preset"><option value="base">Acuan</option><option value="light">Ringan</option><option value="high">Tekanan</option></select>
+<div class="fields">
+<label>Modal tambahan (Rp)<input required id="capex" type="number" min="0" max="1000000000" step="100000"></label>
+<label>Umur alat (tahun)<input required id="years" type="number" min="1" max="30" step="1"></label>
+<label>Diskonto (%/tahun)<input required id="discount" type="number" min="0" max="100" step="0.1"></label>
+<label>Pemeliharaan (% modal/tahun)<input required id="maintenanceRate" type="number" min="0" max="100" step="0.1"></label>
+<label>Siklus satu batch (hari)<input required id="cycleDays" type="number" min="1" max="365" step="1"></label>
+<label>Utilisasi efektif (%)<input required id="utilization" type="number" min="0" max="100" step="1"></label>
+<label>Daya kipas (W)<input required id="fanKW" type="number" min="0" max="5000" step="1"></label>
+<label>Jam nyala / batch<input required id="fanHours" type="number" min="0" max="8760" step="1"></label>
+<label>Tarif asumsi (Rp/kWh)<input required id="tariff" type="number" min="0" step="1"></label>
+<label>Biaya baru lain (Rp/batch)<input required id="otherVariable" type="number" min="0" step="1000"></label>
+<label>Biaya baseline terhindar (Rp/batch)<input required id="avoidedCost" type="number" min="0" step="1000"></label>
+<label>Margin tambahan (Rp/batch)<input required id="incrementMargin" type="number" min="0" step="1000"></label>
+</div><button class="primary">Hitung kelayakan</button><p id="error" role="alert"></p><p class="note">Utilisasi mencakup kapasitas efektif dan permintaan. Margin adalah tambahan setelah biaya produksi reguler, bukan omzet. Jangan menghitung manfaat sama dua kali.</p>
+</form>
+<section class="results" aria-label="Hasil skrining">
+<div class="panel outcome" aria-live="polite"><p class="kicker">MANFAAT KOTOR MINIMUM</p><div id="threshold" class="big">—</div><p>per batch agar NPV tidak negatif</p><div class="status" id="status">—</div></div>
+<div class="metrics">
+<div class="panel stat"><p>Batch efektif / tahun</p><strong id="batches">—</strong></div>
+<div class="panel stat"><p>Biaya listrik / batch</p><strong id="fanCost">—</strong></div>
+<div class="panel stat"><p>NPV selama umur alat</p><strong id="npv">—</strong></div>
+<div class="panel stat"><p>Balik modal sederhana</p><strong id="payback">—</strong></div>
+</div>
+<div class="panel"><h2>Ambang biaya dan manfaat</h2><div class="bar-group"><div class="barlabel"><span>Ambang</span><strong id="thresholdLabel">—</strong></div><div class="track"><div id="thresholdBar" class="bar threshold"></div></div><div class="barlabel"><span>Manfaat diinput</span><strong id="benefitLabel">—</strong></div><div class="track"><div id="benefitBar" class="bar benefit"></div></div></div><p id="margin" class="note"></p></div>
+<div class="panel"><h2>Dasar hitung</h2><p class="method">N = ⌊⌊365/durasi⌋ × utilisasi⌋<br>B* = (C × CRF + pemeliharaan)/N + biaya variabel<br>NPV = −C + nilai kini arus kas inkremental.</p><p class="note">Tanpa nilai sisa, pajak, inflasi dan pembiayaan. Panas yang sebelumnya dibuang bukan tagihan yang otomatis terhindar. Balik modal di luar umur alat tidak layak disebut keberhasilan.</p></div>
+</section></div>
+<section class="panel evidence"><h2>Data reproduksi dan rencana pengukuran</h2><p>Uji 27 kombinasi skenario dan 17 tes kode. Formulir wawancara, biaya, media, dan batch pilot masih kosong; isi dengan bukti primer setelah mendapat izin.</p><div class="links"><a href="/reproduksi/TERAKALA_Research_V12.zip">Unduh paket V12</a><a href="sensitivity.csv">Data sensitivitas CSV</a><a href="results.json">Hasil numerik JSON</a></div></section>
+</main><footer>TERAKALA · Model ekonomi V12 · Hasil skenario hipotetis</footer>
+<script src="economics.js"></script><script src="app.js"></script>
+</body></html>

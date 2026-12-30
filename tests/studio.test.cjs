@@ -36,8 +36,8 @@ test('all local styles, scripts, illustrations, font files and research archives
       if(!url.includes(':'))paths.push(path.join(path.dirname(file),url).replace(/\\/g,'/'));
     }
   }
-  assert.equal(paths.filter(p=>p.endsWith('.zip')).length,3);
+  assert.equal(paths.filter(p=>p.endsWith('.zip')).length,7);
   assert.equal(new Set(paths.filter(p=>p.endsWith('.woff'))).size,4);
-  for(const file of paths)assert.ok(fs.statSync(path.join(root,file)).size>0,file);
+  for(const file of paths){const fp=file.endsWith('/')?path.join(root,file,'index.html'):path.join(root,file);assert.ok(fs.statSync(fp).size>0,file);}
   assert.equal(fs.existsSync(path.join(root,'qa-responsive.html')),false);
 });

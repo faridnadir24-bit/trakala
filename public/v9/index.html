@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#292824"><meta name="description" content="TERAKALA V9: laboratorium simulasi umpan balik panas dan kadar air keramik">
+<title>Laboratorium V9 — TERAKALA</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+<a class="brand" href="/#beranda"><span class="mark" aria-hidden="true">T</span><span>TERAKALA<small>Laboratorium riset</small></span></a>
+<nav aria-label="Navigasi"><a href="#lab">Simulasi</a><a href="#evidence">Evidensi</a><a href="/#evidensi">Kembali ke situs utama ↗</a></nav>
+</header>
+<main id="main">
+<section class="intro">
+<div><p class="eyebrow">PENGEMBANGAN MODEL · V9</p><h1>Panas yang dibutuhkan,<br> bukan hanya yang tersedia.</h1><p>Bandingkan alokasi panas tetap dengan umpan balik kadar air: kebutuhan pengering dihitung sebelum panas dialirkan atau disimpan.</p></div>
+<aside><strong>Simulasi numerik, bukan perangkat fisik</strong><p>Koefisien belum dikalibrasi pada gerabah Plered. Target dan batas gradien bersifat ilustratif; hasil tidak membuktikan mutu, penghematan atau durasi lapangan.</p></aside>
+</section>
+<div class="layout" id="lab">
+<form class="panel controls" id="controls">
+<div class="heading"><h2>Parameter uji</h2><button type="button" class="link" id="reset">Atur ulang</button></div>
+<label for="preset">Profil sumber</label><select id="preset"><option value="reference">Pulsa tungku acuan</option><option value="aligned">Sumber selaras kebutuhan (kontrafaktual)</option><option value="zero">Tanpa sumber panas</option></select>
+<label for="mode">Konfigurasi</label><select id="mode"><option value="single">Bed tunggal</option><option value="direct">Langsung tanpa penyimpan</option><option value="parallel">Kartrid paralel</option><option value="selective">Kartrid selektif</option><option value="adaptive">Kartrid adaptif</option></select>
+<label for="days">Durasi simulasi <output for="days" id="days-out">2 hari</output></label><input type="range" min="2" max="6" value="2" id="days">
+<label for="mass">Massa padatan kering <output for="mass" id="mass-out">20 kg</output></label><input type="range" min="2" max="20" step="2" value="20" id="mass">
+<label for="rh">Kelembapan relatif masuk <output for="rh" id="rh-out">75%</output></label><input type="range" min="55" max="90" step="5" value="75" id="rh">
+<label for="eff">Efisiensi penyaluran <output for="eff" id="eff-out">70%</output></label><input type="range" min="50" max="85" step="5" value="70" id="eff">
+<button class="action" type="submit" id="run">Jalankan pembanding</button><p class="fine">Dua kebijakan memakai sumber, kapasitas dan gradien maksimum yang sama. Parameter lain mengikuti V8.</p><p role="status" id="status"></p>
+</form>
+<section class="dashboard" aria-label="Hasil simulasi">
+<div class="panel result-head"><div><p class="eyebrow">HASIL UJI PASANGAN</p><h2 id="scenario">Bed tunggal · 48 jam</h2></div><span id="targetBadge" class="tag">Menunggu hasil</span></div>
+<div class="cards">
+<div class="panel metric"><span>Air keluar · tetap</span><strong id="fixed-water">—</strong><small id="fixed-target">—</small></div>
+<div class="panel metric accent"><span>Air keluar · umpan balik</span><strong id="feedback-water">—</strong><small id="feedback-target">—</small></div>
+<div class="panel metric"><span>Perubahan panas ke pengering</span><strong id="heat-delta">—</strong><small id="heat-note">Umpan balik vs tetap</small></div>
+</div>
+<section class="panel"><div class="heading"><div><h2>Kadar air rata-rata</h2><p class="muted">kg air / kg padatan kering · garis putus: target 0,05</p></div><div class="legend"><i class="swatch fixed"></i>Tetap <i class="swatch feedback"></i>Umpan balik</div></div><canvas id="water-chart" height="260" role="img" aria-label="Grafik kadar air terhadap waktu; ringkasan numerik pada tabel di bawah"></canvas><p id="water-summary" class="fine"></p></section>
+<section class="panel"><div class="heading"><div><h2>Permintaan dan pasokan panas</h2><p class="muted">Jejak umpan balik · kW</p></div></div><div class="legend"><i class="swatch nominal"></i>Nominal <i class="swatch fixed"></i>Diminta <i class="swatch feedback"></i>Tersalur</div><canvas id="heat-chart" height="220" role="img" aria-label="Grafik daya nominal, diminta dan tersalur"></canvas><p class="fine">Sampel setiap sekitar 5 menit; tabel memakai integrasi seluruh langkah, bukan penjumlahan titik grafik.</p></section>
+<section class="panel"><h2>Neraca dan batas hasil</h2><div class="tablewrap"><table><thead><tr><th>Besaran</th><th>Tetap</th><th>Umpan balik</th></tr></thead><tbody id="compare"></tbody></table></div><p class="fine">* Energi minimum target adalah batas optimistis berdasarkan psikrometri dan efisiensi penyaluran (tanpa rugi penyimpanan atau kendala waktu/kinetika). Panas yang tidak diminta tidak dihitung sebagai panas tersalur; panas tersisa di bed masih berpotensi hilang. Residu energi adalah kesalahan numerik, bukan ketidakpastian fisik.</p></section>
+</section></div>
+<section id="evidence" class="evidence">
+<div><p class="eyebrow">EVIDENSI & REPRODUKSI</p><h2>Apa yang benar-benar diuji?</h2><p>Algoritme yang sama digunakan di browser dan pada arsip penelitian. Semua skenario dan nilai batas dapat direproduksi tanpa layanan eksternal.</p></div>
+<div class="egrid">
+<div class="panel"><h3>Hasil lintas skenario</h3><p id="research-count">Memuat ringkasan …</p><p id="research-pairs"></p><p id="research-horizon"></p><p class="fine" id="research-regression"></p></div>
+<div class="panel"><h3>Perbedaan V8 → V9</h3><ol><li>Relaksasi internal dan batas penguapan.</li><li>Permintaan panas dihitung dari kapasitas saat ini.</li><li>Panas langsung didahulukan, surplus baru disimpan.</li><li>Panas yang diterima memperbarui keadaan pengering.</li></ol></div>
+<div class="panel"><h3>Batas kelayakan</h3><p>Profil sumber yang selaras dapat menghilangkan kebutuhan penyimpanan. Uji durasi berulang bukan rekomendasi jadwal pembakaran; pembanding media dan biaya merupakan skrining awal.</p><a class="download" href="../reproduksi/TERAKALA_Research_V9.zip" download>Unduh paket penelitian V9 ↓</a><a class="download" href="summary.json" download>Unduh ringkasan JSON ↓</a></div>
+</div>
+</section>
+</main><footer>TERAKALA · Farid Nadir Amrulloh &amp; Muhamad Daffa Amrulloh <span>Pengembangan penelitian V9 · Simulasi</span></footer>
+<script src="dispatch_v9.js"></script><script src="dryer.js"></script><script src="closed_loop.js"></script><script src="app.js"></script>
+</body></html>

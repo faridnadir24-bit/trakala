@@ -1,0 +1,21 @@
+'use strict';
+const $=x=>document.getElementById(x),fmt=(v,n=3)=>v===null?'—':new Intl.NumberFormat('id-ID',{minimumFractionDigits:n,maximumFractionDigits:n}).format(v),names=['Tetap','Cutoff','Nominal','Ensemble'];
+let worker,request=0;
+function cfg(){return{days:+$('days').value,preset:$('preset').value,actual:{kInt:+$('k').value,RHin:+$('rh').value/100,eta:+$('eta').value/100}}}
+function sync(){const c=cfg();$('days-out').textContent=c.days+' hari';$('k-out').textContent=fmt(c.actual.kInt,2)+' /jam';$('rh-out').textContent=$('rh').value+'%';$('eta-out').textContent=$('eta').value+'%'}
+['days','k','rh','eta'].forEach(k=>$(k).addEventListener('input',sync));
+function run(){sync();if(worker)worker.terminate();const seq=++request;$('run').disabled=true;$('status').textContent='Menghitung model…';worker=new Worker('worker.js');worker.onmessage=({data})=>{if(seq!==request)return;if(data.error){$('status').textContent='Gagal: '+data.error;$('run').disabled=false;return}render(data.rows,data.data);$('run').disabled=false;$('status').textContent='Selesai · model dihitung ulang.';worker.terminate()};worker.onerror=()=>{$('status').textContent='Gagal memuat model.';$('run').disabled=false};worker.postMessage(cfg())}
+$('controls').addEventListener('submit',e=>{e.preventDefault();run()});$('reset').addEventListener('click',()=>{$('controls').reset();run()});
+function render(a,c){const n=a[2],e=a[3],p=c.actual,inside=p.kInt>=.08&&p.kInt<=.5&&p.RHin>=.55&&p.RHin<=.9&&p.eta>=.5&&p.eta<=.85;
+ $('scenario').textContent='Bed tunggal · '+c.days*24+' jam';$('range-note').textContent=inside?'Parameter berada dalam rentang hipotesis (bukan jaminan kontinu).':'Stres di luar rentang hipotesis.';
+ $('nominal-g').textContent=fmt(n.actualG);$('ensemble-g').textContent=fmt(e.actualG);$('ensemble-state').textContent=e.violation?'Batas model terlampaui':'Batas model tidak terlampaui';$('ensemble-water').textContent=fmt(e.actualEvap)+' kg';$('ensemble-target').textContent=fmt(e.actualEvap/4*100,1)+'% dari target';$('targetBadge').textContent=e.actualTarget?'Target model tercapai':'Target belum tercapai';$('targetBadge').classList.toggle('ok',e.actualTarget);
+ const gmax=Math.max(.065,...a.map(r=>r.actualG))*1.08;
+ $('bars').replaceChildren(...a.map((r,i)=>{const div=document.createElement('div');div.className='barrow';div.innerHTML='<strong>'+names[i]+'</strong><div><div class="barlabel"><span>G</span><span>'+fmt(r.actualG)+'</span></div><div class="bartrack"><div class="barfill '+(r.violation?'over':'')+'" style="width:'+r.actualG/gmax*100+'%"></div><div class="limitline" style="left:'+(.06/gmax*100)+'%"></div></div></div><div><div class="barlabel"><span>Air (kg)</span><span>'+fmt(r.actualEvap)+'</span></div><div class="bartrack"><div class="barfill" style="width:'+r.actualEvap/4*100+'%"></div></div></div>';return div}));
+ const rows=[['Panas sumber (kWh)','source'],['Panas ke pengering (kWh)','served'],['Panas ditolak (kWh)','rejected'],['Rugi bed (kWh)','loss'],['Sisa bed (kWh)','remaining'],['Panas tak terpakai di pengering (kWh)','actualUnused'],['Air keluar (kg)','actualEvap'],['Puncak G (kg/kg)','actualG'],['Jam target','finishHour']];
+ $('compare').innerHTML=rows.map(([l,k])=>'<tr><th scope="row">'+l+'</th>'+a.map(r=>'<td>'+fmt(r[k])+'</td>').join('')+'</tr>').join('');
+}
+fetch('summary.json').then(r=>{if(!r.ok)throw Error('Ringkasan');return r.json()}).then(s=>{$('research-count').textContent=s.runs+' pengujian kebijakan–skenario; 9 hipotesis pengendali. Dari paket V10 yang sama.';
+ $('stats').innerHTML=s.stats.filter(x=>x.policy==='nominal').map(n=>{const e=s.stats.find(x=>x.group===n.group&&x.days===n.days&&x.policy==='ensemble');const label={grid:'Grid acuan',interior:'Interior terpisah',outside:'Di luar rentang'}[n.group];return '<tr><th scope="row">'+label+'</th><td>'+n.days+' hari</td><td>'+n.violations+'/'+n.n+'</td><td>'+e.violations+'/'+e.n+'</td></tr>'}).join('');
+ const cost=s.economics.find(x=>x.capex===6000000&&x.days===6&&x.utilization===1&&x.fanHours===42);$('economics').textContent='Skrining satu ruang, 60 batch/tahun: Rp'+fmt(cost.threshold,0)+'/batch (asumsi modal Rp6 juta, kipas 42 jam).';
+}).catch(()=>{$('research-count').textContent='Ringkasan belum dapat dimuat. Unduh arsip untuk verifikasi.'});
+run();

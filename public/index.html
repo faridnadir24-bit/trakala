@@ -140,8 +140,14 @@
       <section class="home-proof">
         <div>
           <h2>Reproduksibilitas penelitian</h2>
-          <p>Unduh data, kode, dan hasil V6–V8 untuk mengulang perhitungan.</p>
-          <a class="inline-link" href="#evidensi">Periksa kode dan evidensi</a>
+          <p>Unduh data, kode, dan hasil V6–V12 atau buka laboratorium lanjutan untuk mengulang perhitungan.</p>
+          <div class="proof-links">
+            <a class="inline-link" href="#evidensi">Periksa kode dan evidensi</a>
+            <a class="inline-link" href="/v9/">Model V9</a>
+            <a class="inline-link" href="/v10/">Kendali V10</a>
+            <a class="inline-link" href="/v10/#audit-v11">Audit V11</a>
+            <a class="inline-link" href="/v12/">Kelayakan V12</a>
+          </div>
         </div>
         <div class="proof-metrics">
           <div><strong>1.332</strong><span>simulasi utama V6–V8</span></div>
@@ -940,6 +946,34 @@
       <div><h1>Evidensi dan reproduksibilitas</h1><p>Unduh kode asli, parameter, keluaran numerik dan pengujian penelitian. Paket penelitian tidak diubah oleh pengembangan antarmuka ini.</p></div>
     </div>
     <article class="panel">
+      <div class="panel-heading">
+        <div><h2>Laboratorium lanjutan V9–V12</h2><p>Modul penelitian tambahan untuk umpan balik tertutup, kendali konservatif, audit energi setara, dan skrining kelayakan ekonomi.</p></div>
+      </div>
+      <div class="ext-lab-grid">
+        <div class="ext-lab-card">
+          <strong>V9 · Umpan balik kebutuhan</strong>
+          <p>Bandingkan alokasi tetap dan umpan balik kadar air, uji durasi, dan neraca sumber–pengering.</p>
+          <div class="ext-lab-actions"><a class="btn primary" href="/v9/">Buka V9</a><a class="btn outline" href="reproduksi/TERAKALA_Research_V9.zip" download>Unduh ZIP</a></div>
+        </div>
+        <div class="ext-lab-card">
+          <strong>V10 · Kendali konservatif</strong>
+          <p>Uji empat kebijakan kendali dengan Web Worker lokal pada variasi parameter pengering.</p>
+          <div class="ext-lab-actions"><a class="btn primary" href="/v10/">Buka V10</a><a class="btn outline" href="reproduksi/TERAKALA_Research_V10.zip" download>Unduh ZIP</a></div>
+        </div>
+        <div class="ext-lab-card">
+          <strong>V11 · Audit energi setara</strong>
+          <p>Perbandingan offline daya tetap vs ensemble pada energi setara (grid, interior, dan luar rentang).</p>
+          <div class="ext-lab-actions"><a class="btn primary" href="/v10/#audit-v11">Buka Audit V11</a><a class="btn outline" href="reproduksi/TERAKALA_Research_V11.zip" download>Unduh ZIP</a></div>
+        </div>
+        <div class="ext-lab-card">
+          <strong>V12 · Kelayakan ekonomi</strong>
+          <p>Kalkulator skrining durasi, ambang kontribusi per batch, biaya variabel, dan sensitivitas NPV.</p>
+          <div class="ext-lab-actions"><a class="btn primary" href="/v12/">Buka V12</a><a class="btn outline" href="reproduksi/TERAKALA_Research_V12.zip" download>Unduh ZIP</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel">
       <h2>Pengujian penelitian V6–V8</h2>
       <div class="scrolltable">
         <table>
@@ -995,7 +1029,7 @@ node --test test.js</pre>
   </div>
 
   <footer>
-    <div><strong>TERAKALA</strong><br><span>Purwarupa penelitian V8 · Antarmuka V11</span></div>
+    <div><strong>TERAKALA</strong><br><span>Purwarupa utama V8 · Laboratorium penelitian hingga V12</span></div>
     <span>Farid Nadir Amrulloh &amp; Muhamad Daffa Amrulloh<br>Teknik Informatika · IYIEC 2027</span>
     <a href="#evidensi">Evidensi &amp; kode</a>
   </footer>

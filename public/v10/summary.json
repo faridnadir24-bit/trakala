@@ -1,0 +1,2238 @@
+{
+  "note": "Finite hypothetical grid and holdout; no probabilities, calibration or guarantee for real plant or all continuum points. Plant mode free (no oracle clamp). Nominal and ensemble receive only the delivered heat; cutoff alone uses ideal total mass.",
+  "hypotheses": [
+    {
+      "kInt": 0.2,
+      "RHin": 0.75,
+      "eta": 0.7
+    },
+    {
+      "kInt": 0.08,
+      "RHin": 0.55,
+      "eta": 0.5
+    },
+    {
+      "kInt": 0.08,
+      "RHin": 0.55,
+      "eta": 0.85
+    },
+    {
+      "kInt": 0.08,
+      "RHin": 0.9,
+      "eta": 0.5
+    },
+    {
+      "kInt": 0.08,
+      "RHin": 0.9,
+      "eta": 0.85
+    },
+    {
+      "kInt": 0.5,
+      "RHin": 0.55,
+      "eta": 0.5
+    },
+    {
+      "kInt": 0.5,
+      "RHin": 0.55,
+      "eta": 0.85
+    },
+    {
+      "kInt": 0.5,
+      "RHin": 0.9,
+      "eta": 0.5
+    },
+    {
+      "kInt": 0.5,
+      "RHin": 0.9,
+      "eta": 0.85
+    }
+  ],
+  "bounds": {
+    "kInt": [
+      0.08,
+      0.5
+    ],
+    "RHin": [
+      0.55,
+      0.9
+    ],
+    "eta": [
+      0.5,
+      0.85
+    ]
+  },
+  "caseCounts": {
+    "grid": 27,
+    "interior": 27,
+    "outside": 8
+  },
+  "runs": 496,
+  "reference": [
+    {
+      "days": 2,
+      "mode": "single",
+      "label": "Langsung + bed tunggal",
+      "source": 5.40000000000003,
+      "demand": 4.5,
+      "direct": 0.28569042053195265,
+      "storedDelivered": 2.916809579468047,
+      "rejected": 0.227074254512943,
+      "loss": 1.40970176802468,
+      "unmet": 1.2975,
+      "fan": 0.0016726211443013176,
+      "remaining": 0.560723977462374,
+      "minTemp": 30,
+      "maxTemp": 129.5324804397852,
+      "maxStepResidual": 1.5522042910257975e-15,
+      "maxDemandResidual": 0,
+      "served": 3.2024999999999997,
+      "coverage": 0.7116666666666666,
+      "residual": 3.26405569239796e-14,
+      "demandResidual": 2.220446049250313e-16,
+      "selections": {
+        "charge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 2.837201417696631
+        },
+        "discharge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 2.6968616383540502
+        }
+      },
+      "phases": {
+        "A": {
+          "demand": 0.8,
+          "served": 0.8
+        },
+        "B": {
+          "demand": 2.7,
+          "served": 1.4025
+        },
+        "C": {
+          "demand": 1,
+          "served": 1
+        }
+      },
+      "nominalDemand": 4.5,
+      "withheld": 0,
+      "policy": "static",
+      "staticFactor": 1,
+      "actual": {
+        "kInt": 0.2,
+        "RHin": 0.75,
+        "eta": 0.7
+      },
+      "gcap": 0.06,
+      "actualEvap": 2.6142361886140875,
+      "actualG": 0.11040652428694733,
+      "violation": true,
+      "actualTarget": false,
+      "finishHour": null,
+      "waterTarget": 4,
+      "actualUnused": 0.03517996438227487,
+      "actualLoss": 0.9607499999999901,
+      "actualLatent": 1.7723795182084283,
+      "actualSensible": 0.4341905174092643,
+      "actualFinal": 0.11928819056928903,
+      "modelMaxG": null,
+      "modelWaterRange": null,
+      "massResidual": 1.318944953254686e-13,
+      "plantEnergyResidual": 4.243519116345043e-14,
+      "totalResidual": 7.484290964754337e-14
+    },
+    {
+      "days": 2,
+      "mode": "single",
+      "label": "Langsung + bed tunggal",
+      "source": 5.40000000000003,
+      "demand": 4.5,
+      "direct": 0.28569042053195265,
+      "storedDelivered": 2.916809579468047,
+      "rejected": 0.227074254512943,
+      "loss": 1.40970176802468,
+      "unmet": 1.2975,
+      "fan": 0.0016726211443013176,
+      "remaining": 0.560723977462374,
+      "minTemp": 30,
+      "maxTemp": 129.5324804397852,
+      "maxStepResidual": 1.5522042910257975e-15,
+      "maxDemandResidual": 0,
+      "served": 3.2024999999999997,
+      "coverage": 0.7116666666666666,
+      "residual": 3.26405569239796e-14,
+      "demandResidual": 2.220446049250313e-16,
+      "selections": {
+        "charge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 2.837201417696631
+        },
+        "discharge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 2.6968616383540502
+        }
+      },
+      "phases": {
+        "A": {
+          "demand": 0.8,
+          "served": 0.8
+        },
+        "B": {
+          "demand": 2.7,
+          "served": 1.4025
+        },
+        "C": {
+          "demand": 1,
+          "served": 1
+        }
+      },
+      "nominalDemand": 4.5,
+      "withheld": 0,
+      "policy": "cutoff",
+      "staticFactor": 1,
+      "actual": {
+        "kInt": 0.2,
+        "RHin": 0.75,
+        "eta": 0.7
+      },
+      "gcap": 0.06,
+      "actualEvap": 2.6142361886140875,
+      "actualG": 0.11040652428694733,
+      "violation": true,
+      "actualTarget": false,
+      "finishHour": null,
+      "waterTarget": 4,
+      "actualUnused": 0.03517996438227487,
+      "actualLoss": 0.9607499999999901,
+      "actualLatent": 1.7723795182084283,
+      "actualSensible": 0.4341905174092643,
+      "actualFinal": 0.11928819056928903,
+      "modelMaxG": null,
+      "modelWaterRange": null,
+      "massResidual": 1.318944953254686e-13,
+      "plantEnergyResidual": 4.243519116345043e-14,
+      "totalResidual": 7.484290964754337e-14
+    },
+    {
+      "days": 2,
+      "mode": "single",
+      "label": "Langsung + bed tunggal",
+      "source": 5.40000000000003,
+      "demand": 2.1382053202729234,
+      "direct": 0.11568286729770931,
+      "storedDelivered": 2.0225224529752253,
+      "rejected": 0.4408580217372842,
+      "loss": 1.8634519672166872,
+      "unmet": 0,
+      "fan": 0.0014321051733043424,
+      "remaining": 0.9574846907730297,
+      "minTemp": 30,
+      "maxTemp": 129.54029191821633,
+      "maxStepResidual": 1.5522042910257975e-15,
+      "maxDemandResidual": 0,
+      "served": 2.1382053202729345,
+      "coverage": 1.000000000000005,
+      "residual": 9.348077867343818e-14,
+      "demandResidual": -1.1102230246251565e-14,
+      "selections": {
+        "charge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 2.837201417696631
+        },
+        "discharge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 1.7598136056394849
+        }
+      },
+      "phases": {
+        "A": {
+          "demand": 0.8,
+          "served": 0.8
+        },
+        "B": {
+          "demand": 0.9332816568433628,
+          "served": 0.9332816568433628
+        },
+        "C": {
+          "demand": 0.4049236634296496,
+          "served": 0.4049236634296496
+        }
+      },
+      "nominalDemand": 4.5,
+      "withheld": 2.361794679727072,
+      "policy": "nominal",
+      "staticFactor": 1,
+      "actual": {
+        "kInt": 0.2,
+        "RHin": 0.75,
+        "eta": 0.7
+      },
+      "gcap": 0.06,
+      "actualEvap": 1.773268713751125,
+      "actualG": 0.06,
+      "violation": false,
+      "actualTarget": false,
+      "finishHour": null,
+      "waterTarget": 4,
+      "actualUnused": 7.379513666805337e-17,
+      "actualLoss": 0.6414615960818766,
+      "actualLatent": 1.202226930458916,
+      "actualSensible": 0.2945167937321615,
+      "actualFinal": 0.16133656431243654,
+      "modelMaxG": 0.06,
+      "modelWaterRange": [
+        1.773268713751125,
+        1.773268713751125
+      ],
+      "massResidual": 1.4410694859634532e-13,
+      "plantEnergyResidual": -9.737176343005417e-15,
+      "totalResidual": 7.458870326937372e-14
+    },
+    {
+      "days": 2,
+      "mode": "single",
+      "label": "Langsung + bed tunggal",
+      "source": 5.40000000000003,
+      "demand": 1.0526489182313508,
+      "direct": 0.03517340591499268,
+      "storedDelivered": 1.0174755123163517,
+      "rejected": 0.8501313871370111,
+      "loss": 2.285291033940619,
+      "unmet": 0,
+      "fan": 0.001142892305082182,
+      "remaining": 1.21192866069107,
+      "minTemp": 30,
+      "maxTemp": 129.54705515370986,
+      "maxStepResidual": 1.5522042910257975e-15,
+      "maxDemandResidual": 0,
+      "served": 1.0526489182313443,
+      "coverage": 0.9999999999999939,
+      "residual": -1.4432899320127035e-14,
+      "demandResidual": 6.439293542825908e-15,
+      "selections": {
+        "charge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 2.837201417696631
+        },
+        "discharge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 0.7619652166193345
+        }
+      },
+      "phases": {
+        "A": {
+          "demand": 0.7298010033396781,
+          "served": 0.7298010033396781
+        },
+        "B": {
+          "demand": 0.1997307341099317,
+          "served": 0.1997307341099317
+        },
+        "C": {
+          "demand": 0.12311718078168403,
+          "served": 0.12311718078168403
+        }
+      },
+      "nominalDemand": 4.5,
+      "withheld": 3.4473510817686157,
+      "policy": "ensemble",
+      "staticFactor": 1,
+      "actual": {
+        "kInt": 0.2,
+        "RHin": 0.75,
+        "eta": 0.7
+      },
+      "gcap": 0.06,
+      "actualEvap": 0.8729888451615395,
+      "actualG": 0.04052936006396465,
+      "violation": false,
+      "actualTarget": false,
+      "finishHour": null,
+      "waterTarget": 4,
+      "actualUnused": 1.9918480445271473e-17,
+      "actualLoss": 0.31579467546937834,
+      "actualLatent": 0.5918621873293946,
+      "actualSensible": 0.14499205543251825,
+      "actualFinal": 0.20635055774191535,
+      "modelMaxG": 0.06,
+      "modelWaterRange": [
+        0.5263488661901409,
+        1.1488617226855273
+      ],
+      "massResidual": 1.5343282200319663e-13,
+      "plantEnergyResidual": 2.0885827789474122e-14,
+      "totalResidual": 3.8726865078972694e-14
+    },
+    {
+      "days": 6,
+      "mode": "single",
+      "label": "Langsung + bed tunggal",
+      "source": 16.20000000000017,
+      "demand": 13.5,
+      "direct": 0.8570712615958588,
+      "storedDelivered": 9.140428738404141,
+      "rejected": 1.0917033796570306,
+      "loss": 4.550948138145408,
+      "unmet": 3.5025,
+      "fan": 0.005130495207518267,
+      "remaining": 0.5598484821975833,
+      "minTemp": 30,
+      "maxTemp": 129.53259672683282,
+      "maxStepResidual": 1.5522042910257975e-15,
+      "maxDemandResidual": 0,
+      "served": 9.9975,
+      "coverage": 0.7405555555555556,
+      "residual": 1.4788170688007085e-13,
+      "demandResidual": -4.440892098500626e-16,
+      "selections": {
+        "charge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 8.511604253089923
+        },
+        "discharge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 8.440862230440516
+        }
+      },
+      "phases": {
+        "A": {
+          "demand": 2.4,
+          "served": 2.4
+        },
+        "B": {
+          "demand": 8.1,
+          "served": 4.5975
+        },
+        "C": {
+          "demand": 3,
+          "served": 3
+        }
+      },
+      "nominalDemand": 13.5,
+      "withheld": 0,
+      "policy": "static",
+      "staticFactor": 1,
+      "actual": {
+        "kInt": 0.2,
+        "RHin": 0.75,
+        "eta": 0.7
+      },
+      "gcap": 0.06,
+      "actualEvap": 3.9999999999998685,
+      "actualG": 0.11040652428694733,
+      "violation": true,
+      "actualTarget": true,
+      "finishHour": 109.27777777777777,
+      "waterTarget": 4,
+      "actualUnused": 3.6220133076489653,
+      "actualLoss": 2.9992500000000457,
+      "actualLatent": 2.711888888888739,
+      "actualSensible": 0.6643478034621197,
+      "actualFinal": 0.04999999999999997,
+      "modelMaxG": null,
+      "modelWaterRange": null,
+      "massResidual": 1.3233858453531866e-13,
+      "plantEnergyResidual": 1.3036090725411972e-13,
+      "totalResidual": 2.779998453661392e-13
+    },
+    {
+      "days": 6,
+      "mode": "single",
+      "label": "Langsung + bed tunggal",
+      "source": 16.20000000000017,
+      "demand": 10.819444444444445,
+      "direct": 0.6408252855083502,
+      "storedDelivered": 7.178619158936094,
+      "rejected": 1.7140081848734687,
+      "loss": 5.33232612152317,
+      "unmet": 3,
+      "fan": 0.004666710932363725,
+      "remaining": 1.3342212491589622,
+      "minTemp": 30,
+      "maxTemp": 129.54223993680117,
+      "maxStepResidual": 1.5522042910257975e-15,
+      "maxDemandResidual": 0,
+      "served": 7.819444444444444,
+      "coverage": 0.7227214377406931,
+      "residual": 1.234568003383174e-13,
+      "demandResidual": 8.881784197001252e-16,
+      "selections": {
+        "charge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 8.511604253089923
+        },
+        "discharge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 6.746980936182663
+        }
+      },
+      "phases": {
+        "A": {
+          "demand": 2,
+          "served": 2
+        },
+        "B": {
+          "demand": 6.75,
+          "served": 3.75
+        },
+        "C": {
+          "demand": 2.0694444444444446,
+          "served": 2.0694444444444446
+        }
+      },
+      "nominalDemand": 13.5,
+      "withheld": 2.6805555555555554,
+      "policy": "cutoff",
+      "staticFactor": 1,
+      "actual": {
+        "kInt": 0.2,
+        "RHin": 0.75,
+        "eta": 0.7
+      },
+      "gcap": 0.06,
+      "actualEvap": 3.999999999999867,
+      "actualG": 0.11040652428694733,
+      "violation": true,
+      "actualTarget": true,
+      "finishHour": 109.27777777777777,
+      "waterTarget": 4,
+      "actualUnused": 2.0973744187602192,
+      "actualLoss": 2.3458333333332377,
+      "actualLatent": 2.7118888888887387,
+      "actualSensible": 0.6643478034621196,
+      "actualFinal": 0.05000000000000001,
+      "modelMaxG": null,
+      "modelWaterRange": null,
+      "massResidual": 1.3278267374516872e-13,
+      "plantEnergyResidual": 1.285924453340057e-13,
+      "totalResidual": 2.5224267119483557e-13
+    },
+    {
+      "days": 6,
+      "mode": "single",
+      "label": "Langsung + bed tunggal",
+      "source": 16.20000000000017,
+      "demand": 4.823195274786639,
+      "direct": 0.2253485145954308,
+      "storedDelivered": 4.597846760191227,
+      "rejected": 3.044799916277831,
+      "loss": 7.014966780072292,
+      "unmet": 0,
+      "fan": 0.003845718124106114,
+      "remaining": 1.3170380288632428,
+      "minTemp": 30,
+      "maxTemp": 129.55069879008528,
+      "maxStepResidual": 1.5522042910257975e-15,
+      "maxDemandResidual": 0,
+      "served": 4.8231952747866575,
+      "coverage": 1.0000000000000038,
+      "residual": 1.4366285938649526e-13,
+      "demandResidual": -1.865174681370263e-14,
+      "selections": {
+        "charge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 8.511604253089923
+        },
+        "discharge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 3.7287150872434176
+        }
+      },
+      "phases": {
+        "A": {
+          "demand": 2.060780354800108,
+          "served": 2.060780354800108
+        },
+        "B": {
+          "demand": 1.9713422536866132,
+          "served": 1.9713422536866132
+        },
+        "C": {
+          "demand": 0.7910726662999467,
+          "served": 0.7910726662999467
+        }
+      },
+      "nominalDemand": 13.5,
+      "withheld": 8.676804725213344,
+      "policy": "nominal",
+      "staticFactor": 1,
+      "actual": {
+        "kInt": 0.2,
+        "RHin": 0.75,
+        "eta": 0.7
+      },
+      "gcap": 0.06,
+      "actualEvap": 3.999999999999876,
+      "actualG": 0.06,
+      "violation": false,
+      "actualTarget": true,
+      "finishHour": 131.32777777777778,
+      "waterTarget": 4,
+      "actualUnused": 1.7370557153167314e-16,
+      "actualLoss": 1.4469585824358997,
+      "actualLatent": 2.7118888888885673,
+      "actualSensible": 0.6643478034620457,
+      "actualFinal": 0.04999999999999995,
+      "modelMaxG": 0.06,
+      "modelWaterRange": [
+        3.999999999999876,
+        3.999999999999876
+      ],
+      "massResidual": 1.247890679678676e-13,
+      "plantEnergyResidual": 1.6947232005083535e-13,
+      "totalResidual": 2.9014961536794677e-13
+    },
+    {
+      "days": 6,
+      "mode": "single",
+      "label": "Langsung + bed tunggal",
+      "source": 16.20000000000017,
+      "demand": 2.9874345096340575,
+      "direct": 0.10552021774497732,
+      "storedDelivered": 2.8819142918889527,
+      "rejected": 4.083000616765241,
+      "loss": 7.904982966910309,
+      "unmet": 0,
+      "fan": 0.0033563498740277783,
+      "remaining": 1.224581906690717,
+      "minTemp": 30,
+      "maxTemp": 129.55105866969149,
+      "maxStepResidual": 1.5522042910257975e-15,
+      "maxDemandResidual": 0,
+      "served": 2.98743450963393,
+      "coverage": 0.9999999999999574,
+      "residual": -2.7755575615628914e-14,
+      "demandResidual": 1.2745360322696797e-13,
+      "selections": {
+        "charge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 8.511604253089923
+        },
+        "discharge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 2.060963370186786
+        }
+      },
+      "phases": {
+        "A": {
+          "demand": 2.049000785497839,
+          "served": 2.049000785497839
+        },
+        "B": {
+          "demand": 0.5690821817908552,
+          "served": 0.5690821817908552
+        },
+        "C": {
+          "demand": 0.36935154234505396,
+          "served": 0.36935154234505396
+        }
+      },
+      "nominalDemand": 13.5,
+      "withheld": 10.51256549036611,
+      "policy": "ensemble",
+      "staticFactor": 1,
+      "actual": {
+        "kInt": 0.2,
+        "RHin": 0.75,
+        "eta": 0.7
+      },
+      "gcap": 0.06,
+      "actualEvap": 2.477556341332511,
+      "actualG": 0.04052936006396465,
+      "violation": false,
+      "actualTarget": false,
+      "finishHour": null,
+      "waterTarget": 4,
+      "actualUnused": 5.662522919694071e-17,
+      "actualLoss": 0.8962303528900606,
+      "actualLatent": 1.6797143784141066,
+      "actualSensible": 0.4114897783295533,
+      "actualFinal": 0.12612218293334082,
+      "modelMaxG": 0.06,
+      "modelWaterRange": [
+        1.4937865224858675,
+        3.2604879914905354
+      ],
+      "massResidual": 6.727951529228449e-13,
+      "plantEnergyResidual": -3.912025063458459e-13,
+      "totalResidual": 1.8396284110242276e-13
+    }
+  ],
+  "stats": [
+    {
+      "group": "grid",
+      "days": 2,
+      "policy": "static",
+      "n": 27,
+      "violations": 22,
+      "maxG": 0.1710695479654153,
+      "meanEvap": 2.245365229510316,
+      "meanHeat": 3.2025,
+      "minEvap": 1.5106185771794547,
+      "maxEvap": 3.2092910203061105,
+      "targets": 0,
+      "meanUnused": 0.25373418014935495
+    },
+    {
+      "group": "grid",
+      "days": 2,
+      "policy": "cutoff",
+      "n": 27,
+      "violations": 22,
+      "maxG": 0.1710695479654153,
+      "meanEvap": 2.245365229510316,
+      "meanHeat": 3.2025,
+      "minEvap": 1.5106185771794547,
+      "maxEvap": 3.2092910203061105,
+      "targets": 0,
+      "meanUnused": 0.25373418014935495
+    },
+    {
+      "group": "grid",
+      "days": 2,
+      "policy": "nominal",
+      "n": 27,
+      "violations": 13,
+      "maxG": 0.1357345110337531,
+      "meanEvap": 1.646212755295006,
+      "meanHeat": 2.138205320272933,
+      "minEvap": 1.042150725576925,
+      "maxEvap": 2.3336386948766044,
+      "targets": 0,
+      "meanUnused": 0.041828794062335
+    },
+    {
+      "group": "grid",
+      "days": 2,
+      "policy": "ensemble",
+      "n": 27,
+      "violations": 0,
+      "maxG": 0.06,
+      "meanEvap": 0.8317138550548481,
+      "meanHeat": 1.0526489182313445,
+      "minEvap": 0.5263488661901409,
+      "maxEvap": 1.1488617226855273,
+      "targets": 0,
+      "meanUnused": 2.2895137432012417e-17
+    },
+    {
+      "group": "grid",
+      "days": 6,
+      "policy": "static",
+      "n": 27,
+      "violations": 22,
+      "maxG": 0.1710695479654153,
+      "meanEvap": 3.951117374730303,
+      "meanHeat": 9.9975,
+      "minEvap": 3.7077758814512842,
+      "maxEvap": 4.000000000000383,
+      "targets": 17,
+      "meanUnused": 3.3789243208120663
+    },
+    {
+      "group": "grid",
+      "days": 6,
+      "policy": "cutoff",
+      "n": 27,
+      "violations": 22,
+      "maxG": 0.1710695479654153,
+      "meanEvap": 3.951117374730303,
+      "meanHeat": 8.401558958274597,
+      "minEvap": 3.7077758814512842,
+      "maxEvap": 4.000000000000383,
+      "targets": 17,
+      "meanUnused": 2.2148565479204203
+    },
+    {
+      "group": "grid",
+      "days": 6,
+      "policy": "nominal",
+      "n": 27,
+      "violations": 13,
+      "maxG": 0.1357345110337531,
+      "meanEvap": 3.446382700808286,
+      "meanHeat": 4.823195274786657,
+      "minEvap": 2.3700135795282424,
+      "maxEvap": 4.000000000000428,
+      "targets": 8,
+      "meanUnused": 0.30515491004191087
+    },
+    {
+      "group": "grid",
+      "days": 6,
+      "policy": "ensemble",
+      "n": 27,
+      "violations": 0,
+      "maxG": 0.06,
+      "meanEvap": 2.360417257547062,
+      "meanHeat": 2.9874345096339288,
+      "minEvap": 1.4937865224858675,
+      "maxEvap": 3.2604879914905354,
+      "targets": 0,
+      "meanUnused": 6.647988629643629e-17
+    },
+    {
+      "group": "interior",
+      "days": 2,
+      "policy": "static",
+      "n": 27,
+      "violations": 27,
+      "maxG": 0.13815372921785513,
+      "meanEvap": 2.41090866623879,
+      "meanHeat": 3.2025,
+      "minEvap": 1.9884442474563642,
+      "maxEvap": 3.041967742664832,
+      "targets": 0,
+      "meanUnused": 0.1070059133710015
+    },
+    {
+      "group": "interior",
+      "days": 2,
+      "policy": "cutoff",
+      "n": 27,
+      "violations": 27,
+      "maxG": 0.13815372921785513,
+      "meanEvap": 2.41090866623879,
+      "meanHeat": 3.2025,
+      "minEvap": 1.9884442474563642,
+      "maxEvap": 3.041967742664832,
+      "targets": 0,
+      "meanUnused": 0.1070059133710015
+    },
+    {
+      "group": "interior",
+      "days": 2,
+      "policy": "nominal",
+      "n": 27,
+      "violations": 11,
+      "maxG": 0.10008934914759056,
+      "meanEvap": 1.6776295193593365,
+      "meanHeat": 2.138205320272933,
+      "minEvap": 1.3276196936698006,
+      "maxEvap": 2.131995664503549,
+      "targets": 0,
+      "meanUnused": 0.014674510537255311
+    },
+    {
+      "group": "interior",
+      "days": 2,
+      "policy": "ensemble",
+      "n": 27,
+      "violations": 0,
+      "maxG": 0.052675935014252495,
+      "meanEvap": 0.8339412687693454,
+      "meanHeat": 1.0526489182313445,
+      "minEvap": 0.6535936568456707,
+      "maxEvap": 1.0495918743794324,
+      "targets": 0,
+      "meanUnused": 2.0130823448534558e-17
+    },
+    {
+      "group": "interior",
+      "days": 6,
+      "policy": "static",
+      "n": 27,
+      "violations": 27,
+      "maxG": 0.13815372921785513,
+      "meanEvap": 3.9986592830212184,
+      "meanHeat": 9.9975,
+      "minEvap": 3.9725533141177287,
+      "maxEvap": 4.0000000000000675,
+      "targets": 24,
+      "meanUnused": 3.2738614495383636
+    },
+    {
+      "group": "interior",
+      "days": 6,
+      "policy": "cutoff",
+      "n": 27,
+      "violations": 27,
+      "maxG": 0.13815372921785513,
+      "meanEvap": 3.9986592830212184,
+      "meanHeat": 7.847536324529741,
+      "minEvap": 3.9725533141177287,
+      "maxEvap": 4.000000000000067,
+      "targets": 24,
+      "meanUnused": 1.8053937626579595
+    },
+    {
+      "group": "interior",
+      "days": 6,
+      "policy": "nominal",
+      "n": 27,
+      "violations": 11,
+      "maxG": 0.10008934914759056,
+      "meanEvap": 3.6220739840024048,
+      "meanHeat": 4.823195274786657,
+      "minEvap": 2.9947400151470216,
+      "maxEvap": 4.000000000000009,
+      "targets": 6,
+      "meanUnused": 0.16388501066337044
+    },
+    {
+      "group": "interior",
+      "days": 6,
+      "policy": "ensemble",
+      "n": 27,
+      "violations": 0,
+      "maxG": 0.052675935014252495,
+      "meanEvap": 2.36673869338631,
+      "meanHeat": 2.9874345096339288,
+      "minEvap": 1.8549092787926265,
+      "maxEvap": 2.9787585701614145,
+      "targets": 0,
+      "meanUnused": 5.902439459689504e-17
+    },
+    {
+      "group": "outside",
+      "days": 2,
+      "policy": "static",
+      "n": 8,
+      "violations": 7,
+      "maxG": 0.19221194234065853,
+      "meanEvap": 2.2808512295113683,
+      "meanHeat": 3.2025,
+      "minEvap": 1.1274480173343933,
+      "maxEvap": 3.3840748662653235,
+      "targets": 0,
+      "meanUnused": 0.7640552496714065
+    },
+    {
+      "group": "outside",
+      "days": 2,
+      "policy": "cutoff",
+      "n": 8,
+      "violations": 7,
+      "maxG": 0.19221194234065853,
+      "meanEvap": 2.2808512295113683,
+      "meanHeat": 3.2025,
+      "minEvap": 1.1274480173343933,
+      "maxEvap": 3.3840748662653235,
+      "targets": 0,
+      "meanUnused": 0.7640552496714065
+    },
+    {
+      "group": "outside",
+      "days": 2,
+      "policy": "nominal",
+      "n": 8,
+      "violations": 7,
+      "maxG": 0.164521201983796,
+      "meanEvap": 1.9912281420040556,
+      "meanHeat": 2.1382053202729345,
+      "minEvap": 0.8007178233610996,
+      "maxEvap": 2.608184423685497,
+      "targets": 0,
+      "meanUnused": 0.13980522838666537
+    },
+    {
+      "group": "outside",
+      "days": 2,
+      "policy": "ensemble",
+      "n": 8,
+      "violations": 5,
+      "maxG": 0.10254252147873348,
+      "meanEvap": 1.0661847847199668,
+      "meanHeat": 1.0526489182313445,
+      "minEvap": 0.4132357716170026,
+      "maxEvap": 1.3230747444705393,
+      "targets": 0,
+      "meanUnused": 4.393428136727372e-17
+    },
+    {
+      "group": "outside",
+      "days": 6,
+      "policy": "static",
+      "n": 8,
+      "violations": 7,
+      "maxG": 0.19221194234065853,
+      "meanEvap": 3.7239118313020825,
+      "meanHeat": 9.9975,
+      "minEvap": 3.499365321272203,
+      "maxEvap": 3.9999999999998845,
+      "targets": 1,
+      "meanUnused": 5.0891232103361235
+    },
+    {
+      "group": "outside",
+      "days": 6,
+      "policy": "cutoff",
+      "n": 8,
+      "violations": 7,
+      "maxG": 0.19221194234065853,
+      "meanEvap": 3.7239118313020825,
+      "meanHeat": 9.362013888888889,
+      "minEvap": 3.499365321272203,
+      "maxEvap": 3.999999999999884,
+      "targets": 1,
+      "meanUnused": 4.485411404780604
+    },
+    {
+      "group": "outside",
+      "days": 6,
+      "policy": "nominal",
+      "n": 8,
+      "violations": 7,
+      "maxG": 0.164521201983796,
+      "meanEvap": 3.4240104197094534,
+      "meanHeat": 4.823195274786657,
+      "minEvap": 1.8318935349778966,
+      "maxEvap": 3.9999999999999654,
+      "targets": 1,
+      "meanUnused": 1.1416166271996955
+    },
+    {
+      "group": "outside",
+      "days": 6,
+      "policy": "ensemble",
+      "n": 8,
+      "violations": 5,
+      "maxG": 0.11284800259731172,
+      "meanEvap": 2.918471230374723,
+      "meanHeat": 2.98743450963393,
+      "minEvap": 1.1727697462682838,
+      "maxEvap": 3.633444895920866,
+      "targets": 0,
+      "meanUnused": 0.08209722621084464
+    }
+  ],
+  "derate": [
+    {
+      "days": 2,
+      "factor": 0.4,
+      "mode": "single",
+      "label": "Langsung + bed tunggal",
+      "source": 5.40000000000003,
+      "demand": 1.8,
+      "direct": 0.11427616821278107,
+      "storedDelivered": 1.685723831787219,
+      "rejected": 0.5319635521792574,
+      "loss": 2.044439969244208,
+      "unmet": 0,
+      "fan": 0.0013255388343317777,
+      "remaining": 1.0235964785765295,
+      "minTemp": 30,
+      "maxTemp": 129.54224259524793,
+      "maxStepResidual": 1.5522042910257975e-15,
+      "maxDemandResidual": 0,
+      "served": 1.8,
+      "coverage": 1,
+      "residual": 3.5083047578154947e-14,
+      "demandResidual": 0,
+      "selections": {
+        "charge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 2.837201417696631
+        },
+        "discharge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 1.426729809492749
+        }
+      },
+      "phases": {
+        "A": {
+          "demand": 0.32,
+          "served": 0.32
+        },
+        "B": {
+          "demand": 1.08,
+          "served": 1.08
+        },
+        "C": {
+          "demand": 0.4,
+          "served": 0.4
+        }
+      },
+      "nominalDemand": 4.5,
+      "withheld": 2.7,
+      "policy": "cutoff",
+      "staticFactor": 0.4,
+      "actual": {
+        "kInt": 0.2,
+        "RHin": 0.75,
+        "eta": 0.7
+      },
+      "gcap": 0.06,
+      "actualEvap": 1.4927863355724718,
+      "actualG": 0.058031161927117436,
+      "violation": false,
+      "actualTarget": false,
+      "finishHour": null,
+      "waterTarget": 4,
+      "actualUnused": 3.885009597976503e-17,
+      "actualLoss": 0.5399999999999857,
+      "actualLatent": 1.0120676692310662,
+      "actualSensible": 0.2479323307689579,
+      "actualFinal": 0.17536068322137593,
+      "modelMaxG": null,
+      "modelWaterRange": null,
+      "massResidual": 9.325873406851315e-15,
+      "plantEnergyResidual": 1.729839265656668e-14,
+      "totalResidual": 2.4968923533701887e-14
+    },
+    {
+      "days": 2,
+      "factor": 0.6,
+      "mode": "single",
+      "label": "Langsung + bed tunggal",
+      "source": 5.40000000000003,
+      "demand": 2.7,
+      "direct": 0.1714142523191716,
+      "storedDelivered": 2.3770857476808285,
+      "rejected": 0.3263748587663167,
+      "loss": 1.7300695100972963,
+      "unmet": 0.1515,
+      "fan": 0.001549919437828705,
+      "remaining": 0.7950556311363861,
+      "minTemp": 30,
+      "maxTemp": 129.5376082760374,
+      "maxStepResidual": 1.5522042910257975e-15,
+      "maxDemandResidual": 0,
+      "served": 2.5485,
+      "coverage": 0.9438888888888889,
+      "residual": 3.086420008457935e-14,
+      "demandResidual": -2.7755575615628914e-17,
+      "selections": {
+        "charge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 2.837201417696631
+        },
+        "discharge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 2.1909461960300374
+        }
+      },
+      "phases": {
+        "A": {
+          "demand": 0.48,
+          "served": 0.48
+        },
+        "B": {
+          "demand": 1.62,
+          "served": 1.4685
+        },
+        "C": {
+          "demand": 0.6,
+          "served": 0.6
+        }
+      },
+      "nominalDemand": 4.5,
+      "withheld": 1.8,
+      "policy": "cutoff",
+      "staticFactor": 0.6,
+      "actual": {
+        "kInt": 0.2,
+        "RHin": 0.75,
+        "eta": 0.7
+      },
+      "gcap": 0.06,
+      "actualEvap": 2.113536653448044,
+      "actualG": 0.08695302795566548,
+      "violation": true,
+      "actualTarget": false,
+      "finishHour": null,
+      "waterTarget": 4,
+      "actualUnused": 7.460852923123361e-17,
+      "actualLoss": 0.7645500000000032,
+      "actualLatent": 1.4329191416862201,
+      "actualSensible": 0.35103085831373765,
+      "actualFinal": 0.1443231673276037,
+      "modelMaxG": null,
+      "modelWaterRange": null,
+      "massResidual": -1.1812772982011666e-13,
+      "plantEnergyResidual": -4.3465084926314685e-14,
+      "totalResidual": 6.892575245122225e-14
+    },
+    {
+      "days": 2,
+      "factor": 0.8,
+      "mode": "single",
+      "label": "Langsung + bed tunggal",
+      "source": 5.40000000000003,
+      "demand": 3.6,
+      "direct": 0.22855233642556214,
+      "storedDelivered": 2.737447663574438,
+      "rejected": 0.2622121961109482,
+      "loss": 1.5366417132294166,
+      "unmet": 0.634,
+      "fan": 0.0016546399385371096,
+      "remaining": 0.6351460906596299,
+      "minTemp": 30,
+      "maxTemp": 129.53501857668618,
+      "maxStepResidual": 1.5522042910257975e-15,
+      "maxDemandResidual": 0,
+      "served": 2.966,
+      "coverage": 0.8238888888888889,
+      "residual": 3.519406988061746e-14,
+      "demandResidual": -1.1102230246251565e-16,
+      "selections": {
+        "charge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 2.837201417696631
+        },
+        "discharge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 2.580177336693446
+        }
+      },
+      "phases": {
+        "A": {
+          "demand": 0.64,
+          "served": 0.64
+        },
+        "B": {
+          "demand": 2.16,
+          "served": 1.526
+        },
+        "C": {
+          "demand": 0.8,
+          "served": 0.8
+        }
+      },
+      "nominalDemand": 4.5,
+      "withheld": 0.9,
+      "policy": "cutoff",
+      "staticFactor": 0.8,
+      "actual": {
+        "kInt": 0.2,
+        "RHin": 0.75,
+        "eta": 0.7
+      },
+      "gcap": 0.06,
+      "actualEvap": 2.4597801507266785,
+      "actualG": 0.10476462432495663,
+      "violation": true,
+      "actualTarget": false,
+      "finishHour": null,
+      "waterTarget": 4,
+      "actualUnused": 6.792406143713632e-17,
+      "actualLoss": 0.8897999999999775,
+      "actualLatent": 1.667662614966293,
+      "actualSensible": 0.40853738503374215,
+      "actualFinal": 0.12701099246366016,
+      "modelMaxG": null,
+      "modelWaterRange": null,
+      "massResidual": 1.1812772982011666e-13,
+      "plantEnergyResidual": -2.2552654188601194e-14,
+      "totalResidual": 2.302471485076612e-14
+    },
+    {
+      "days": 2,
+      "factor": 1,
+      "mode": "single",
+      "label": "Langsung + bed tunggal",
+      "source": 5.40000000000003,
+      "demand": 4.5,
+      "direct": 0.28569042053195265,
+      "storedDelivered": 2.916809579468047,
+      "rejected": 0.227074254512943,
+      "loss": 1.40970176802468,
+      "unmet": 1.2975,
+      "fan": 0.0016726211443013176,
+      "remaining": 0.560723977462374,
+      "minTemp": 30,
+      "maxTemp": 129.5324804397852,
+      "maxStepResidual": 1.5522042910257975e-15,
+      "maxDemandResidual": 0,
+      "served": 3.2024999999999997,
+      "coverage": 0.7116666666666666,
+      "residual": 3.26405569239796e-14,
+      "demandResidual": 2.220446049250313e-16,
+      "selections": {
+        "charge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 2.837201417696631
+        },
+        "discharge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 2.6968616383540502
+        }
+      },
+      "phases": {
+        "A": {
+          "demand": 0.8,
+          "served": 0.8
+        },
+        "B": {
+          "demand": 2.7,
+          "served": 1.4025
+        },
+        "C": {
+          "demand": 1,
+          "served": 1
+        }
+      },
+      "nominalDemand": 4.5,
+      "withheld": 0,
+      "policy": "cutoff",
+      "staticFactor": 1,
+      "actual": {
+        "kInt": 0.2,
+        "RHin": 0.75,
+        "eta": 0.7
+      },
+      "gcap": 0.06,
+      "actualEvap": 2.6142361886140875,
+      "actualG": 0.11040652428694733,
+      "violation": true,
+      "actualTarget": false,
+      "finishHour": null,
+      "waterTarget": 4,
+      "actualUnused": 0.03517996438227487,
+      "actualLoss": 0.9607499999999901,
+      "actualLatent": 1.7723795182084283,
+      "actualSensible": 0.4341905174092643,
+      "actualFinal": 0.11928819056928903,
+      "modelMaxG": null,
+      "modelWaterRange": null,
+      "massResidual": 1.318944953254686e-13,
+      "plantEnergyResidual": 4.243519116345043e-14,
+      "totalResidual": 7.484290964754337e-14
+    },
+    {
+      "days": 6,
+      "factor": 0.4,
+      "mode": "single",
+      "label": "Langsung + bed tunggal",
+      "source": 16.20000000000017,
+      "demand": 5.4,
+      "direct": 0.3428285046383436,
+      "storedDelivered": 5.057171495361656,
+      "rejected": 2.7392160510610495,
+      "loss": 7.022302361247852,
+      "unmet": 0,
+      "fan": 0.0039041757076473146,
+      "remaining": 1.0384815876911258,
+      "minTemp": 30,
+      "maxTemp": 129.54614592857993,
+      "maxStepResidual": 1.5522042910257975e-15,
+      "maxDemandResidual": 0,
+      "served": 5.3999999999999995,
+      "coverage": 0.9999999999999999,
+      "residual": 1.4233059175694507e-13,
+      "demandResidual": 8.881784197001252e-16,
+      "selections": {
+        "charge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 8.511604253089923
+        },
+        "discharge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 4.054903381043564
+        }
+      },
+      "phases": {
+        "A": {
+          "demand": 0.96,
+          "served": 0.96
+        },
+        "B": {
+          "demand": 3.24,
+          "served": 3.24
+        },
+        "C": {
+          "demand": 1.2,
+          "served": 1.2
+        }
+      },
+      "nominalDemand": 13.5,
+      "withheld": 8.1,
+      "policy": "cutoff",
+      "staticFactor": 0.4,
+      "actual": {
+        "kInt": 0.2,
+        "RHin": 0.75,
+        "eta": 0.7
+      },
+      "gcap": 0.06,
+      "actualEvap": 3.8977186553927368,
+      "actualG": 0.058035092304387345,
+      "violation": false,
+      "actualTarget": false,
+      "finishHour": null,
+      "waterTarget": 4,
+      "actualUnused": 0.49009481480079503,
+      "actualLoss": 1.6199999999999584,
+      "actualLatent": 2.6425449783931962,
+      "actualSensible": 0.6473602068058426,
+      "actualFinal": 0.05511406723037395,
+      "modelMaxG": null,
+      "modelWaterRange": null,
+      "massResidual": -2.1582735598713043e-13,
+      "plantEnergyResidual": 2.0166781824728887e-13,
+      "totalResidual": 3.5021985311800563e-13
+    },
+    {
+      "days": 6,
+      "factor": 0.6,
+      "mode": "single",
+      "label": "Langsung + bed tunggal",
+      "source": 16.20000000000017,
+      "demand": 6.819333333333334,
+      "direct": 0.4196693763676277,
+      "storedDelivered": 6.248163956965706,
+      "rejected": 2.0867493251717355,
+      "loss": 6.132099750600549,
+      "unmet": 0.1515,
+      "fan": 0.004380324708543021,
+      "remaining": 1.313317590894394,
+      "minTemp": 30,
+      "maxTemp": 129.5393119431828,
+      "maxStepResidual": 1.5522042910257975e-15,
+      "maxDemandResidual": 0,
+      "served": 6.667833333333333,
+      "coverage": 0.9777837520774268,
+      "residual": 1.567634910770721e-13,
+      "demandResidual": 4.163336342344337e-16,
+      "selections": {
+        "charge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 8.511604253089923
+        },
+        "discharge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 5.620158622763009
+        }
+      },
+      "phases": {
+        "A": {
+          "demand": 1.2693333333333334,
+          "served": 1.2693333333333334
+        },
+        "B": {
+          "demand": 4.05,
+          "served": 3.8985
+        },
+        "C": {
+          "demand": 1.5,
+          "served": 1.5
+        }
+      },
+      "nominalDemand": 13.5,
+      "withheld": 6.680666666666666,
+      "policy": "cutoff",
+      "staticFactor": 0.6,
+      "actual": {
+        "kInt": 0.2,
+        "RHin": 0.75,
+        "eta": 0.7
+      },
+      "gcap": 0.06,
+      "actualEvap": 3.999999999999969,
+      "actualG": 0.08695302795566548,
+      "violation": true,
+      "actualTarget": true,
+      "finishHour": 128.57777777777778,
+      "waterTarget": 4,
+      "actualUnused": 1.2912466409822867,
+      "actualLoss": 2.000349999999913,
+      "actualLatent": 2.711888888888968,
+      "actualSensible": 0.6643478034621252,
+      "actualFinal": 0.050000000000000024,
+      "modelMaxG": null,
+      "modelWaterRange": null,
+      "massResidual": 3.064215547965432e-14,
+      "plantEnergyResidual": 3.157967714489334e-13,
+      "totalResidual": 1.978417429882029e-13
+    },
+    {
+      "days": 6,
+      "factor": 0.8,
+      "mode": "single",
+      "label": "Langsung + bed tunggal",
+      "source": 16.20000000000017,
+      "demand": 8.86689894008349,
+      "direct": 0.5595591684901702,
+      "storedDelivered": 6.995339771593319,
+      "rejected": 1.7685046137331468,
+      "loss": 5.550315074492098,
+      "unmet": 1.312,
+      "fan": 0.004654677104142313,
+      "remaining": 1.3262813716912976,
+      "minTemp": 30,
+      "maxTemp": 129.53823845006022,
+      "maxStepResidual": 1.5522042910257975e-15,
+      "maxDemandResidual": 0,
+      "served": 7.55489894008349,
+      "coverage": 0.8520339513435747,
+      "residual": 1.3722356584366935e-13,
+      "demandResidual": -6.661338147750939e-16,
+      "selections": {
+        "charge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 8.511604253089923
+        },
+        "discharge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 6.628982245895549
+        }
+      },
+      "phases": {
+        "A": {
+          "demand": 1.6,
+          "served": 1.6
+        },
+        "B": {
+          "demand": 5.4,
+          "served": 4.088
+        },
+        "C": {
+          "demand": 1.86689894008349,
+          "served": 1.86689894008349
+        }
+      },
+      "nominalDemand": 13.5,
+      "withheld": 4.63310105991651,
+      "policy": "cutoff",
+      "staticFactor": 0.8,
+      "actual": {
+        "kInt": 0.2,
+        "RHin": 0.75,
+        "eta": 0.7
+      },
+      "gcap": 0.06,
+      "actualEvap": 3.9999999999997113,
+      "actualG": 0.10476462432495663,
+      "violation": true,
+      "actualTarget": true,
+      "finishHour": 110.33449470041745,
+      "waterTarget": 4,
+      "actualUnused": 1.9121925657076007,
+      "actualLoss": 2.266469682024935,
+      "actualLatent": 2.7118888888887467,
+      "actualSensible": 0.6643478034620939,
+      "actualFinal": 0.050000000000000024,
+      "modelMaxG": null,
+      "modelWaterRange": null,
+      "massResidual": 2.8821389719269064e-13,
+      "plantEnergyResidual": 5.795502349630826e-13,
+      "totalResidual": 2.5202062658991053e-13
+    },
+    {
+      "days": 6,
+      "factor": 1,
+      "mode": "single",
+      "label": "Langsung + bed tunggal",
+      "source": 16.20000000000017,
+      "demand": 10.819444444444445,
+      "direct": 0.6408252855083502,
+      "storedDelivered": 7.178619158936094,
+      "rejected": 1.7140081848734687,
+      "loss": 5.33232612152317,
+      "unmet": 3,
+      "fan": 0.004666710932363725,
+      "remaining": 1.3342212491589622,
+      "minTemp": 30,
+      "maxTemp": 129.54223993680117,
+      "maxStepResidual": 1.5522042910257975e-15,
+      "maxDemandResidual": 0,
+      "served": 7.819444444444444,
+      "coverage": 0.7227214377406931,
+      "residual": 1.234568003383174e-13,
+      "demandResidual": 8.881784197001252e-16,
+      "selections": {
+        "charge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 8.511604253089923
+        },
+        "discharge": {
+          "P": 0,
+          "A": 0,
+          "B": 0,
+          "S": 6.746980936182663
+        }
+      },
+      "phases": {
+        "A": {
+          "demand": 2,
+          "served": 2
+        },
+        "B": {
+          "demand": 6.75,
+          "served": 3.75
+        },
+        "C": {
+          "demand": 2.0694444444444446,
+          "served": 2.0694444444444446
+        }
+      },
+      "nominalDemand": 13.5,
+      "withheld": 2.6805555555555554,
+      "policy": "cutoff",
+      "staticFactor": 1,
+      "actual": {
+        "kInt": 0.2,
+        "RHin": 0.75,
+        "eta": 0.7
+      },
+      "gcap": 0.06,
+      "actualEvap": 3.999999999999867,
+      "actualG": 0.11040652428694733,
+      "violation": true,
+      "actualTarget": true,
+      "finishHour": 109.27777777777777,
+      "waterTarget": 4,
+      "actualUnused": 2.0973744187602192,
+      "actualLoss": 2.3458333333332377,
+      "actualLatent": 2.7118888888887387,
+      "actualSensible": 0.6643478034621196,
+      "actualFinal": 0.05000000000000001,
+      "modelMaxG": null,
+      "modelWaterRange": null,
+      "massResidual": 1.3278267374516872e-13,
+      "plantEnergyResidual": 1.285924453340057e-13,
+      "totalResidual": 2.5224267119483557e-13
+    }
+  ],
+  "kinetic": [
+    {
+      "continuous": false,
+      "evap": 1.9026333477033606,
+      "heat": 2.2941930430736375,
+      "G": 0.06,
+      "finishHour": null
+    },
+    {
+      "continuous": true,
+      "evap": 3.8146790888068747,
+      "heat": 4.599735538989801,
+      "G": 0.06,
+      "finishHour": null
+    }
+  ],
+  "economics": [
+    {
+      "capex": 3000000,
+      "days": 2,
+      "utilization": 0.5,
+      "fanHours": 10,
+      "batches": 91,
+      "crf": 0.26379748079474524,
+      "threshold": 11709.97189433226
+    },
+    {
+      "capex": 3000000,
+      "days": 2,
+      "utilization": 0.5,
+      "fanHours": 14,
+      "batches": 91,
+      "crf": 0.26379748079474524,
+      "threshold": 12255.97189433226
+    },
+    {
+      "capex": 3000000,
+      "days": 2,
+      "utilization": 0.8,
+      "fanHours": 10,
+      "batches": 145,
+      "crf": 0.26379748079474524,
+      "threshold": 7857.361671615418
+    },
+    {
+      "capex": 3000000,
+      "days": 2,
+      "utilization": 0.8,
+      "fanHours": 14,
+      "batches": 145,
+      "crf": 0.26379748079474524,
+      "threshold": 8403.36167161542
+    },
+    {
+      "capex": 3000000,
+      "days": 2,
+      "utilization": 1,
+      "fanHours": 10,
+      "batches": 182,
+      "crf": 0.26379748079474524,
+      "threshold": 6537.48594716613
+    },
+    {
+      "capex": 3000000,
+      "days": 2,
+      "utilization": 1,
+      "fanHours": 14,
+      "batches": 182,
+      "crf": 0.26379748079474524,
+      "threshold": 7083.48594716613
+    },
+    {
+      "capex": 3000000,
+      "days": 4,
+      "utilization": 0.5,
+      "fanHours": 20,
+      "batches": 45,
+      "crf": 0.26379748079474524,
+      "threshold": 23649.832052983016
+    },
+    {
+      "capex": 3000000,
+      "days": 4,
+      "utilization": 0.5,
+      "fanHours": 28,
+      "batches": 45,
+      "crf": 0.26379748079474524,
+      "threshold": 24741.832052983016
+    },
+    {
+      "capex": 3000000,
+      "days": 4,
+      "utilization": 0.8,
+      "fanHours": 20,
+      "batches": 72,
+      "crf": 0.26379748079474524,
+      "threshold": 15804.895033114384
+    },
+    {
+      "capex": 3000000,
+      "days": 4,
+      "utilization": 0.8,
+      "fanHours": 28,
+      "batches": 72,
+      "crf": 0.26379748079474524,
+      "threshold": 16896.895033114386
+    },
+    {
+      "capex": 3000000,
+      "days": 4,
+      "utilization": 1,
+      "fanHours": 20,
+      "batches": 91,
+      "crf": 0.26379748079474524,
+      "threshold": 13074.97189433226
+    },
+    {
+      "capex": 3000000,
+      "days": 4,
+      "utilization": 1,
+      "fanHours": 28,
+      "batches": 91,
+      "crf": 0.26379748079474524,
+      "threshold": 14166.97189433226
+    },
+    {
+      "capex": 3000000,
+      "days": 6,
+      "utilization": 0.5,
+      "fanHours": 30,
+      "batches": 30,
+      "crf": 0.26379748079474524,
+      "threshold": 35474.74807947452
+    },
+    {
+      "capex": 3000000,
+      "days": 6,
+      "utilization": 0.5,
+      "fanHours": 42,
+      "batches": 30,
+      "crf": 0.26379748079474524,
+      "threshold": 37112.74807947452
+    },
+    {
+      "capex": 3000000,
+      "days": 6,
+      "utilization": 0.8,
+      "fanHours": 30,
+      "batches": 48,
+      "crf": 0.26379748079474524,
+      "threshold": 23707.342549671575
+    },
+    {
+      "capex": 3000000,
+      "days": 6,
+      "utilization": 0.8,
+      "fanHours": 42,
+      "batches": 48,
+      "crf": 0.26379748079474524,
+      "threshold": 25345.342549671575
+    },
+    {
+      "capex": 3000000,
+      "days": 6,
+      "utilization": 1,
+      "fanHours": 30,
+      "batches": 60,
+      "crf": 0.26379748079474524,
+      "threshold": 19784.87403973726
+    },
+    {
+      "capex": 3000000,
+      "days": 6,
+      "utilization": 1,
+      "fanHours": 42,
+      "batches": 60,
+      "crf": 0.26379748079474524,
+      "threshold": 21422.87403973726
+    },
+    {
+      "capex": 6000000,
+      "days": 2,
+      "utilization": 0.5,
+      "fanHours": 10,
+      "batches": 91,
+      "crf": 0.26379748079474524,
+      "threshold": 22054.94378866452
+    },
+    {
+      "capex": 6000000,
+      "days": 2,
+      "utilization": 0.5,
+      "fanHours": 14,
+      "batches": 91,
+      "crf": 0.26379748079474524,
+      "threshold": 22600.94378866452
+    },
+    {
+      "capex": 6000000,
+      "days": 2,
+      "utilization": 0.8,
+      "fanHours": 10,
+      "batches": 145,
+      "crf": 0.26379748079474524,
+      "threshold": 14349.723343230837
+    },
+    {
+      "capex": 6000000,
+      "days": 2,
+      "utilization": 0.8,
+      "fanHours": 14,
+      "batches": 145,
+      "crf": 0.26379748079474524,
+      "threshold": 14895.723343230837
+    },
+    {
+      "capex": 6000000,
+      "days": 2,
+      "utilization": 1,
+      "fanHours": 10,
+      "batches": 182,
+      "crf": 0.26379748079474524,
+      "threshold": 11709.97189433226
+    },
+    {
+      "capex": 6000000,
+      "days": 2,
+      "utilization": 1,
+      "fanHours": 14,
+      "batches": 182,
+      "crf": 0.26379748079474524,
+      "threshold": 12255.97189433226
+    },
+    {
+      "capex": 6000000,
+      "days": 4,
+      "utilization": 0.5,
+      "fanHours": 20,
+      "batches": 45,
+      "crf": 0.26379748079474524,
+      "threshold": 44569.66410596603
+    },
+    {
+      "capex": 6000000,
+      "days": 4,
+      "utilization": 0.5,
+      "fanHours": 28,
+      "batches": 45,
+      "crf": 0.26379748079474524,
+      "threshold": 45661.66410596603
+    },
+    {
+      "capex": 6000000,
+      "days": 4,
+      "utilization": 0.8,
+      "fanHours": 20,
+      "batches": 72,
+      "crf": 0.26379748079474524,
+      "threshold": 28879.79006622877
+    },
+    {
+      "capex": 6000000,
+      "days": 4,
+      "utilization": 0.8,
+      "fanHours": 28,
+      "batches": 72,
+      "crf": 0.26379748079474524,
+      "threshold": 29971.79006622877
+    },
+    {
+      "capex": 6000000,
+      "days": 4,
+      "utilization": 1,
+      "fanHours": 20,
+      "batches": 91,
+      "crf": 0.26379748079474524,
+      "threshold": 23419.94378866452
+    },
+    {
+      "capex": 6000000,
+      "days": 4,
+      "utilization": 1,
+      "fanHours": 28,
+      "batches": 91,
+      "crf": 0.26379748079474524,
+      "threshold": 24511.94378866452
+    },
+    {
+      "capex": 6000000,
+      "days": 6,
+      "utilization": 0.5,
+      "fanHours": 30,
+      "batches": 30,
+      "crf": 0.26379748079474524,
+      "threshold": 66854.49615894904
+    },
+    {
+      "capex": 6000000,
+      "days": 6,
+      "utilization": 0.5,
+      "fanHours": 42,
+      "batches": 30,
+      "crf": 0.26379748079474524,
+      "threshold": 68492.49615894904
+    },
+    {
+      "capex": 6000000,
+      "days": 6,
+      "utilization": 0.8,
+      "fanHours": 30,
+      "batches": 48,
+      "crf": 0.26379748079474524,
+      "threshold": 43319.68509934315
+    },
+    {
+      "capex": 6000000,
+      "days": 6,
+      "utilization": 0.8,
+      "fanHours": 42,
+      "batches": 48,
+      "crf": 0.26379748079474524,
+      "threshold": 44957.68509934315
+    },
+    {
+      "capex": 6000000,
+      "days": 6,
+      "utilization": 1,
+      "fanHours": 30,
+      "batches": 60,
+      "crf": 0.26379748079474524,
+      "threshold": 35474.74807947452
+    },
+    {
+      "capex": 6000000,
+      "days": 6,
+      "utilization": 1,
+      "fanHours": 42,
+      "batches": 60,
+      "crf": 0.26379748079474524,
+      "threshold": 37112.74807947452
+    },
+    {
+      "capex": 10000000,
+      "days": 2,
+      "utilization": 0.5,
+      "fanHours": 10,
+      "batches": 91,
+      "crf": 0.26379748079474524,
+      "threshold": 35848.2396477742
+    },
+    {
+      "capex": 10000000,
+      "days": 2,
+      "utilization": 0.5,
+      "fanHours": 14,
+      "batches": 91,
+      "crf": 0.26379748079474524,
+      "threshold": 36394.2396477742
+    },
+    {
+      "capex": 10000000,
+      "days": 2,
+      "utilization": 0.8,
+      "fanHours": 10,
+      "batches": 145,
+      "crf": 0.26379748079474524,
+      "threshold": 23006.205572051393
+    },
+    {
+      "capex": 10000000,
+      "days": 2,
+      "utilization": 0.8,
+      "fanHours": 14,
+      "batches": 145,
+      "crf": 0.26379748079474524,
+      "threshold": 23552.205572051393
+    },
+    {
+      "capex": 10000000,
+      "days": 2,
+      "utilization": 1,
+      "fanHours": 10,
+      "batches": 182,
+      "crf": 0.26379748079474524,
+      "threshold": 18606.6198238871
+    },
+    {
+      "capex": 10000000,
+      "days": 2,
+      "utilization": 1,
+      "fanHours": 14,
+      "batches": 182,
+      "crf": 0.26379748079474524,
+      "threshold": 19152.6198238871
+    },
+    {
+      "capex": 10000000,
+      "days": 4,
+      "utilization": 0.5,
+      "fanHours": 20,
+      "batches": 45,
+      "crf": 0.26379748079474524,
+      "threshold": 72462.77350994338
+    },
+    {
+      "capex": 10000000,
+      "days": 4,
+      "utilization": 0.5,
+      "fanHours": 28,
+      "batches": 45,
+      "crf": 0.26379748079474524,
+      "threshold": 73554.77350994338
+    },
+    {
+      "capex": 10000000,
+      "days": 4,
+      "utilization": 0.8,
+      "fanHours": 20,
+      "batches": 72,
+      "crf": 0.26379748079474524,
+      "threshold": 46312.98344371461
+    },
+    {
+      "capex": 10000000,
+      "days": 4,
+      "utilization": 0.8,
+      "fanHours": 28,
+      "batches": 72,
+      "crf": 0.26379748079474524,
+      "threshold": 47404.98344371461
+    },
+    {
+      "capex": 10000000,
+      "days": 4,
+      "utilization": 1,
+      "fanHours": 20,
+      "batches": 91,
+      "crf": 0.26379748079474524,
+      "threshold": 37213.2396477742
+    },
+    {
+      "capex": 10000000,
+      "days": 4,
+      "utilization": 1,
+      "fanHours": 28,
+      "batches": 91,
+      "crf": 0.26379748079474524,
+      "threshold": 38305.2396477742
+    },
+    {
+      "capex": 10000000,
+      "days": 6,
+      "utilization": 0.5,
+      "fanHours": 30,
+      "batches": 30,
+      "crf": 0.26379748079474524,
+      "threshold": 108694.16026491507
+    },
+    {
+      "capex": 10000000,
+      "days": 6,
+      "utilization": 0.5,
+      "fanHours": 42,
+      "batches": 30,
+      "crf": 0.26379748079474524,
+      "threshold": 110332.16026491507
+    },
+    {
+      "capex": 10000000,
+      "days": 6,
+      "utilization": 0.8,
+      "fanHours": 30,
+      "batches": 48,
+      "crf": 0.26379748079474524,
+      "threshold": 69469.47516557192
+    },
+    {
+      "capex": 10000000,
+      "days": 6,
+      "utilization": 0.8,
+      "fanHours": 42,
+      "batches": 48,
+      "crf": 0.26379748079474524,
+      "threshold": 71107.47516557193
+    },
+    {
+      "capex": 10000000,
+      "days": 6,
+      "utilization": 1,
+      "fanHours": 30,
+      "batches": 60,
+      "crf": 0.26379748079474524,
+      "threshold": 56394.58013245754
+    },
+    {
+      "capex": 10000000,
+      "days": 6,
+      "utilization": 1,
+      "fanHours": 42,
+      "batches": 60,
+      "crf": 0.26379748079474524,
+      "threshold": 58032.58013245754
+    }
+  ],
+  "maxResiduals": {
+    "energy": 5.660834142296826e-13,
+    "mass": 2.1862511800918583e-12
+  },
+  "sourceBalance": [
+    {
+      "days": 2,
+      "policy": "static",
+      "source": 5.40000000000003,
+      "served": 3.2024999999999997,
+      "loss": 1.40970176802468,
+      "rejected": 0.227074254512943,
+      "remaining": 0.560723977462374,
+      "plantUnused": 0.03517996438227487
+    },
+    {
+      "days": 2,
+      "policy": "cutoff",
+      "source": 5.40000000000003,
+      "served": 3.2024999999999997,
+      "loss": 1.40970176802468,
+      "rejected": 0.227074254512943,
+      "remaining": 0.560723977462374,
+      "plantUnused": 0.03517996438227487
+    },
+    {
+      "days": 2,
+      "policy": "nominal",
+      "source": 5.40000000000003,
+      "served": 2.1382053202729345,
+      "loss": 1.8634519672166872,
+      "rejected": 0.4408580217372842,
+      "remaining": 0.9574846907730297,
+      "plantUnused": 7.379513666805337e-17
+    },
+    {
+      "days": 2,
+      "policy": "ensemble",
+      "source": 5.40000000000003,
+      "served": 1.0526489182313443,
+      "loss": 2.285291033940619,
+      "rejected": 0.8501313871370111,
+      "remaining": 1.21192866069107,
+      "plantUnused": 1.9918480445271473e-17
+    },
+    {
+      "days": 6,
+      "policy": "static",
+      "source": 16.20000000000017,
+      "served": 9.9975,
+      "loss": 4.550948138145408,
+      "rejected": 1.0917033796570306,
+      "remaining": 0.5598484821975833,
+      "plantUnused": 3.6220133076489653
+    },
+    {
+      "days": 6,
+      "policy": "cutoff",
+      "source": 16.20000000000017,
+      "served": 7.819444444444444,
+      "loss": 5.33232612152317,
+      "rejected": 1.7140081848734687,
+      "remaining": 1.3342212491589622,
+      "plantUnused": 2.0973744187602192
+    },
+    {
+      "days": 6,
+      "policy": "nominal",
+      "source": 16.20000000000017,
+      "served": 4.8231952747866575,
+      "loss": 7.014966780072292,
+      "rejected": 3.044799916277831,
+      "remaining": 1.3170380288632428,
+      "plantUnused": 1.7370557153167314e-16
+    },
+    {
+      "days": 6,
+      "policy": "ensemble",
+      "source": 16.20000000000017,
+      "served": 2.98743450963393,
+      "loss": 7.904982966910309,
+      "rejected": 4.083000616765241,
+      "remaining": 1.224581906690717,
+      "plantUnused": 5.662522919694071e-17
+    }
+  ]
+}

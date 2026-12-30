@@ -1,0 +1,1 @@
+Playwright launch attempted; Chromium launcher executable present but browser binary /usr/lib/chromium/chromium missing. No actual browser screenshots or visual validation. VM interaction tests passed. Verify on public domain after uploading.
